@@ -57,7 +57,7 @@ One or two sentences: as the requested length grows from 10 to 60 minutes, which
 For example: "The single-agent `c1-skills` loses more than `final` as lessons get longer, because one context writing a 60-minute lesson drifts from the plan, so its `teach_facts_correct` falls further from 10 to 60 minutes, and `final` wins more of the blind pairs at 60 minutes than at 10."
 It should be something you could be wrong about.
 
-TODO: your hypothesis.
+I hypothesize that the final config does better at 10 minutes and I will measure that with teach_facts_correct. I also predict that the gap narrows by 60 minutes, and this is because I think that by 60 minutes both configs have enough space that c1-skills can "catch up" even without the split.
 
 ---
 
@@ -72,7 +72,7 @@ Across all three lengths there are nine pairs: 8 of 9 gives a p-value of about 0
 An objective measure, such as `teach_facts_correct` or the judge's level fit, gives three numbers per cell, and you can see a difference only when it is larger than the spread between the three runs.
 So choose a Δ that is large enough to matter and large enough for three runs to see.
 
-TODO: your primary measure and your Δ, with the reason.
+My primary measure is teach_facts_correct and I say that a delta of 0.2 is a meaningful difference for the learner. This is because there are usually around 5 or 6 per lesson, so it only moves in discrete steps, about 1/6 ≈ 0.167 so a difference of 0.2 would mean at least one facts worth. Getting one more fact wrong actually matters to someone learning agent architecture because that could create a serious misconception. 
 
 ---
 
@@ -88,7 +88,13 @@ At least these:
 - **Cost against length:** tokens per minute of lesson for each config, and whether `final`'s overhead grows in step with length or faster.
   Say whether you divide by the minutes requested or by the estimated minutes.
 
-TODO: your measures, and how you compute each one.
+My primary measure is the teach_facts_correct reported per cell as the mean and the range of its three runs. 
+
+The blind comparison is one session per length (10, 30, 60) never mixing lengths, and the final's share of the non-tie picks at each length. 
+
+If a cell's lessons miss their requested lengths then if the difference between the actual length and the requested length is greater then 5 mintues that will result in the cell being flagged as unreliable. 
+
+To determine the cost against the length I will divide the cost by the estimated minutes instead of the requested minutes.
 
 ---
 
@@ -108,7 +114,7 @@ This is the default rule, and you can tighten it, but do not loosen it after you
 Then name the threats to validity you will report (lecture 22): blinding failures (your could-tell share at each length), judge bias toward longer outputs (lecture 24), the rough length estimate, and three runs per cell.
 Say which one worries you most for your hypothesis.
 
-TODO: confirm or tighten this rule, and name your threats to validity.
+I confirm the rule in the table and a possible threat to validity is that a longer lesson naturally has more words for the judge to reward, so "judge bias toward longer outputs" could make final look better at 60 minutes for the wrong reason.
 
 ---
 
