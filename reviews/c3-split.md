@@ -11,70 +11,70 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261208-182150-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+This new run did a great job of incorporating the feedback that I gave about how the self check short answer questions should be structured.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/practice-writer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: Your c2-review major review asked for the lesson's self-check questions to have a real text box the learner answers before seeing feedback, instead of a reveal-only link, so a practice-writer subagent writes each warm-up and comprehension check as a self-contained input-and-Check-button block that only shows feedback after the learner submits; your Round 1 thoughts confirm the structure came out the way you asked for.
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261208-195716-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+The addition of the diagram showing where the current lesson fits into the overall plan in a neat way. 
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/course-mapper.md, tutor/.claude/skills/teach/SKILL.md
+- Why: You asked for a short diagram showing where the current lesson fits into the whole course, so a course-mapper subagent reads the earlier lessons' titles and objective ids plus the mission and draws a "you are here" sequence near the lesson's opening; your Round 2 thoughts confirm it came out neat.
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261208-220630-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
+Looking at the new lessons, quizzes and tutor options I notice that by spawning the subagents to split up the teach job it does seem to improve the overall quality and organization of the lesson. It seems like because each agent can focus on a smaller task then it becomes an expert at just that one thing. 
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+The content is correct based on my judgement. 
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+The flow of the lesson and the self check questions is ideal. 
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+The content stays on topic of the learning goal. 
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+This is by far the best overall quality of all the runs and iterations thus far. 
 
 ### Compared with the previous step
 
-TODO
+The diagrams have been improved upon even more and the map showing where the current lesson fits into the course is a great addition.
 
 ### What the next step should fix
 
-TODO
+I don't have any feedback content wise on what the next steps should fix so I think trying to get similar results but using less tokens to minimize cost could be a good approach. 
