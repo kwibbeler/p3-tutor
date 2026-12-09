@@ -1,0 +1,73 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Avalanche Terrain and Red Flags",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Your group is skinning up a valley below a 40-degree slope after a night of heavy snowfall, and someone wants to stop for a snack. Which choice is best?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Stop on the flat valley floor right below the slope, since you're off the steep terrain"
+        },
+        {
+          "id": "b",
+          "text": "Keep moving until you're out of the slope's runout zone and on ground not connected to steep terrain above, then stop"
+        },
+        {
+          "id": "c",
+          "text": "Stop wherever is convenient, since if anything slides your group can call search and rescue to handle it"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "On a topo map, a slope rises 50 m in elevation over a horizontal distance of 70 m. What is its slope angle? Round to the nearest degree.",
+      "unit": "degrees"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Name the three parts of an avalanche path, in order from top to bottom."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "You're crossing flat ground below a steep slope when the snow under you settles with a loud 'whumpf'. What does this tell you?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing to worry about, because you're on flat ground and avalanche danger only matters on steep slopes"
+        },
+        {
+          "id": "b",
+          "text": "The snowpack just collapsed on a weak layer, so it is unstable and nearby connected slopes may release; move away from steep terrain and its runout"
+        },
+        {
+          "id": "c",
+          "text": "Not much, because if a slope does release, your group can call for help and wait for search and rescue"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "Most avalanches start on slopes within a certain range of angles. What is the lower end of that range?",
+      "unit": "degrees"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Name two red-flag observations you can make in the field that signal unstable snow."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose a, stopping on the flat valley floor right below a 40-degree slope after heavy snowfall. That spot is in the slope's runout zone, where avalanche debris can reach, so it is not safe. The right answer is b, stopping only once out of the runout and away from connected steep terrain. Choosing a is the M1 belief that flat ground below a slope is safe."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner answered 36, which matches arctan(50 / 70), about 35.5 degrees, rounded to the nearest degree, within the 1-degree tolerance."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner named the start zone and the track in the right order but left out the runout zone, so the answer is two of three parts. Missing the runout zone fits the learner's habit of not counting flat ground below a slope as part of the avalanche path, but the item asks for recall of the parts rather than a judgment about safety, so it gets partial credit with no misconception tagged."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner chose b: a whumpf means a weak layer collapsed, which is direct evidence of instability, and the right response is to move away from steep terrain and its runout."
+      },
+      {
+        "id": "q5",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner answered 30, the lower end of the 30 to 45 degree range where most avalanches start."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Shooting cracks is a valid red flag. 'When it's really windy' is not: the red flag is wind loading, meaning wind moving snow onto lee slopes, not wind by itself, which is the same confusion noted in the learning record. With one valid red flag out of the two asked for, the answer gets partial credit."
+      }
+    ]
+  }
+}

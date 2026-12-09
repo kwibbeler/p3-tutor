@@ -1,0 +1,54 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Heavy new snow is a red flag, and avalanches from a 40-degree slope can run far out onto the flat ground below. The safe place to stop is outside the runout zone, on ground not connected to steep terrain above. Option a treats the flat runout as safe, and option c relies on outside rescue that would almost never arrive in time.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 36,
+      "tolerance": 1,
+      "rationale": "Slope angle = arctan(rise / run) = arctan(50 / 70) = arctan(0.714), which is about 35.5 degrees and rounds to 36. A tolerance of 1 degree also accepts 35, from rounding the other way. Either way, the slope is in the 30 to 45 degree range where most avalanches start."
+    },
+    {
+      "id": "q3",
+      "answer": "start zone, track, runout zone",
+      "accepted": [
+        "start zone, track, runout",
+        "starting zone, track, runout zone",
+        "release zone, track, runout zone",
+        "start zone, path, runout zone"
+      ],
+      "rationale": "A right answer must name all three parts in order: the start zone where the slide releases, the track it runs down, and the runout zone where it slows and the debris piles up."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A whumpf is the sound of a weak layer in the snowpack collapsing, which is direct evidence of instability, and it can trigger slopes above or beside you even from flat ground. Option a ignores that the flat ground is connected to the slope, and option c relies on outside rescue instead of avoiding the hazard.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": 30,
+      "tolerance": 0.5,
+      "rationale": "Most avalanches start on slopes of about 30 to 45 degrees, so the lower end is 30 degrees."
+    },
+    {
+      "id": "q6",
+      "answer": "recent avalanches and shooting cracks",
+      "accepted": [
+        "any two of: recent avalanches on similar slopes, shooting cracks, whumpfing (collapsing), heavy new snow, wind loading, rapid warming"
+      ],
+      "rationale": "A right answer must name two different red flags from the lesson: recent avalanches on similar slopes, shooting cracks, whumpfing (collapsing), heavy new snow or wind loading within the last day or two, or rapid warming. General statements like 'bad weather' or 'lots of snow on the ground' are not enough."
+    }
+  ]
+}

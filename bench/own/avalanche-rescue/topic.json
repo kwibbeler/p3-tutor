@@ -1,0 +1,55 @@
+{
+  "id": "avalanche-rescue",
+  "title": "Avalanche Companion Rescue Fundamentals",
+  "learner_summary": "The learner is an adult recreational backcountry skier who has done a few guided tours and owns a beacon, probe, and shovel. They have read about avalanche danger ratings but have not taken a formal avalanche course or ever practiced a rescue.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Recognize avalanche terrain (the slope angles where most avalanches start, plus start zones, tracks, and runout zones) and the red-flag signs of instability such as recent avalanches, shooting cracks, whumpfing, and heavy new snow or wind loading."
+    },
+    {
+      "id": "O2",
+      "text": "Carry out the companion rescue sequence for a fully buried person: a beacon search through the signal, coarse, and fine phases, then pinpointing with a probe, then strategic shoveling."
+    },
+    {
+      "id": "O3",
+      "text": "Make sound decisions and organize the group during a rescue, including checking scene safety, deciding when to call for outside help, assigning roles, and handling more than one burial."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "When a search begins, every rescuer switches their beacon from transmit to search mode, because a beacon left transmitting sends a false signal that can lead searchers away from the buried person."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Starting at the lowest beacon reading, the rescuer probes at 90 degrees to the snow surface (not straight down) in a spiral with about 25 cm between holes, and leaves the probe in place after it strikes the person."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Shoveling starts downhill of the probe at a distance of about 1.5 times the burial depth (less on steep slopes), so diggers reach the person from the side instead of digging straight down on top of them."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "Avalanche danger only matters while you're on a steep slope, so flat or gentle terrain at the bottom of a slope is a safe place to stop.",
+      "correction": "Most avalanches start on slopes of about 30 to 45 degrees, but they can run far out onto flat ground below. Standing in a runout zone, or on gentle terrain connected to steep slopes above, still exposes you, and slopes can sometimes be triggered remotely from below or beside them."
+    },
+    {
+      "id": "M2",
+      "text": "If someone is buried, the best thing to do is go for help or wait for search and rescue, since they have the training and equipment.",
+      "correction": "A fully buried person's chance of survival drops steeply after the first 10 to 15 minutes, mostly from suffocation, and organized rescue almost never arrives in that time. The companions on scene are the person's best chance. If there are enough people, one can call for help while the others search, but nobody should leave the scene to get help before the search is done."
+    }
+  ]
+}
