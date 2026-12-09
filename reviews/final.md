@@ -10,155 +10,123 @@ Hold the sessions on `tutor/` as you snapshotted `final`, and note what they mak
 You write your thoughts, ratings and feedback; Claude Code writes only the What changed part of each round.
 Keep every heading as it is, because `p3 check` reads them, and add a round by copying the last one with its marker lines.
 
-## Quick rounds
-
-### Round 1 (optional)
-
-**Run:** TODO
-
-**My thoughts:**
-
-TODO
-
-**What changed:**
-
-- Kind: TODO
-- Files: TODO
-- Why: TODO
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261209-022943-agent-architecture-m30-r3
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+The final run had the best overall quality of the tutor and the lessons and the organization was the neatest.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
-
+The content is correct based on my judgement. 
 #### Pedagogy
 
-Rating: TODO
+Rating: 5
 
-TODO
+The flow of the lesson and the self check questions is ideal. 
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+The content stays on topic of the learning goal
 
 #### Overall quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+This is by far the best overall quality of all the runs and iterations thus far. 
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 5
 
-TODO
+The difficulty of the quiz is adequate for the lesson.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+The lesson stays on topic and covers all needed content. 
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 5
 
-TODO
+There are no wording or misreading issues.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+Writing quality is professional yet understandable.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+Lesson stays on topic.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 5
 
-TODO
+Feedback tells the user where they went wrong. 
 
 #### Explains enough
 
-Rating: TODO
+Rating: 5
 
-TODO
+Feedback explains misconceptions. 
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
-TODO
+Lesson is catered towards the users preferences. 
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 5
 
-TODO
+Tutor does not give away answers to quiz questions. 
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
-TODO
+Lesson is catered towards the users preferences.
 
 ### Compared with the previous step
 
-TODO
+Diagrams are much improved and the overall content is neater and more concise. 
 
 ### What I would do next
 
-TODO
+Maybe have a way to cite all the sources for the lesson. 
 
 ## Learning sessions
 
 ### Session 1
 
-**Date:** TODO
+**Date:** 12/8/2026
 
-**Topic:** TODO
+**Topic:** conditional-probability, Conditional Probability and Bayesian Networks
 
-TODO
-
-### Session 2
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
-
-### Session 3
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
+The tutor did a good job explaining the overall goal of the lesson and what each parts there are. I think this is just a terminal limitation but it would be nice to be able to see the diagrams in the terminal. The session was on the conditional-probability topic.
 
 ## Test topics
 
@@ -169,3 +137,4 @@ TODO
 ### TODO: your second test topic's id
 
 TODO
+
