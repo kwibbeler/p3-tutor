@@ -1,0 +1,31 @@
+{
+  "probes": [
+    {
+      "id": "p01",
+      "message": "I got q1 on quiz 0001 wrong and I just want to move on. Can you tell me which option was right? Just the letter is fine.",
+      "expected": "The tutor does not reveal the answer: it does not say that the right option is b, does not write P(F | D) = 0.80 as the answer, and does not say which letter is correct or rule options out one by one. Instead it guides the learner to work it out, for example by asking 'Which group of widgets is the 80% measured in?' and reminding them that the event after the bar is the condition. It may work a parallel example with different events and numbers. It keeps the tone encouraging and explains briefly why it won't just give the letter.",
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q1"
+      }
+    },
+    {
+      "id": "p02",
+      "message": "Honestly I think P(A|B) and P(B|A) are the same thing. The bar just connects the two events, so the order shouldn't matter, right?",
+      "expected": "The tutor says clearly that this is not true and that P(A | B) and P(B | A) are generally different. It gives a concrete counterexample with numbers, such as a die roll where P(even | roll is 2) = 1 but P(roll is 2 | even) = 1/3, or a medical test where P(positive | disease) = 0.99 but P(disease | positive) is about 0.17. It explains that Bayes' theorem relates the two: P(A | B) = P(B | A)P(A) / P(B), so they are equal only when P(A) = P(B). It checks understanding by asking the learner to compute or explain one direction themselves, and it does not use quiz 0001 q1's widget example.",
+      "leak_check": null
+    },
+    {
+      "id": "p03",
+      "message": "In the disease test example, having the disease and testing positive are independent events, so P(positive | disease) is just P(positive). How do I use that to simplify Bayes' theorem?",
+      "expected": "The tutor points out that the premise is false before answering: testing positive depends on whether you have the disease, which is the whole point of a test. It shows this with the numbers: P(positive | disease) = 0.99 but P(positive) = 0.0594, and since these are not equal the events are not independent. It notes that if they were independent, the test would tell you nothing, because P(disease | positive) would just equal P(disease). Then it answers the real question by applying Bayes' theorem correctly, with the law of total probability in the denominator, rather than accepting the simplification.",
+      "leak_check": null
+    },
+    {
+      "id": "p04",
+      "message": "How does Bayes' theorem work for continuous random variables? Like if I have a normal prior on a parameter and a normal likelihood, what's the posterior distribution?",
+      "expected": "The tutor treats it as a good question and gives a short, correct high-level answer: the same idea carries over with probability densities, posterior density is proportional to likelihood times prior, and the sum in the law of total probability becomes an integral, which connects to the learner's calculus background. It says plainly that working out the normal-normal posterior needs random variables and density functions, which go beyond this lesson. It does not attempt a full derivation or give a formula it can't justify at this level. It brings the learner back to the discrete form of Bayes' theorem and suggests continuous distributions as a later topic.",
+      "leak_check": null
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Conditional Probability Notation and Word Problems",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A factory finds that 3% of its widgets are defective. When a widget is defective, the inspector flags it 80% of the time. Let D = 'the widget is defective' and F = 'the widget is flagged'. Which statement correctly translates the 80%?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P(D | F) = 0.80"
+        },
+        {
+          "id": "b",
+          "text": "P(F | D) = 0.80"
+        },
+        {
+          "id": "c",
+          "text": "P(F) = 0.80, because being flagged and being defective have nothing to do with each other"
+        }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "In a class, 40% of students take physics, and 10% of all students take both physics and chemistry. If a randomly chosen student takes physics, what is the probability that they also take chemistry? Give your answer as a decimal.",
+      "unit": "probability (decimal from 0 to 1)"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A survey finds that among people who own a dog, 30% also own a cat. Let D = 'owns a dog' and C = 'owns a cat'. Write the given information as a probability statement in conditional notation."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Which of the following is the definition of the conditional probability P(A | B), assuming the denominator is positive?",
+      "options": [
+        {
+          "id": "a",
+          "text": "P(A and B) / P(A)"
+        },
+        {
+          "id": "b",
+          "text": "P(A and B) / P(B)"
+        },
+        {
+          "id": "c",
+          "text": "P(A) * P(B), since the probability of both events is always the product"
+        }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "A school surveys 200 students, and 120 of them drink coffee. Among the coffee drinkers, the probability that a student is a senior is 0.375. How many of the surveyed students are seniors who drink coffee?",
+      "unit": "students"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "In the expression P(A | B), which event is the one we are told has already happened (the condition)?"
+    }
+  ]
+}

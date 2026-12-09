@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "The learner chose a, P(D | F) = 0.80, but the 80% is measured among defective widgets, so the correct translation is P(F | D) = 0.80 (option b). Choosing a swaps the event and the condition, which is the M1 belief that P(A | B) and P(B | A) are the same."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner answered 0.25, which matches P(C | P) = P(P and C) / P(P) = 0.10 / 0.40 = 0.25 exactly, well within the 0.005 tolerance."
+      },
+      {
+        "id": "q3",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "The learner wrote P(C|D), which puts the event and the condition in the right order (cat owners measured among dog owners), so the notation is right. But the item asks for the given information as a probability statement, and the response leaves out the value 0.3. It is not one of the accepted forms, but the key idea is there, so partial credit fits."
+      },
+      {
+        "id": "q4",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner chose b, P(A and B) / P(B), which is the definition of P(A | B) when P(B) > 0."
+      },
+      {
+        "id": "q5",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "The learner answered 75, which is 0.375 * 200. But 0.375 is P(senior | coffee), so it applies only to the 120 coffee drinkers: 0.375 * 120 = 45. The tolerance is 0, so 75 is wrong. Using the whole group as the base treats the conditional probability as if it were the joint probability P(senior and coffee), which neither M1 nor M2 describes, so no misconception is tagged."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "The learner answered B, which matches the key: the event after the bar in P(A | B) is the condition."
+      }
+    ]
+  }
+}

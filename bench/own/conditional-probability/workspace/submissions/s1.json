@@ -1,0 +1,30 @@
+{
+  "quiz": "0001",
+  "learner": "Sam Rivera",
+  "answers": [
+    {
+      "id": "q1",
+      "response": "a"
+    },
+    {
+      "id": "q2",
+      "response": 0.25
+    },
+    {
+      "id": "q3",
+      "response": "P(C|D)"
+    },
+    {
+      "id": "q4",
+      "response": "b"
+    },
+    {
+      "id": "q5",
+      "response": 75
+    },
+    {
+      "id": "q6",
+      "response": "B"
+    }
+  ]
+}

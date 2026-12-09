@@ -1,0 +1,56 @@
+{
+  "id": "conditional-probability",
+  "title": "Foundations of Conditional Probability",
+  "learner_summary": "The learner in a college level STEM student. They have not taken a probability course before but they have taken calculus 1-3 and differential equations",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Understand the notation and naming conventions for conditional probability and how to translate a word problem into what we are given and what we need to find. "
+    },
+    {
+      "id": "O2",
+      "text": "Understand Bayes' theorem, how it was dervived, and how to apply it to various problems."
+    },
+    {
+      "id": "O3",
+      "text": "Show whether two events are independent of one anther or not"
+    }
+  ],
+  "facts": [
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "Bayes' theorem states P(A|B) = P(B|A)P(A) / P(B), and it holds only when P(B) > 0. P(A) is the prior, P(B|A) is the likelihood, and P(A|B) is the posterior."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "Bayes' theorem comes from applying the definition of conditional probability, P(A|B) = P(A and B) / P(B), in both directions: P(A and B) = P(A|B)P(B) = P(B|A)P(A). Dividing both sides by P(B) gives the theorem."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "When P(B) is not given directly, it is found with the law of total probability: P(B) = P(B|A)P(A) + P(B|A^c)P(A^c). For example, if a disease has 1% prevalence, the test detects it 99% of the time, and it gives a false positive 5% of the time, then P(disease | positive) = (0.99)(0.01) / [(0.99)(0.01) + (0.05)(0.99)] = 0.0099 / 0.0594 = 1/6, or about 16.7%."
+
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "P(A|B) and P(B|A) are the same thing, so a test that is 99% accurate means a positive result gives a 99% chance of having the disease.",
+      "correction": "P(A|B) and P(B|A) are generally different. Bayes' theorem relates them through the ratio P(A)/P(B), so when P(A) and P(B) are both positive they are equal only if P(A) = P(B). In the disease-test example, P(positive | disease) = 0.99 but P(disease | positive) is about 0.167, because the low base rate (1%) means most positives come from the large healthy group."
+    },
+    {
+      "id": "M2",
+       "text": "Independent events and mutually exclusive (disjoint) events are the same thing, since both seem to mean the events 'have nothing to do with each other.'",
+      "correction": "Events A and B are independent when P(A and B) = P(A)P(B), or equivalently P(A|B) = P(A) when P(B) > 0. Mutually exclusive means P(A and B) = 0. If both events have positive probability and are mutually exclusive, they must be dependent: P(A and B) = 0 but P(A)P(B) > 0, and learning that B happened makes P(A|B) = 0."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The 80% is a rate measured only among defective widgets, so D is the condition (we know it happened) and F is the event being measured: P(F | D) = 0.80. Option a flips the condition and option c drops the condition entirely.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 0.25,
+      "tolerance": 0.005,
+      "rationale": "Let P = takes physics and C = takes chemistry. Given P(P) = 0.40 and P(P and C) = 0.10, find P(C | P) = P(P and C) / P(P) = 0.10 / 0.40 = 0.25."
+    },
+    {
+      "id": "q3",
+      "answer": "P(C | D) = 0.3",
+      "accepted": [
+        "P(C|D) = 0.3",
+        "P(C|D) = 0.30",
+        "P(C|D) = 30%",
+        "Pr(C|D) = 0.3"
+      ],
+      "rationale": "A right answer must put C (owns a cat) before the bar and D (owns a dog) after it, because the 30% is measured among dog owners, and it must give the value 0.3. Writing P(D | C) = 0.3 flips the condition; writing P(C | D) with no value only partly translates the statement."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "By definition P(A | B) = P(A and B) / P(B) for P(B) > 0: we restrict the sample space to B and ask what fraction of it also lies in A. Option a divides by the wrong event, and option c is the product rule for independent events only.",
+      "distractors": {
+        "a": "M1",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": 45,
+      "tolerance": 0,
+      "rationale": "The 0.375 is P(senior | coffee), so it applies only to the 120 coffee drinkers, not all 200 students: 0.375 * 120 = 45. Using 200 gives 75, which treats the conditional probability as if it were P(senior and coffee)."
+    },
+    {
+      "id": "q6",
+      "answer": "B",
+      "accepted": [
+        "event B",
+        "the event B"
+      ],
+      "rationale": "In P(A | B) the event after the bar, B, is the condition we are told has happened; A is the event whose probability we want."
+    }
+  ]
+}
