@@ -115,9 +115,15 @@ Read `references/LESSONS.md` and `references/lesson-template.html`, then the tit
    Add the sources to `RESOURCES.md` in the format in `references/RESOURCES-FORMAT.md`.
 3. **Plan to the minutes:** split the lesson into sections with a word budget for each, as `references/LESSONS.md` explains, so the whole lesson fits the requested length.
 4. **Write the lesson** to `lessons/NNNN-<slug>.html`, following `FORMATS.md` and the template: beautiful and self-contained, with figures, worked examples, practice with immediate feedback, and citations.
-5. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
-6. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
-7. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
+   Near the opening, right after the win is pinned down, call the `course-mapper` subagent with the objective id, the lesson's title and its planned slug, and place what it returns (a "you are here" diagram, or its one-line fallback for a first lesson) right after the opening's win statement.
+   For every warm-up, comprehension check and faded practice point, do not write a reveal-only block yourself; call the `practice-writer` subagent once per block with the concept, the question, the accepted answer and its reason, and place the HTML and script it returns at that point in the lesson, so the learner types or picks an answer and submits it before any feedback appears.
+5. **Review it once** with the `lesson-reviewer` subagent: hand it the lesson's path, the objective id and the requested length, and the workspace root, and wait for its findings.
+   Act on every finding that holds up: add the missing "why", turn a reveal-only check into a real attempt first, state the objective plainly, or fix a figure its reading flags as likely to overflow.
+   Send the revised lesson back for a second look only if you made a substantial change; two passes is the limit, so finish with your own best judgment on anything it still disputes after that.
+   Append one line to `review-log.md` at the workspace root (create it if missing): the lesson reviewed, how many passes it took, how many findings came back each pass, and how many you acted on versus overruled, so the loop's effect stays visible after the session ends.
+6. **Write a short quiz and its key** on the lesson's objective, in the same pass: four or five items, as `references/QUIZZES.md` describes, none of them a repeat of the lesson's practice questions.
+7. **Keep the workspace current:** a cheat sheet in `cheatsheets/` when the lesson holds something worth looking up later, and `NOTES.md` for anything you learned about the learner.
+8. **Finish** with a short message: the lesson's path and what it covers, that a quiz is ready when they are, and a reminder that they can ask you anything about it.
    Never put a quiz answer in the message.
 
 ## Quiz

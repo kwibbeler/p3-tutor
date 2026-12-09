@@ -9,26 +9,20 @@ The question under each heading is there to get you started; delete it when you 
 
 ## How I like things explained
 
-<!-- Big picture first, or a concrete example first? Analogies, diagrams, math, code, stories? -->
-Start with a concrete example, then give the general idea.
-Define each new term the first time it appears.
+I like things explained first with the general idea and how it related to my question and then relate that general idea to a concrete example that shows how to concept can be applied. I would like new terms explained the first time they are introduced and I like having diagrams or visuals when applicable to aide the description. 
 
 ## Examples I relate to
 
-<!-- Your major, your hobbies, your job, sports, games, cooking: whatever makes an example click for you. -->
-Everyday situations, and simple engineering examples.
+In terms of school hobbies, I like things explained in the context of computer science algorithms or mathematical statistics as my background is in computer science and data science with an emphasis in statistics. Outside of the classroom I like to cooking new recipes and do anything outdoors. So camping, skiing, hiking, backcountry skiing, trail running, mountain biking and cycling are all activities that I spend my free time enjoying so I would relate to examples in these realms. 
 
 ## How long and how dense
 
-<!-- Short and dense, or roomy with more worked examples? Bullet points or paragraphs? -->
-Short paragraphs in plain language, one idea at a time, with a worked example for anything new.
+I do not like responses to be long and dense, then I get lost in the text and have a hard time focusing. Instead I like a short response that answers the question and then if applicable explaining it with a visual example or in a context that I am familiar with. Bullet points and equations are great for me.  
 
 ## How I like feedback
 
-<!-- Blunt or gentle? Just the fix, or the reasoning too? How much praise? -->
-Tell me plainly what was right and what was wrong, why, and what to do next.
+I don't need any praise, and I always want the reasoning for a fix, not just the fix itself. You can be blunt with me and if I disagree then we can engage in a discussion to find a solution. 
 
 ## How I like to be talked to
 
-<!-- Casual or formal? Questions back to make me think, or straight answers? -->
-Friendly and direct, without filler or flattery.
+I like conversations more on the formal side, and I would prefer straight answers. No filler or flattery please, you can be direct.
