@@ -1,0 +1,80 @@
+{
+  "is_error": false,
+  "duration_api_ms": 218858,
+  "num_turns": 22,
+  "stop_reason": "end_turn",
+  "session_id": "186642c4-4119-4dbd-ade1-0d9ebaf6e733",
+  "total_cost_usd": 0.868404,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 63162,
+    "cache_read_input_tokens": 685860,
+    "output_tokens": 18437,
+    "output_tokens_details": {
+      "thinking_tokens": 11040
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 63162,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 384,
+        "cache_read_input_tokens": 67921,
+        "cache_creation_input_tokens": 821,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 821
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 28,
+      "outputTokens": 18437,
+      "cacheReadInputTokens": 685860,
+      "cacheCreationInputTokens": 63162,
+      "webSearchRequests": 0,
+      "costUSD": 0.861369,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 5870,
+      "outputTokens": 233,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0070350000000000005,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz is ready: `quizzes/0002.json` and its key `keys/0002.json`, six items on O4 (workflows vs. agents — who owns the control flow, and when a fixed workflow is the better choice), grounded in the makerspace assistant's own steps (manual search, booking, training checks).\n\nA few notes:\n- This quiz is ahead of any lesson — there's no `lessons/*` file on O4 yet, so I checked the core idea against Anthropic's \"Building Effective Agents,\" now logged in `RESOURCES.md`.\n- Four MCQs and two short-answer items, mixing a straightforward definition check, two \"which would you build\" scenarios (one workflow, one agent), a cost/budget tradeoff tied to your sponsor's constraint, and two short items asking you to state or apply the \"who decides the next step\" criterion yourself.\n- The key introduces six new misconception ids (M7–M12) for ways learners conflate \"agent\" with tool use, LLM use, or raw capability, instead of control-flow ownership — noted in `NOTES.md` for future grading.\n\nNo answers are in this message. Want to take it now in the chat, or save it for later?",
+  "ttft_ms": 2500,
+  "ttft_stream_ms": 1156,
+  "time_to_request_ms": 102,
+  "type": "result",
+  "duration_ms": 219592,
+  "uuid": "74f97356-5fea-4fbb-809d-787f66bbcb88"
+}

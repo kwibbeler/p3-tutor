@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what decides what happens next in a workflow, compared with what decides what happens next in an agent?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says a step counts as \"the agent part\" of the assistant because it calls a language model to read the student's message. What actually decides whether a step is workflow code or agent behavior?",
+      "options": [
+        {"id": "a", "text": "Whether the step's code calls a language model anywhere while it runs"},
+        {"id": "b", "text": "Whether the model itself picks what comes next, instead of the code fixing that order in advance"},
+        {"id": "c", "text": "Whether the step calls more than one tool before it hands back a result"},
+        {"id": "d", "text": "Whether a person could still step in and review the result before it is used"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A step in the makerspace assistant runs the same way for every student who finishes orientation: (1) mark the orientation complete in the database, (2) email a confirmation, (3) unlock booking eligibility, always in that order. Would you build this as a fixed workflow or an agent? Give one reason."
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks, \"Can I use the CNC router for my project, and what do I need to learn first?\" Answering well might need checking the student's training record, searching one or more machine manuals, and maybe checking the calendar, and which of these are needed, and in what order, depends on what the assistant finds along the way. Which architecture fits this request, a fixed workflow or an agent, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Suppose either a fixed workflow or an agent could handle the orientation-completion task from an earlier question equally well. What do you give up by building it as an agent instead of a workflow?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The assistant always checks the student's training record and the equipment calendar first, in that fixed order, every time. After that, it does not follow one fixed next step: depending on what it finds, it decides for itself whether to re-check the calendar, ask the student a clarifying question, or go ahead and write the final answer, choosing each time based on what it has seen so far. In one or two sentences, which of these two parts fits a fixed workflow and which fits agent-style behavior, and why?"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 456838,
+  "num_turns": 11,
+  "stop_reason": "end_turn",
+  "session_id": "78462775-c755-41ef-b0c6-ff154af380d6",
+  "total_cost_usd": 1.3503287999999993,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 8774,
+    "cache_read_input_tokens": 561401,
+    "output_tokens": 4904,
+    "output_tokens_details": {
+      "thinking_tokens": 1895
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 8774
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 560,
+        "cache_read_input_tokens": 65939,
+        "cache_creation_input_tokens": 1196,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1196,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 66,
+      "outputTokens": 35785,
+      "cacheReadInputTokens": 1240406,
+      "cacheCreationInputTokens": 110463,
+      "webSearchRequests": 0,
+      "costUSD": 1.3503287999999993,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is complete. Summary:\n\n**`grades/0001-s2.json`** (submission s2, quiz 0001): 4/6 correct, 2 partial, 1 wrong — **q1, q2, q5 correct**; **q3 wrong** (picked \"it'll fix itself\" over a step limit — M6); **q4 partial** (count right, but reasoning still shows the model \"running\" the tool itself — M4, caught in review and corrected from an initial `correct`); **q6 partial** (picks a tool by name alone rather than its full description).\n\nReview took 2 passes: pass 1 caught the q4 miscall, pass 2 confirmed the fix and found nothing else. Logged in `review-log.md`.\n\nI wrote two learning records — `0003` (M4 persists despite correct arithmetic, answering the open question from record 0002) and `0004` (M6: assumes a stuck loop self-corrects) — and updated `NOTES.md` with both plus the unaddressed q6 gap. No glossary term qualified this round.\n\n**Next step:** re-teach the tool-execution boundary and stopping conditions directly (not just via call counts), then have Riley redo q3, q4 and q6 from memory. `submissions/s1.json` (the same quiz's first attempt) is still ungraded if you want that scored too.",
+  "ttft_ms": 2365,
+  "ttft_stream_ms": 1239,
+  "time_to_request_ms": 32,
+  "type": "result",
+  "duration_ms": 70121,
+  "uuid": "db1ab6bb-e75f-4266-a558-63295b042369"
+}

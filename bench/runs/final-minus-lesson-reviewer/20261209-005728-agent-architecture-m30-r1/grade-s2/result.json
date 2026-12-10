@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 336362,
+  "num_turns": 11,
+  "stop_reason": "end_turn",
+  "session_id": "6dae2065-e642-4240-8857-99ea0515b8c2",
+  "total_cost_usd": 1.1541364500000002,
+  "usage": {
+    "input_tokens": 20,
+    "cache_creation_input_tokens": 9212,
+    "cache_read_input_tokens": 575993,
+    "output_tokens": 4767,
+    "output_tokens_details": {
+      "thinking_tokens": 1367
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 9212
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 503,
+        "cache_read_input_tokens": 61635,
+        "cache_creation_input_tokens": 705,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 705,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 68,
+      "outputTokens": 26531,
+      "cacheReadInputTokens": 1191284,
+      "cacheCreationInputTokens": 99154,
+      "webSearchRequests": 0,
+      "costUSD": 1.1541364500000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded quiz 0001's submission s2 and written everything per `FORMATS.md`.\n\n**Result:** 3 correct (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3) — written to `grades/0001-s2.json`.\n\n- **q3 (wrong, M6):** picked \"it'll fix itself eventually\" for a stuck 40-step loop — the belief that more steps without a change will change the outcome. The real fix is a step limit.\n- **q4 / q6 (partial):** got the right numbers/gist, but phrased it as the model \"running\" tools or knowing them \"by name\" alone, rather than requesting them from a full description that the program then executes.\n- **q1, q2, q5 (correct):** loop structure, what the model outputs at a tool call, and what the program does with a tool's result are all solid.\n\nThe `grade-reviewer` subagent caught two spots where feedback and the summary slipped into praise, which violates Riley's stated \"no praise\" preference — I rewrote both to keep only the reasoning. Logged that pass in `review-log.md`.\n\nI also wrote two learning records: one on the M6 stopping-condition misconception (should steer the next lesson on agent reliability), and one noting Riley recognizes the model-requests/program-runs split in multiple choice but it slips in free-text production — this resolves the \"not yet checked\" item flagged in the earlier agent-loop learning record. Updated `NOTES.md` accordingly; `submissions/s1.json` is still ungraded.",
+  "ttft_ms": 3185,
+  "ttft_stream_ms": 1134,
+  "time_to_request_ms": 31,
+  "type": "result",
+  "duration_ms": 64565,
+  "uuid": "23e4e72e-9a87-4294-9c0b-997709c40230"
+}

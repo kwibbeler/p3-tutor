@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, d. An agent's defining feature is that loop: the model picks an action, the program runs it, and the result feeds back in, repeating until it stops. That structural loop, not a longer prompt or a bigger model, is what turns a single call into a system that acts."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a), which has the model opening the booking system and reading the calendar itself. The model never touches real data directly - it writes a structured request naming check_calendar and the date, and the program runs it and hands back the result. The right answer is (c): at that point, the model's own output is just that request."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, b. All 40 steps already fit in the context, and the loop is repeating with no progress, so a bigger window or a stronger instruction won't help. A step limit that stops the loop and reports back is the right safeguard."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Your answer of 1 treats the three tool calls as something the model does itself inside one turn, but the model only ever outputs a tool request or a final answer - it never runs the tool's code. Each of those outputs is a separate model call: three tool requests plus the final answer is 4 calls in total. Count only the model's own outputs, not the tool runs the program does in between."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the program does send the result back to the model. What's missing is why - it does this so the result becomes part of the model's next input, letting it decide what to do next or write the final answer. Pair the action with its purpose next time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first part is solid: the model picks from the tool descriptions it's given - name and purpose - choosing the one that fits the request. The second claim isn't true, though: the model remembers nothing on its own between questions or sessions; it's stateless, and anything that looks like memory has to be built and fed back in by the program. That's the same assumption as expecting an agent to automatically remember earlier conversations."
+    }
+  ],
+  "summary": "You have the loop itself down solidly (q1, q3), and you're close on both short-answer items. The pattern to fix shows up twice: in q2 and q4 you had the model reading the calendar and running the three tools itself, rather than the program doing that work between separate model calls. Before the next lesson on context and memory, it's worth re-tracing one request step by step and marking, at each step, whether the model or the program is acting - that distinction is exactly what the next topic builds on."
+}

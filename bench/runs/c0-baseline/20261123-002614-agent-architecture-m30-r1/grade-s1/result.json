@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 79979,
+  "num_turns": 17,
+  "stop_reason": "end_turn",
+  "session_id": "cfdc04b5-95ca-40ad-a1e8-ba69d69c5650",
+  "total_cost_usd": 0.40630199999999994,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 33791,
+    "cache_read_input_tokens": 324110,
+    "output_tokens": 7085,
+    "output_tokens_details": {
+      "thinking_tokens": 2876
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 33791,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 288,
+        "cache_read_input_tokens": 51943,
+        "cache_creation_input_tokens": 973,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 973
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 16,
+      "outputTokens": 7085,
+      "cacheReadInputTokens": 324110,
+      "cacheCreationInputTokens": 33791,
+      "webSearchRequests": 0,
+      "costUSD": 0.40630199999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded submission `s1.json` against quiz `0001` and written `grades/0001-s1.json`, plus a learning record and a `NOTES.md` update.\n\n**Score:** 2 correct (q1, q3), 2 partial (q5, q6), 2 wrong (q2, q4).\n\nThe pattern that matters: q2 and q4 both show the same misconception (M4) — that the model runs the tool itself, rather than just requesting it and letting the program run it. That's worth targeted practice before moving on. q6 also slipped in an unprompted claim that the model remembers past sessions on its own (M3) — flagged for when we cover memory next.\n\nStill open: `submissions/s2.json` (Riley's spaced-practice retake, four days later) hasn't been graded yet — want me to grade that one too, so we can see whether the M4 mix-up held or cleared up on its own?",
+  "ttft_ms": 2017,
+  "ttft_stream_ms": 1473,
+  "time_to_request_ms": 16,
+  "type": "result",
+  "duration_ms": 80086,
+  "uuid": "278d3d1f-2c83-44ac-bfab-55161bce55e2"
+}

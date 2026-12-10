@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant answers a question correctly by referring to something you told it four messages ago, in the same chat. Why is that earlier fact available to the model right now?",
+      "options": [
+        {"id": "a", "text": "The model keeps a running memory of the chat that updates on its own as messages arrive"},
+        {"id": "b", "text": "The program resends that earlier message as text inside this call's input, along with the rest"},
+        {"id": "c", "text": "The model was retrained on this chat's messages the moment they were sent"},
+        {"id": "d", "text": "The context window stores a permanent copy of the chat on the model's servers"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A staff member closes the booking assistant's chat on Monday after it records a student's completed training. On Thursday, the student opens a brand-new chat and asks to book that machine. With no other design changes, what does the assistant's context window contain at the start of Thursday's chat?",
+      "options": [
+        {"id": "a", "text": "Monday's messages, summarized into a short note automatically"},
+        {"id": "b", "text": "Nothing from Monday; only the system prompt, tool definitions and Thursday's new question"},
+        {"id": "c", "text": "Monday's full transcript, since the model remembers every past session by default"},
+        {"id": "d", "text": "Only the one fact that training was completed, pulled in automatically by the context window"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool definitions total 1,000 tokens. A typical question and answer add 200 tokens. If you instead load the entire 15,000-token laser-cutter manual into the system prompt for every request, how many more input tokens (system prompt + tool definitions + manual, ignoring the question) does one request use compared to not loading the manual at all?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant writes \"student 1042 completed 3D-printer training\" to a record file right after training finishes. In one or two sentences, what else has to happen before a brand-new session, weeks later, can answer a question using that fact?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes switching to a model whose context window is much larger, arguing it will let the booking assistant answer any question about the machine manuals without any other design changes. What is the strongest objection to that argument?",
+      "options": [
+        {"id": "a", "text": "A larger window only raises how much one session's own transcript can hold; it does not, by itself, select which part of a manual matters for a given question"},
+        {"id": "b", "text": "A larger window makes every request slower to answer, regardless of what's actually being asked"},
+        {"id": "c", "text": "A larger window is only available on models that cannot call tools at all"},
+        {"id": "d", "text": "A larger window stops the system prompt and tool definitions from being resent on every call"}
+      ]
+    }
+  ]
+}

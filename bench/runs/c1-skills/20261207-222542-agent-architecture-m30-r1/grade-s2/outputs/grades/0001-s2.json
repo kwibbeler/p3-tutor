@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "d is right. What makes it an agent is the loop structure itself: the model picks an action, the action runs, the result comes back, and that repeats. A longer prompt or a bigger context window changes what one call can do, not whether there's a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "c is right. The model's output when it calls a tool is just a structured request naming check_calendar and its arguments - no calendar data, no tool code. The program reads that request and runs the tool."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked c, 'left to run longer, it will eventually fix the bug.' That's M6: treating the loop as self-correcting given enough steps. But 40 identical steps with the same failing test already sitting in context is evidence it's stuck, not converging - more steps won't change that. The safeguard is structural: a step limit (b) that ends the loop and reports back, so a person looks at it."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is the right count. But your reasoning has the model 'running' check_calendar, search_manuals and check_training_record itself, just one per call - that's M4, the model executing tools directly. The model only ever requests a tool; the program runs it and hands back the result, and that handback is still a separate model call. You landed on the right number, but via that belief rather than from counting calls = tool requests + final answer."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you have both pieces: the result goes back in as the model's next input, and that's specifically so the model can decide its next move. The group-chat analogy is apt - each tool result is like a new message the model reads before it replies."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but not the whole story - the model is actually given a full description (name plus what the tool does, sometimes its parameters), and it matches that description to the request. A tool named ambiguously, like process_request, would need that description to be picked correctly; the name alone can mislead."
+    }
+  ],
+  "summary": "You've got the loop's shape down solid: q1, q2 and q5 show you know the model only requests actions and the program carries them out and reports back. What's still shaky is q3's stopping condition (M6 - no loop fixes itself by running longer) and, more importantly, q4: even with the right number, your own phrasing still has the model 'running' tools itself (M4), the same thing you correctly ruled out one question earlier in q2. That gap between picking the right MCQ answer and describing it in your own words is the thing to close. Next step: before the context-and-memory lesson, redo q4 and q6 from scratch in your own words, out loud, forcing yourself to say 'the model asks for X, the program runs X' every time - that's the boundary M4 keeps blurring."
+}

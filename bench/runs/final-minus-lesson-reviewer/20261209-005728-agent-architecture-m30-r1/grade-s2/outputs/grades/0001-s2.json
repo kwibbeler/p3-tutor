@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes it an agent is the loop itself, model picks an action, the program runs it, the result feeds back, repeat until done, not a bigger model or a longer prompt."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. At that point the model's output is just a structured request naming check_calendar and its arguments. It never touches the booking system or the tool's code directly, the program does that part after."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked c, no change, it'll eventually fix the bug. That's the belief that an agent loop is self-correcting if you just let it run, but 40 identical steps with the same failing test is evidence against that, not for it: nothing in the setup changes, so nothing in the outcome will either. The fix is a step limit that ends the loop and hands the problem to a person, not more patience."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number is right, 4. But you wrote 'the model can only run one tool itself each time it's called' - the model doesn't run the tool, it requests one tool and the program runs it; that's a different split of labor than what you described. Three tool requests (check_calendar, search_manuals, check_training_record) plus one call for the final answer is still 4, but say 'requests' not 'runs' so the mental model matches what's actually happening."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The result becomes part of the model's next input, and the model takes another turn with it in front of it. That's why the program has to call the model again rather than just showing the user the result directly."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. 'By the name' is part of it, but a name alone can mislead since the model has nothing else to check it against, it can't read check_calendar's code to confirm. It actually picks from the full description it's given: name, what the tool does, and its parameters. Add 'and what it does' to your answer and it's complete."
+    }
+  ],
+  "summary": "q3 shows the misconception that an agent loop is self-correcting without a stopping condition: revisit why a step limit is needed even when nothing in the context looks broken. q4 and q6 reached acceptable answers through language that treats the model as running tools, or picking them by name alone, rather than requesting them from a full description: tighten that distinction next."
+}

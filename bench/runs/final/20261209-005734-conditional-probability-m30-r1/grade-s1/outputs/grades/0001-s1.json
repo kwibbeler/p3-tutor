@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Wrong. You put the condition on the wrong side of the bar, same slip as before (M1). The condition is the event known to have already happened — here that's 'defective' (D), because the 80% is a rate measured only within the subgroup of defective widgets. Correct: P(F | D) = 0.80, not P(D | F)."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. P(C | P) = P(P and C) / P(P) = 0.10 / 0.40 = 0.25. You're restricting the sample space to the physics subgroup (denominator) and asking what fraction of that subgroup also takes chemistry (numerator) — that restriction step is the one to keep watching for in word problems."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. The notation itself is right: C (cat, the measured event) before the bar, D (dog, the condition — 30% is measured among dog owners) after it. But a probability statement needs a value attached. 'P(C|D)' alone is an expression, not a claim; you need P(C|D) = 0.3."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. P(A|B) = P(A and B) / P(B) by definition — restrict to B, then measure the fraction of B that also lies in A."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Wrong. You computed 0.375 x 200 = 75, applying the conditional probability to all 200 students. But 0.375 is P(senior | coffee) — it describes only the 120 coffee drinkers, so it has to multiply the subgroup size, not the total: 0.375 x 120 = 45. This is the same pattern as before: once you have P(A | B), it only ever applies to the group defined by B."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. B is the condition in P(A|B) — the event you're told already happened."
+    }
+  ],
+  "summary": "The formula itself (q4) and direct plug-in arithmetic (q2) are solid. Two real gaps remain: flipping which event goes before/after the bar when the condition isn't the first-mentioned event in the sentence (q1, M1 again), and multiplying a conditional probability by the total population instead of by the conditioned subgroup's size (q5, a recurring pattern not yet corrected). Next step: redo a few word problems where you first circle the phrase that marks the condition ('among X', 'given that X', 'of the X who...') before writing any notation, and for q5-style problems, explicitly write the subgroup size before multiplying."
+}

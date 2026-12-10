@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate closes the chat and opens a brand-new session with the makerspace assistant, which has no memory tool and nothing was ever saved to a file or database. They immediately ask, \"What did we decide about the laser cutter booking flow yesterday?\" What happens?",
+      "options": [
+        {"id": "a", "text": "It answers correctly, because yesterday's conversation is still sitting inside the model."},
+        {"id": "b", "text": "It cannot know what was decided, because nothing outside the model preserved it."},
+        {"id": "c", "text": "It asks the model's own internal log file for yesterday's conversation."},
+        {"id": "d", "text": "It guesses correctly most of the time, since it trained on similar conversations."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run of the agent loop, step 1's input is 200 tokens. At step 2, the model's input includes everything from step 1 (its 200-token input, plus the 50-token tool result step 1 produced) plus a new 30-token addition. About how many tokens is step 2's input, in tokens?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks the assistant one question that needs both a fact from the laser cutter manual and something the assistant should already know about that student from last week's visit. In one or two sentences, what does the program need to do differently to satisfy each of those two needs?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The assistant's CNC router manual is 60 pages. Which design keeps the average per-call token cost lowest across many different student questions about it?",
+      "options": [
+        {"id": "a", "text": "Pasting the entire 60-page manual into the system prompt, since it is written only once."},
+        {"id": "b", "text": "Giving the model a search_manual tool that returns only the relevant snippet per question."},
+        {"id": "c", "text": "Asking the model to summarize the manual from memory before it answers each question."},
+        {"id": "d", "text": "Switching to a model with a context window large enough to fit the whole manual."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You want the assistant to greet a returning student by name and mention their last project, even though this is a brand-new chat window with an empty context window. In one sentence, what does the program need to do to make that possible?"
+    }
+  ]
+}

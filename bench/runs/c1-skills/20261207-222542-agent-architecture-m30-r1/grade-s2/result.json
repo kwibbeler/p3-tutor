@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 113967,
+  "num_turns": 27,
+  "stop_reason": "end_turn",
+  "session_id": "7a95778b-f194-46d9-b4b7-291dd22bbb8c",
+  "total_cost_usd": 0.5718078,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 51468,
+    "cache_read_input_tokens": 386186,
+    "output_tokens": 9806,
+    "output_tokens_details": {
+      "thinking_tokens": 4733
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 51468,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 407,
+        "cache_read_input_tokens": 58358,
+        "cache_creation_input_tokens": 1046,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1046
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 18,
+      "outputTokens": 9806,
+      "cacheReadInputTokens": 386186,
+      "cacheCreationInputTokens": 51468,
+      "webSearchRequests": 0,
+      "costUSD": 0.5718078,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading for `submissions/s2.json` on quiz 0001 is done — `grades/0001-s2.json`.\n\n**Results:** q1 correct, q2 correct, q3 wrong (M6 — believing the loop will self-correct given enough steps), q4 partial (right count of 4, but reasoning has the model \"running\" tools itself — M4), q5 correct, q6 partial (named the tool's name but not the fuller description the model actually matches against).\n\n**Summary for Riley:** the loop structure itself is solid (q1, q2, q5), but two things need work — q3's stopping-condition reasoning, and more notably q4, where the same M4 misconception that was correctly ruled out in q2 resurfaces as soon as Riley has to explain it in their own words rather than pick an option. Next step: redo q4 and q6 from scratch out loud, forcing \"the model asks, the program runs\" each time, before the context-and-memory lesson.\n\nI also logged a learning record (`0003-model-requests-dont-run-tools.md`) flagging that M4 survives MCQ recognition but resurfaces in free-text explanation, and updated `NOTES.md` accordingly. `submissions/s1.json` is still ungraded if you want that one next.",
+  "ttft_ms": 1598,
+  "ttft_stream_ms": 1046,
+  "time_to_request_ms": 62,
+  "type": "result",
+  "duration_ms": 114132,
+  "uuid": "54631006-95c2-4b55-ad68-2e385775f8da"
+}

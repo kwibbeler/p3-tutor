@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 58127,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "418f40c0-025d-491c-8dd4-c334b54e1375",
+  "total_cost_usd": 0.2625945,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 39475,
+    "cache_read_input_tokens": 81335,
+    "output_tokens": 4277,
+    "output_tokens_details": {
+      "thinking_tokens": 2572
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11551,
+      "ephemeral_5m_input_tokens": 27924
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 534,
+        "cache_read_input_tokens": 43826,
+        "cache_creation_input_tokens": 3251,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3251,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 4277,
+      "cacheReadInputTokens": 81335,
+      "cacheCreationInputTokens": 39475,
+      "webSearchRequests": 0,
+      "costUSD": 0.2625945,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No — skip that bowl Saturday, or at least that slope angle.\n\nTwo things stack against you:\n\n- **38° is squarely in the worst range.** Most slab avalanches release on 30–45°, and 35–40° is statistically the peak. You already know this from your terrain work — it's not a borderline case.\n- **A foot of new snow plus a lot of wind is a red flag on its own**, even before you see cracking or hear whumpfing. Wind doesn't just add snow, it redistributes it onto leeward slopes into a dense slab sitting on a weaker layer underneath — classic unstable setup. You don't need the obvious signs to show up for that bowl to be loaded.\n\nThen add the third factor: nobody in your group has practiced a rescue. If that combination (steep + freshly wind-loaded) decides to go while you're on it, you're the beacon-holder you described in your mission, except untested. Survival odds in a burial drop fast with every passing minute, so pairing elevated hazard with zero rescue readiness is the one combination to avoid outright, regardless of how good the skiing looks.\n\nBefore Saturday: check your regional avalanche center's forecast for that aspect and elevation (CAIC, if you're in Colorado). If the danger rating is moderate or higher on wind-loaded aspects, that bowl is off. Lower-angle terrain (under ~30°) is the fallback until you've both seen a forecast you trust and gotten rescue practice in.\n\nQuick check: looking at the conditions you described — slope angle, new snow, wind — which of those are red flags you'd already have named yourself, before even pulling up a forecast?",
+  "ttft_ms": 2926,
+  "ttft_stream_ms": 2251,
+  "time_to_request_ms": 120,
+  "type": "result",
+  "duration_ms": 58315,
+  "uuid": "8aade512-ff46-46db-8f6e-50cc0e2dae2a"
+}

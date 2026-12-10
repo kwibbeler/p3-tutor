@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The makerspace keeps dozens of old incident reports as PDFs. A safety officer asks the assistant about one specific incident from eight months ago. What's the better way to give the assistant access to this archive?",
+      "options": [
+        {"id": "a", "text": "Paste the full text of every incident report into context on every request, regardless of the question asked."},
+        {"id": "b", "text": "Give the assistant a tool to search the archive and open just the one report that matches."},
+        {"id": "c", "text": "Merge every report into a single search index file, and always send that whole merged file."},
+        {"id": "d", "text": "Have the assistant answer from similar incidents it recalls from training, without opening any report."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the assistant to check the 3D printer's queue twice in the same conversation, a few turns apart. Between those two turns, does the second request automatically see what the first tool call returned?",
+      "options": [
+        {"id": "a", "text": "Yes — within one session, the transcript so far, including earlier tool results, gets resent on every new call."},
+        {"id": "b", "text": "No — each tool call is isolated, and the model has already forgotten the first result by now."},
+        {"id": "c", "text": "Only if the assistant deliberately wrote the first result to a notes file in between."},
+        {"id": "d", "text": "Only if the student happens to repeat the printer queue information in their second message."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, what is the key difference between what a step can see from earlier in the same session, versus what a brand-new session can see from an earlier one?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team's model budget is small, and a teammate suggests solving every context problem by always using the largest available context window and stuffing in as much reference material as possible, \"just in case.\" What's the problem with this plan?",
+      "options": [
+        {"id": "a", "text": "Nothing — tokens the model doesn't end up using are simply ignored, so padding the prompt costs nothing extra."},
+        {"id": "b", "text": "It raises the cost of every request and can degrade answers through context rot, even with room to spare."},
+        {"id": "c", "text": "It only matters once the extra material is outdated or inaccurate, not simply because there's a lot of it."},
+        {"id": "d", "text": "It only matters if the team is also paying for a separate storage service to hold the material."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "After a safety walkthrough, the assistant writes itself a note: \"Student X completed laser cutter training,\" even though the booking system has no training field of its own. Three weeks later, in a brand-new session, a staff member asks whether Student X is trained. What does the assistant need in order to answer correctly?",
+      "options": [
+        {"id": "a", "text": "Nothing more — the note's existence on disk is itself enough for a later session to know about it."},
+        {"id": "b", "text": "That new session's context has to include the note, such as through a tool that looks it up."},
+        {"id": "c", "text": "The staff member has to ask about Student X within that same original session, before it ever ends."},
+        {"id": "d", "text": "The model has to be retrained (fine-tuned) on that note before it can use the information again."}
+      ]
+    }
+  ]
+}

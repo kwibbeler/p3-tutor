@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 92223,
+  "num_turns": 20,
+  "stop_reason": "end_turn",
+  "session_id": "1ba9354a-172c-462f-ae06-ef52163f5575",
+  "total_cost_usd": 0.4241927999999999,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 50226,
+    "cache_read_input_tokens": 279696,
+    "output_tokens": 8110,
+    "output_tokens_details": {
+      "thinking_tokens": 3975
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13442,
+      "ephemeral_5m_input_tokens": 36784
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 502,
+        "cache_read_input_tokens": 55119,
+        "cache_creation_input_tokens": 818,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 818,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 14,
+      "outputTokens": 8110,
+      "cacheReadInputTokens": 279696,
+      "cacheCreationInputTokens": 50226,
+      "webSearchRequests": 0,
+      "costUSD": 0.4241927999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded submission `s1.json` for quiz `0001` and written `grades/0001-s1.json`, following `FORMATS.md`'s shape exactly.\n\n**Results:** 3 correct (q2, q4, q6), 1 partial (q3), 2 wrong (q1, q5).\n\n- **q2, q4, q6 — correct.** The core definition (P(A|B) = P(A and B)/P(B)) and identifying the condition are solid.\n- **q3 — partial.** Right order, P(C | D), but left off the value; the complete answer needed `= 0.3`.\n- **q1 — wrong, M1.** Flipped the condition again (wrote P(D | F) instead of P(F | D)) — this is the same slip from the first session, and it hasn't stuck yet.\n- **q5 — wrong.** Multiplied 0.375 by all 200 students (75) instead of just the 120 coffee drinkers it was conditioned on (45) — a new pattern, distinct from M1.\n\nI updated `NOTES.md` with these results and added `learning-records/0002-quiz-0001-results.md`, since this quiz confirms the definition is reliable but M1 (flipping the condition) is still unresolved and a related \"multiplies by the whole population\" error showed up concretely for the first time.\n\n**Next step:** before moving to Bayes' theorem — which depends on keeping P(A|B) and P(B|A) straight — it's worth a short round of word problems targeting just these two errors (condition-flipping and picking the right total).",
+  "ttft_ms": 2732,
+  "ttft_stream_ms": 2124,
+  "time_to_request_ms": 125,
+  "type": "result",
+  "duration_ms": 92471,
+  "uuid": "b90c9411-26f1-4cc5-87e7-596a564b298e"
+}

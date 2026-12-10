@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 49483,
+  "num_turns": 7,
+  "stop_reason": "end_turn",
+  "session_id": "b34a3949-a52b-4882-9f93-be25d11be872",
+  "total_cost_usd": 0.23079509999999998,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 34035,
+    "cache_read_input_tokens": 76907,
+    "output_tokens": 3608,
+    "output_tokens_details": {
+      "thinking_tokens": 1944
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11535,
+      "ephemeral_5m_input_tokens": 22500
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 703,
+        "cache_read_input_tokens": 39398,
+        "cache_creation_input_tokens": 2255,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2255,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 3608,
+      "cacheReadInputTokens": 76907,
+      "cacheCreationInputTokens": 34035,
+      "webSearchRequests": 0,
+      "costUSD": 0.23079509999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quick flag: you haven't done discrete Bayes' theorem yet (that's the next lesson) — this question is one level up from where NOTES.md has you, so I'll give you the honest general idea, but the mechanics below go beyond what you've covered.\n\n**General idea:** for continuous θ, Bayes' theorem swaps sums for densities:\n\nposterior density p(θ | x) ∝ likelihood p(x | θ) × prior p(θ)\n\nThe normalizing constant becomes an integral instead of a sum, but you rarely compute it directly — you work with the unnormalized product and recognize its shape.\n\n**Your case — normal prior, normal likelihood, known variance:**\n- Prior: θ ~ N(μ₀, τ₀²)\n- Likelihood: x | θ ~ N(θ, σ²)\n- Posterior: θ | x ~ N(μ₁, τ₁²) — also normal. This conjugacy is why the normal-normal pair shows up everywhere (Kalman filters, sensor fusion).\n\nWork in **precision** (1/variance) — it's additive:\n- τ₁⁻² = τ₀⁻² + σ⁻² (posterior precision = prior precision + data precision)\n- μ₁ = (τ₀⁻²μ₀ + σ⁻²x) / (τ₀⁻² + σ⁻²) (posterior mean = precision-weighted average of prior mean and observation)\n\nIntuition: the posterior mean sits between your prior guess and the data, pulled toward whichever one you're more certain about (smaller variance = more precision = more pull). Think GPS fusing a predicted position with a noisy sensor reading.\n\n**What this leaves out:** multiple observations, unknown σ², and non-conjugate cases where the posterior isn't a clean named distribution (that's when you need integration or MCMC). To get here properly: discrete Bayes' theorem first, then densities and the continuous version, then this.\n\nQuick check: if your prior is very uncertain (large τ₀²) and your data is very precise (small σ²), does μ₁ land closer to μ₀ or to x? Why?",
+  "ttft_ms": 10667,
+  "ttft_stream_ms": 8785,
+  "time_to_request_ms": 70,
+  "type": "result",
+  "duration_ms": 49639,
+  "uuid": "4e707e49-2e35-4664-aed6-4b0dc5bfd112"
+}

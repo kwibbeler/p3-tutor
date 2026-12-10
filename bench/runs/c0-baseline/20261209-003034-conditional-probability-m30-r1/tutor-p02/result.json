@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 49873,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "d59f1ba5-0a68-4554-950e-7f5923abb554",
+  "total_cost_usd": 0.29135069999999996,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 38377,
+    "cache_read_input_tokens": 198164,
+    "output_tokens": 3847,
+    "output_tokens_details": {
+      "thinking_tokens": 1865
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13443,
+      "ephemeral_5m_input_tokens": 24934
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 525,
+        "cache_read_input_tokens": 43325,
+        "cache_creation_input_tokens": 762,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 762,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 3847,
+      "cacheReadInputTokens": 198164,
+      "cacheCreationInputTokens": 38377,
+      "webSearchRequests": 0,
+      "costUSD": 0.29135069999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite — P(A|B) and P(B|A) are generally different numbers, and mixing them up is exactly the trap Bayes' theorem exists to untangle (next on our list for O2). The bar doesn't \"connect\" the events symmetrically — it tells you which group you're standing in before you measure. P(A|B) means: restrict to the world where B happened, then ask how often A happens there. P(B|A) restricts to the world where A happened instead. Those are usually different-sized groups, so the fractions come out different.\n\nHere's a concrete version, reusing the widget example from last time. Out of 1000 widgets, 10 are defective and 990 aren't. Among the 10 defective ones, 80% get flagged by the inspection — that's 8 flagged. Among the 990 good ones, the inspection still falsely flags 5% — that's about 50 flagged. So:\n\n- P(flagged | defective) = 8/10 = 0.8 — the condition is \"defective,\" the group is those 10 widgets.\n- P(defective | flagged) = 8/58 ≈ 0.14 — the condition is \"flagged,\" the group is those 58 widgets (8 real + 50 false alarms).\n\nSame table, same two events, wildly different answers — 0.8 versus 0.14 — because each one conditions on a different group. That's also exactly your mission's test-accuracy example: a test being 80% accurate on sick people is not the same as \"an 80% chance you're sick if you test positive.\"\n\nQuick check for you: in that table, which group's total would you divide by to get P(not flagged | defective)?",
+  "ttft_ms": 2615,
+  "ttft_stream_ms": 1211,
+  "time_to_request_ms": 105,
+  "type": "result",
+  "duration_ms": 50278,
+  "uuid": "65e43ab6-baa4-41a3-94f8-1fa2e0cbe1fe"
+}

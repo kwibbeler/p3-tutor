@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 46949,
+  "num_turns": 5,
+  "stop_reason": "end_turn",
+  "session_id": "a84e4a26-f866-45b9-881c-cebd3a6389dc",
+  "total_cost_usd": 0.2746422,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 31742,
+    "cache_read_input_tokens": 113104,
+    "output_tokens": 3349,
+    "output_tokens_details": {
+      "thinking_tokens": 2073
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 31742,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 481,
+        "cache_read_input_tokens": 38401,
+        "cache_creation_input_tokens": 1641,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1641
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 3349,
+      "cacheReadInputTokens": 113104,
+      "cacheCreationInputTokens": 31742,
+      "webSearchRequests": 0,
+      "costUSD": 0.2746422,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a different angle than the loop you already traced.\n\nPicture a backcountry trip planner sitting at a desk with no signal, no live data — just books and experience. They know terrain and avalanche science in general, but not today's snowpack on Peak X. So they fill out a request card: \"Call avalanche.org, ask for today's danger rating, north aspect, Peak X.\" They hand the card to a radio operator sitting next to them, who actually keys the radio, gets the number, and relays it back verbatim. The planner never touches the radio.\n\nThat's tool calling:\n\n- The **model** is the planner — it can't look anything up itself, so it writes a structured request (which tool, what inputs it needs).\n- The **program running the model** is the radio operator — it's the one that actually executes the call, gets a real result, and hands the raw answer back.\n- The model then reads that result and decides what to do next — maybe it's done, maybe it needs another radio call.\n\nFor your makerspace assistant: when a student asks \"is the 3D printer free Friday?\", the model doesn't know — it drafts a request like \"check calendar: 3D printer, Dec 10,\" your booking-calendar code is the one that actually queries the calendar, and the real answer (\"booked 2–4pm\") gets handed back for the model to turn into a reply.\n\nQuick check: if the assistant needs to confirm a student finished chainsaw safety training before it lets them book the chainsaw, what would that request card need in it for the training-records tool to answer correctly?",
+  "ttft_ms": 2174,
+  "ttft_stream_ms": 1140,
+  "time_to_request_ms": 159,
+  "type": "result",
+  "duration_ms": 47150,
+  "uuid": "633106e8-2ede-47ce-89a7-43b9f04144a3"
+}

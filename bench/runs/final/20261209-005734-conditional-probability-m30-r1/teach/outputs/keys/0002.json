@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Bayes' theorem is P(A|B) = P(B|A)·P(A) / P(B): besides the likelihood P(B|A), you need the prior P(A) and the evidence P(B) to evaluate it directly. Picking only one of them (b or c) leaves the formula unevaluable; the complements in (d) are not what the formula calls for.",
+      "distractors": {"b": "M4", "c": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": 1.6,
+      "tolerance": 0.15,
+      "rationale": "P(fire) = 1/2000 = 0.0005, P(no fire) = 0.9995. P(alarm|fire) = 0.98, P(alarm|no fire) = 1 - 0.97 = 0.03. By the law of total probability, P(alarm) = 0.98×0.0005 + 0.03×0.9995 = 0.00049 + 0.029985 = 0.030475. P(fire|alarm) = 0.00049/0.030475 ≈ 0.0161, about 1.6%. An answer near 98% shows the misconception of reading the detector's own accuracy off as the trustworthiness of the alarm (M4)."
+    },
+    {
+      "id": "q3",
+      "answer": "prior",
+      "accepted": ["the prior", "prior probability"],
+      "rationale": "P(A) before any evidence is seen is the prior. An answer of 'likelihood' or 'posterior' confuses it with P(B|A) or P(A|B)."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Bayes' theorem needs the evidence P(cloudy morning), which is the overall rate of cloudy mornings at each station — and that overall rate differs between a usually-dry and a usually-wet region even when the likelihood P(rain | cloudy) is identical. Equal likelihoods do not force equal posteriors; option (a) shows that misconception (M4), and option (c) invents a requirement Bayes' theorem does not have.",
+      "distractors": {"a": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "P(hired | CS degree) also depends on the much larger pool of CS-degree holders who applied but were not hired, not just on the hired group. Option (a) shows the misconception that P(A|B) and P(B|A) must be equal because they involve the 'same people' (M3); option (c) overgeneralizes, since the two conditionals can coincide when P(A) = P(B); option (d) ignores that the composition of hired candidates by degree also matters.",
+      "distractors": {"a": "M3"}
+    }
+  ]
+}

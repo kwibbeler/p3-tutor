@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A workflow and an agent can both call a language model one or more times while doing a task. In one or two sentences, what is the difference between them that decides which label applies?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate builds the manual-question handler like this: fixed code reads the student's question first. If it contains the word \"book\", code calls a book_equipment() function directly. If it contains \"manual\", a step calls the model to search the manuals and write an answer. Otherwise, a third step calls the model to write a generic reply. Each path ends by sending that step's answer straight back to the student. Is this a workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "Agent, because one of the paths calls the model to search the manuals and write an answer"},
+        {"id": "b", "text": "Agent, because the code takes a different path depending on what is in the question"},
+        {"id": "c", "text": "Workflow, because the code decides which of the three paths to run before any model is called"},
+        {"id": "d", "text": "Agent, because a workflow cannot contain an if/else branch like this one"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your assistant answers free-text questions about the machines by searching the manuals; if a search's results do not look relevant to the question, it tries a different, reworded search, and this can repeat several times before it settles on an answer. A teammate argues this should still be a fixed workflow, since you can just code a loop that keeps retrying until the search looks good. What is the strongest problem with that plan?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow cannot contain a loop, so the retry step would have to be an agent"},
+        {"id": "b", "text": "Judging whether a search's results look relevant is not something code can check directly, so each retry still needs the model to decide whether to search again and with what term"},
+        {"id": "c", "text": "It is not a real problem; a loop with a hard cap on retries works just as well and costs less"},
+        {"id": "d", "text": "It is a problem only because a workflow can never call the model more than once"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every Monday, your assistant queries the training database for every student whose certification expires within 7 days, then calls the model once per student to turn their name and expiry date into a friendly reminder, then emails it. The steps and their order are the same every Monday, for every student, even though the model is called once per student. Is this a workflow or an agent? Give the one reason your answer rests on."
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "A teammate describes a process with three steps. Step 1: code checks today's date and queries the training database for every student whose certification expires within 7 days. Step 2: for each of those students, code fills a template with their name and expiry date, then calls the model once to turn it into a friendly reminder, then emails it. Step 3: a different part of the assistant answers free-text questions like \"what do I need for orientation?\" by searching the manuals; if a search's results do not look relevant to the question, it tries a different, reworded search, and this can repeat several times before it settles on an answer. How many of these three steps could a fixed workflow handle without ever needing the model to judge what to do next?",
+      "unit": "steps"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A fixed workflow already handles a task correctly every time it is run, and the steps and their order never change. A teammate suggests rebuilding it as an agent anyway, so it \"can adapt.\" In one or two sentences, name one cost of making that change."
+    }
+  ]
+}

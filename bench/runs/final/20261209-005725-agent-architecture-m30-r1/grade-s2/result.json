@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 476622,
+  "num_turns": 5,
+  "stop_reason": "end_turn",
+  "session_id": "e6031890-6218-43a6-8c58-1fa8033c2207",
+  "total_cost_usd": 1.4046799500000002,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 7218,
+    "cache_read_input_tokens": 339601,
+    "output_tokens": 5055,
+    "output_tokens_details": {
+      "thinking_tokens": 2080
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 7218
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 639,
+        "cache_read_input_tokens": 71020,
+        "cache_creation_input_tokens": 930,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 930,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 66,
+      "outputTokens": 40119,
+      "cacheReadInputTokens": 1190364,
+      "cacheCreationInputTokens": 111624,
+      "webSearchRequests": 0,
+      "costUSD": 1.4046799500000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0001 submission s2 is graded. Summary:\n\n**Grade: `grades/0001-s2.json`**\n- Correct: q1, q2, q5\n- Partial: q4 (right count, but reasoning said \"the model runs the tool itself\" — M4), q6 (picked tool-name matching only, missing that the model uses the full description)\n- Wrong: q3 (picked \"no change, it'll eventually fix itself\" — M6; the real fix is a step limit, not more steps)\n\n**What this shows:**\n- The agent loop and model-call counting are solid, retained from memory four days out.\n- The model/program split holds when recognizing it (q2, q5) but slips when she has to produce it herself (q4) — she still writes \"the model runs the tool.\"\n\n**Next step:** have her explain the loop out loud for a new scenario and check every verb she uses for the model — it should always be \"requests,\" never \"runs.\"\n\nAlso updated `NOTES.md` with the M4/M6 pattern and a candidate (unnamed) misconception on tool selection, and wrote `learning-records/0003-...md` documenting that MCQ-correct doesn't guarantee the explanation is solid. `review-log.md` now tracks the two review passes (both findings acted on: the q4 verdict fix, and trimming the summary to one next step per her preference against dense text).",
+  "ttft_ms": 3330,
+  "ttft_stream_ms": 1238,
+  "time_to_request_ms": 35,
+  "type": "result",
+  "duration_ms": 59613,
+  "uuid": "871e15a0-ebd3-4abf-b6e2-3b21a8fb5876"
+}

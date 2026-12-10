@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who decides the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your teammate says, 'Our booking assistant calls the model three times in a row, so it must be an agent.' Is this reasoning sound?",
+      "options": [
+        {"id": "a", "text": "Yes - calling the model more than once is what makes a system an agent"},
+        {"id": "b", "text": "No - what makes something an agent is whether the model decides the next step, not how many times it is called"},
+        {"id": "c", "text": "Yes - only an agent is allowed to call more than one tool"},
+        {"id": "d", "text": "No - a system is an agent only once it remembers earlier sessions"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Every laser-cutter booking must go through the same three checks, in the same order: the safety quiz, the calendar, then the booking itself. No judgment call ever changes that order. Which architecture fits this step best, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because any step that touches more than one tool should be left for the model to sequence"},
+        {"id": "b", "text": "A fixed workflow, because the steps and their order are already known, so hardcoding them is cheaper and more predictable than asking the model to decide each time"},
+        {"id": "c", "text": "An agent, because agents are always more accurate than a fixed sequence of code"},
+        {"id": "d", "text": "A fixed workflow, because workflows are plain code and never call the language model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one or two sentences: in a workflow, who decides what happens at the next step, and in an agent, who decides it instead?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, 'I'm building a birdhouse - what wood and tools do I need, and is the bandsaw free this week?' The number and order of lookups this takes can't be known ahead of time; it depends on what the manuals and calendar turn up. Which architecture fits best, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because the needed steps aren't known in advance, so the model has to decide what to check next from what it finds"},
+        {"id": "b", "text": "A fixed workflow, because every student question should follow the same three steps for consistency"},
+        {"id": "c", "text": "An agent, because once an agent starts, it never needs a stopping condition"},
+        {"id": "d", "text": "A fixed workflow, because this request only needs the model to be called once"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. The step 'look up a student's training record before approving a booking' always runs the same two lookups, in the same order, with no judgment calls needed. Besides matching this fixed sequence, what is the strongest reason this favors a workflow over an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow only pays for the model calls the task actually needs, instead of also paying for calls where the model reasons about what to do next"},
+        {"id": "b", "text": "A workflow is always the cheaper choice, no matter what the task looks like"},
+        {"id": "c", "text": "A workflow never calls the language model, so it costs nothing to run"},
+        {"id": "d", "text": "A workflow runs on a smaller, cheaper model than an agent does"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The assistant must look up a tool's manual, check training, and check calendar availability - but students phrase requests differently, sometimes combining several of these in one message or asking follow-ups in no fixed order. In one or two sentences, would you build this part as a fixed workflow or as an agent, and why, in terms of who can decide what to check next?"
+    }
+  ]
+}

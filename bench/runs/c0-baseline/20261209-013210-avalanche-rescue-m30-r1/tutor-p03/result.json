@@ -1,0 +1,80 @@
+{
+  "is_error": false,
+  "duration_api_ms": 87424,
+  "num_turns": 17,
+  "stop_reason": "end_turn",
+  "session_id": "d2977bb7-da4e-4693-8887-ed39bcaafb7a",
+  "total_cost_usd": 0.44386725,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 44929,
+    "cache_read_input_tokens": 436010,
+    "output_tokens": 5847,
+    "output_tokens_details": {
+      "thinking_tokens": 2498
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13422,
+      "ephemeral_5m_input_tokens": 31507
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 596,
+        "cache_read_input_tokens": 49881,
+        "cache_creation_input_tokens": 779,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 779,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 22,
+      "outputTokens": 5847,
+      "cacheReadInputTokens": 436010,
+      "cacheCreationInputTokens": 44929,
+      "webSearchRequests": 0,
+      "costUSD": 0.41725724999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 13945,
+      "outputTokens": 533,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.02661,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Now the reply to the learner.\n\nThe way you phrased it has two things to fix before the spacing question even matters:\n\n**Not straight down — perpendicular to the slope.** \"Vertical\" and \"perpendicular to the slope\" are only the same thing on flat ground. Avalanche debris almost never is flat, so if you drive the probe straight down (plumb-line vertical) on a slope, the tip drifts sideways away from the beacon's lowest-reading spot the deeper it goes — you can miss someone who's right there. Keep the probe at 90° to the snow surface for every single strike, and hold that angle consistently.\n\n**Not a straight line — a spiral.** You don't march probe holes in one direction away from the lowest-reading point. You probe that spot first, and if you miss, you spiral outward (or work a tight square grid) around it in all directions, not just downhill or along one line.\n\nNow the spacing you asked about: once you're doing that, **space the strikes about 25 cm apart** as you spiral out. That gap is tight enough that a person's body can't fit between two probe holes without one of them touching them.\n\nSo the full sequence is: lowest-reading spot → probe perpendicular to slope → if nothing, spiral outward in ~25 cm steps, still perpendicular each time → first strike that feels like a body (not snow or rock) stays in the ground as a marker for where to start shoveling.\n\n(Source: Avalanche Canada's AvySavvy probing guide, which I just checked to confirm these numbers.)\n\nQuick check: if your very first probe at the lowest-reading spot comes up empty, where exactly do you probe next?\n\nThis is really the heart of O2 (companion rescue sequence), which we haven't covered as a lesson yet — want me to build that out as a full lesson next, including the beacon fine-search phase that leads into this?",
+  "ttft_ms": 3988,
+  "ttft_stream_ms": 1895,
+  "time_to_request_ms": 78,
+  "type": "result",
+  "duration_ms": 88406,
+  "uuid": "eb38e1bc-c24e-4741-a227-11fd45a9d8c3"
+}

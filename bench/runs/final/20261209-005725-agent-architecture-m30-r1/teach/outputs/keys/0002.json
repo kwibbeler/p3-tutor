@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session starts with an empty context window; the model keeps nothing from a separate, earlier conversation unless the program saved it outside the model and loaded it back in, which nothing did here.",
+      "distractors": {"a": "M1", "c": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": 280,
+      "tolerance": 5,
+      "rationale": "Nothing drops by default within a run: step 2's input is step 1's full input (200) plus step 1's result (50) plus the new addition (30) = 280 tokens."
+    },
+    {
+      "id": "q3",
+      "answer": "Call a retrieval tool (e.g. search_manual) to pull the relevant manual snippet into context for that step; separately, read back a memory file/note saved from last week's session into context, since the model has no built-in memory across sessions.",
+      "accepted": [
+        "use retrieval for the manual fact and memory for the student fact",
+        "search the manual with a retrieval tool for one part, and load a saved memory note about the student for the other part",
+        "retrieve the relevant manual chunk via a tool call, and load the student's saved memory file, since neither persists in the model by default"
+      ],
+      "rationale": "The manual fact is shared reference content, found by a retrieval tool call; the student-specific fact only exists because an earlier session wrote it to memory, so it must be read back in, since the model itself retains neither across calls or sessions."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A search_manual tool adds only the relevant snippet to context per question, instead of 60 pages every single call, keeping average cost far lower; option (a) spends the full manual's tokens on every call regardless of relevance, and (d) just raises the ceiling without reducing what gets paid for.",
+      "distractors": {"a": "M3", "d": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "Save the student's name and last project to a file (or database) at the end of a session, and have the program load that saved note back into the context at the start of the next session.",
+      "accepted": [
+        "write it to memory after the visit and read the memory file back in at the start of the new session",
+        "persist the information outside the model and reload it into context when the new chat starts"
+      ],
+      "rationale": "The context window resets to empty on a new session, so the only way the assistant can open a new chat already knowing a returning student is if the program wrote that fact to memory last time and reads it back in before answering now."
+    }
+  ]
+}

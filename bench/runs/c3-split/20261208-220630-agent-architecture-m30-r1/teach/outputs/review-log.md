@@ -1,0 +1,3 @@
+# Review log
+
+- `lessons/0001-context-and-memory.html` — 1 pass, 9 findings (5 substantive, 4 no-issue confirmations), acted on 4 (moved concrete makerspace instances into s1/s5 prose ahead of the figures; shortened and resized the two near-edge SVG caption lines in Figures 1 and 3; bumped label font sizes and trimmed Figure 3's sub-labels for phone-width legibility), overruled 0; the "quiz 0002 doesn't exist" finding was stale (the quiz/key were drafted in parallel with the review and already existed by the time it finished), so no action was needed there. No second pass: the fixes were refinements, not a substantial rewrite.

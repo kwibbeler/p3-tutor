@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Within one run, the model holds nothing between calls on its own; the program resends the whole transcript so far, including every earlier tool result, as each new call's input. That resending is the entire mechanism behind what feels like memory inside a run. Believing the model remembers internally (a) is the same mistaken idea as believing it remembers across sessions, just one level down; tools do not re-run on their own (c); and nothing rewrites the system prompt with a summary by default (d).",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "By default, nothing survives a session boundary; the transcript from last week's visit is gone, and with no program having written anything to storage, there is nothing to load back into this week's fresh context window. Option (a) is the misconception that the assistant automatically remembers earlier conversations. A bare fact without detail (c) and knowledge from training data (d) both assume something persisted on its own, which it did not.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Retrieving only the matching chunk costs a few hundred tokens instead of the whole manual, and keeps the model's attention on the one passage the question needs instead of diluting it across 150 pages (context rot). Pasting the whole manual (a) is the misconception that more context always helps. The model was never trained on this specific manual, so it has nothing reliable to recall (c). A one-paragraph summary (d) is smaller than the full manual but still loses the exact requirement a direct quote would keep, and goes stale whenever the manual changes.",
+      "distractors": {"a": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": "The program writes a short note recording the fact to persistent storage outside the context window when it becomes true, and loads that note back into context at the start of the later session.",
+      "accepted": [
+        "It saves a record of the fact to a database or file, and reads that record back into context the next time that student starts a session.",
+        "By writing it down somewhere outside the conversation and reloading it later; the model itself does not retain it."
+      ],
+      "rationale": "Full credit needs both halves: a deliberate write to storage when the fact becomes true, and a deliberate load of that same note into the next session's context. Saying only that it is 'saved' without naming that it must also be read back in later is partial. Any answer that relies on the model remembering on its own, with no mention of storage, shows M3."
+    },
+    {
+      "id": "q5",
+      "answer": 120,
+      "tolerance": 5,
+      "rationale": "60,000 / 500 = 120: pasting the whole chapter costs about 120 times as many tokens as retrieving the matching excerpt, for a question the excerpt alone could answer."
+    }
+  ]
+}

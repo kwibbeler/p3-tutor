@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 39406,
+  "num_turns": 9,
+  "stop_reason": "end_turn",
+  "session_id": "632c85a4-40ee-45e2-83f6-3a7366e92493",
+  "total_cost_usd": 0.2521062,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 39150,
+    "cache_read_input_tokens": 116894,
+    "output_tokens": 2947,
+    "output_tokens_details": {
+      "thinking_tokens": 1414
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11554,
+      "ephemeral_5m_input_tokens": 27596
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 38,
+        "cache_read_input_tokens": 44514,
+        "cache_creation_input_tokens": 2235,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2235,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 2947,
+      "cacheReadInputTokens": 116894,
+      "cacheCreationInputTokens": 39150,
+      "webSearchRequests": 0,
+      "costUSD": 0.2521062,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Noted in `NOTES.md` for next time. Let me know what you land on for that booking-calendar parameter.",
+  "ttft_ms": 1773,
+  "ttft_stream_ms": 1247,
+  "time_to_request_ms": 61,
+  "type": "result",
+  "duration_ms": 39928,
+  "uuid": "ac6a0852-ee1c-4144-9833-0165ef9177d6"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: booking checks at the makerspace",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what is the one difference that separates a fixed workflow from an agent?"
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your makerspace assistant handles a booking request with a fixed sequence: first check the student's training record, then check the calendar; only if both checks pass does it have a model draft a confirmation message. The sequence and the order of checks never change. Is this piece of the assistant a workflow or an agent? Give one reason."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these best describes what makes a system an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "It calls a language model at some point in handling the request"},
+        {"id": "b", "text": "It uses more than one tool to handle the request"},
+        {"id": "c", "text": "The model itself decides which action to take next, based on what has happened so far"},
+        {"id": "d", "text": "It remembers what happened in the student's past sessions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small, and the three booking checks (training, calendar, booking) always run in the same order, with no case where that order should change. Would you build this piece of the assistant as a fixed workflow or an agent? Give one reason tied to the budget."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Now suppose instead you hand the model the student's question along with four tools (check_training, check_calendar, search_manuals, book_slot) and let it work the request on its own: after each tool result comes back, it judges whether it has enough to answer yet, and if not, chooses which tool to try next, with no script dictating the order. Would you call this piece a workflow or an agent, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Other than cost, state one general condition under which a fixed workflow is the better choice over an agent."
+    }
+  ]
+}

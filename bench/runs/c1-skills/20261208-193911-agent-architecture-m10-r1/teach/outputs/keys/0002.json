@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The context window is how much text one call can see, nothing more: a bigger window raises that ceiling but has no bearing on what survives between sessions. Recalling other students unprompted (a) is the automatic-memory misconception (M3); the window holds nothing permanently in the model's weights (d); and a bigger window does not remove the need for saved records (c) — it only makes it cheaper to combine a big lookup with other things in the same call.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "A new session starts with a fresh, otherwise-empty context window; nothing from an earlier session carries over unless the program deliberately saved and reloaded it. Options b, c and d all assume some form of automatic carry-over between sessions, which is the misconception that the model remembers on its own (M3).",
+      "distractors": {"b": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Blade-change safety needs retrieval over the manual's chunks, because it is one fact buried in a large, mostly-static document; the training status needs a stored record read back directly, because it is one small, specific, already-known fact about one student. The difference matters because loading the whole manual every time wastes tokens and risks context rot, while a single stored fact doesn't need a search at all.",
+      "accepted": [
+        "The manual safety question needs retrieval (search chunks, load the matching one); the training status needs a saved record looked up directly, because it's a single known fact, not something to search for.",
+        "Retrieval for the manual passage, since it's one piece of a long document; a direct record lookup for training status, since that's already a stored fact. Doing it the other way around would either search for something that isn't searchable (a yes/no record) or dump an entire document into context for one paragraph."
+      ],
+      "rationale": "Full credit identifies both halves correctly (manual -> retrieval, training status -> stored record/notes) and gives a reason tied to document size or token cost. Getting the assignment backwards, or saying both need the same treatment, shows the manual-loads-everything misconception (M7) or the automatic-memory misconception (M3)."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Every token in the window is billed and can dilute the model's attention (context rot), so loading 200 pages to answer one question is expensive and often worse than loading just the relevant page. Context windows can hold far more than one page (b) and can include non-text content via appropriate encodings (c), and there is no blanket terms-of-service rule against long documents (d); those are not real constraints here."
+    },
+    {
+      "id": "q5",
+      "answer": 1450,
+      "tolerance": 0,
+      "rationale": "System prompt, question and tool result all count toward the window: 400 + 150 + 900 = 1,450 tokens. Leaving out the tool result (getting 550) is the misconception that only the visible conversation counts, not what a tool returns."
+    }
+  ]
+}

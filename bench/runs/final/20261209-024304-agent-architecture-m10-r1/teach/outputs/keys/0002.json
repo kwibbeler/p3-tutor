@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A dozens-of-reports archive is reference material bigger than any one question needs, so the better design is a tool that retrieves just the matching report on demand rather than keeping the whole archive in context. (a) and (c) are both pre-loading in disguise — a merged index is still the whole archive, just in one file, and sending it on every request has the same cost and context-rot problems as sending every report separately. (d) confuses the model's training-time knowledge with the specific record it was never trained on and has not retrieved.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Within one session, each new call's input is built from everything sent and returned so far, so the second turn automatically sees the first tool call's result without anyone re-sending it.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "Within a session, everything so far is automatically resent on every step; between sessions, nothing carries over unless something was explicitly saved outside the model and read back into the new session.",
+      "accepted": [
+        "same session remembers automatically because the transcript is resent each step; a new session starts empty unless something outside the model saved and reloaded the information",
+        "within one session the whole transcript carries forward automatically; across sessions nothing persists unless it was saved and explicitly read back in"
+      ],
+      "rationale": "This is the core distinction of the lesson: automatic carry-forward within a session versus a deliberate save-and-reload step between sessions. An answer that says sessions never remember anything, or that a model inherently remembers all users, misses one half of the distinction."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A larger context window removes the size limit but not the cost of every token sent, and stuffing in material the model does not need can degrade its answers through context rot rather than helping, however fresh or well-formatted that material is. An answer of (a) shows O3-M1, the belief that unused tokens cost nothing; (c) and (d) wrongly tie the problem to staleness or storage billing instead of volume and attention.",
+      "distractors": {"a": "O3-M1"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "A note is only useful if a later session's context actually includes it, typically through a tool that reads it back in; writing it once does nothing on its own. An answer of (a) shows O3-M2, the belief that saving something is the same as the model remembering it later.",
+      "distractors": {"a": "O3-M2"}
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+# Review log
+
+- 2026-12-08: `lessons/0001-context-and-memory-in-an-agent.html` (O3) — 1 pass, 5 findings (word count over the 1.5x ceiling, "Lesson 1" kicker conflicting with in-text references, footer's quiz-0002 promise not yet true, a figure-2 label overflow, tight figure-1 legend spacing), 5 acted on, 0 overruled.
+- 2026-12-08: `quizzes/0002.json` + `keys/0002.json` (O3) — 1 pass, 4 findings (q1 structurally cloned the lesson's own practice check, retrieval was untested despite being half the objective, weak/filler distractors in q1/q4/q5, misconception-id collision check against `keys/0001.json` came back inconclusive since that file is guarded), 4 acted on (q1 replaced with a fresh retrieval scenario, distractors strengthened, ids namespaced as `O3-M1`/`O3-M2` to make the collision question moot), 0 overruled.

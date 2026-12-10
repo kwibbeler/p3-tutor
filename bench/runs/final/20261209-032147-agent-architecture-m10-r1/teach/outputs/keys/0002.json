@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "context",
+      "accepted": ["context window", "the context", "its context", "the context window", "the prompt", "the input"],
+      "rationale": "Whatever gets put into the next prompt the model reads is exactly what becomes part of its context window; a tool result only reaches the model by being added into that text. An answer naming the model's memory or training shows M3/M4-style confusion between context and a persistent store."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Every extra token is billed, so sending the full 150-page manual on every question costs far more per request than sending only the retrieved page, and it also risks context rot (less reliable recall as the window fills with mostly-irrelevant text). Picking b, c, or d shows the question's cost comparison was not worked through: the full manual is the clear outlier.",
+      "distractors": {"b": "M4"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Sessions don't share context automatically; a new session starts fresh unless a fact was deliberately written outside the context window and read back in. Picking a or d shows M3 (believing context, or the model itself, persists across sessions by default); picking c shows a belief in automatic, model-driven filtering rather than engineered persistence.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "Token cost and reliability: loading the whole manual every time is billed on every request and risks context rot (recall gets less dependable as the window fills with mostly-irrelevant text), while retrieving just the relevant page avoids both.",
+      "accepted": ["cheaper, fewer tokens", "context rot / recall gets worse with more irrelevant text", "lower cost per request", "avoids context rot", "saves tokens and keeps recall reliable"],
+      "rationale": "Either half of the reason (cost or reliability/context rot) is enough for a correct answer, since the lesson ties them together as the two consequences of an overfull context window. An answer like \"the model already knows the manual\" shows M4 (treating the full document as safe to skip retrieving because training should cover it)."
+    },
+    {
+      "id": "q5",
+      "answer": "By writing the training-completion fact to a persistent store (a file or database row) outside the context window after the training session, and having each new session look it up and read it back into context.",
+      "accepted": ["save it to a file/database and retrieve it next time", "write it to memory outside the context window, then load it back in on the next session", "persist the fact externally and retrieve it at the start of the next session"],
+      "rationale": "The context window itself holds nothing across sessions; the bridge is an external store that something writes to after one session and reads from at the start of the next. An answer that says the model \"remembers\" or \"was retrained\" without naming an external store/file shows M3."
+    }
+  ]
+}

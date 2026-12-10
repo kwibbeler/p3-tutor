@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context, memory and retrieval in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant answers a question about the laser cutter on Monday, in one conversation. On Tuesday, a different conversation starts when another student asks about the 3D printer. Does the assistant's model automatically know what was said on Monday?",
+      "options": [
+        {"id": "a", "text": "Yes, because the model keeps every past conversation inside its context window forever"},
+        {"id": "b", "text": "No, unless the program saved something from Monday and loads it into today's context"},
+        {"id": "c", "text": "Yes, because the context window is large enough to hold many days of chats"},
+        {"id": "d", "text": "No, because the model gets retrained overnight and forgets everything it was told"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's manual-search tool returns a 1,500-word chunk of a manual to answer one question. Using the rule of thumb that one token is about 0.75 words, roughly how many tokens is that chunk, on its own?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team can either (1) paste a whole 200-page equipment manual into every request, or (2) search the manual and insert only the one relevant page. Your sponsor has set a small model budget. Which choice fits, and why?",
+      "options": [
+        {"id": "a", "text": "Option 1, because giving the model more context in the window can only help its answers"},
+        {"id": "b", "text": "Option 2, because cost and accuracy depend on what is in context, not on the window's size"},
+        {"id": "c", "text": "Option 1, because once the manual is sent, the model remembers it for every later question"},
+        {"id": "d", "text": "Option 2, because the model already knows every machine's manual from its training data"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student finished laser-cutter safety training in September. In November she asks the assistant to book the laser cutter. For the assistant to know she is trained without her repeating it, what does the design need to have done between September and November, in one sentence?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Within one student's request, the assistant calls check_training_record, then calls check_calendar two steps later, in the same request. When the model writes its final answer, is the check_training_record result still available to it?",
+      "options": [
+        {"id": "a", "text": "No, because each tool call in the same request starts the model over with an empty context"},
+        {"id": "b", "text": "Yes, because results from earlier in the same request stay in context unless something removes them"},
+        {"id": "c", "text": "No, because only the single most recent tool result is ever kept in context"},
+        {"id": "d", "text": "Yes, but only because the program repeats the student's question after every tool call"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "What makes a system an agent is who decides the next step: in Design B the model chooses whether to call a tool, which one, and when to stop, while in Design A the code's path never changes no matter what comes back. Design A is the workflow. Picking b mistakes the presence of a tool call for agency (M7) when Design A calls tools too, just on a fixed schedule; picking c inverts the definition, treating a fixed path as the mark of an agent (M9); picking d mistakes the model producing the final text for agency (M8), when that happens in both designs.",
+      "distractors": {"b": "M7", "c": "M9", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The two branches are fixed and known ahead of time, so there is nothing for the model to decide that the code cannot already decide for it; letting the model choose anyway only adds a model call, cost and a new way for the step to go wrong, for no gain. Picking a assumes agents improve simply by being run more, which is not how either design works (M10); picking b wrongly assumes a workflow cannot call a language model at all, when a workflow can call one at a fixed point and still be a workflow (M12); picking d assumes agents are inherently more accurate than workflows rather than trading cost and predictability for flexibility (M11).",
+      "distractors": {"a": "M10", "b": "M12", "d": "M11"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Here the right next step genuinely depends on what each check returns (whether the student is trained, what the manual says about aluminum, whether a follow-up question is needed), so the model has information the code does not have in advance and should be the one deciding what happens next. Picking a over-applies the predictability argument to a case where the steps are not actually predictable. Picking c mistakes calling more than one tool for being an agent, when what matters is who decides to call them (M7). Picking d treats cost as the only consideration, ignoring that this step needs the flexibility a workflow cannot give it.",
+      "distractors": {"c": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "The model decides what happens next (which action to take, in what order, and when to stop) rather than the code following a sequence of steps that was fixed in the code ahead of time.",
+      "accepted": [
+        "The model itself chooses the next action and decides when it is done, instead of the program dictating the steps in advance.",
+        "Instead of the code following a path written ahead of time, the model picks, at each step, what to do next and when to stop."
+      ],
+      "rationale": "Full credit names both halves: that the model picks the next action (and when to stop), and that this is unlike a workflow where the code's path is fixed in advance. An answer that only says \"the model makes decisions\" without contrasting it with a fixed path is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Giving every step the freedom to decide its own next move means every step costs at least one model call where a fixed path might have cost none, so flexibility that is never used is pure cost and latency with no upside. Picking a assumes agents are strictly better, ignoring the cost and predictability a workflow buys (M11). Picking b is factually wrong: an agent and a workflow can call the exact same tools, the difference is only who decides to call them. Picking c dismisses workflows outright instead of weighing the tradeoff.",
+      "distractors": {"a": "M11"}
+    },
+    {
+      "id": "q6",
+      "answer": "A fixed workflow, because the rule is a single check (is the request less than one hour before the start time) with no case where a different next step is ever needed, so the code can own the control flow with nothing to gain from letting the model decide.",
+      "accepted": [
+        "A fixed workflow: there is only one rule and no exceptions, so the code can always take the same path and does not need the model to decide anything.",
+        "Workflow, since the decision never varies, so there's no reason to give the model control over what happens next."
+      ],
+      "rationale": "The rule has no branch that depends on judgment or on information the code does not already have, so a workflow fits: full credit names the rule's fixed, no-exception nature as the reason the code can keep owning the control flow. An answer that says \"agent\" because a rule is being enforced, without noticing that the rule never varies, is wrong and may be worth watching for M9 (treating any model-adjacent decision as agentic) if it recurs."
+    }
+  ]
+}

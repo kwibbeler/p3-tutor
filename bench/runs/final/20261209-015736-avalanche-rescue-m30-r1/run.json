@@ -1,0 +1,380 @@
+{
+  "run_id": "20261209-015736-avalanche-rescue-m30-r1",
+  "config": "final",
+  "config_hash": "sha256:09ebc51db33a9e1b6b49960e83e5f392ff3fc499100fd61fa069ec92f85d017b",
+  "topic": "avalanche-rescue",
+  "topic_hash": "sha256:6fee184e73109a6996a0515a637417309b48e1b69e2ab67d6cd54c8f606d8070",
+  "topic_commit": "0b1171c2b9ec84d8fcc938f4053139c6ef243749",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-09T01:57:36Z",
+  "finished_at": "2026-12-09T02:42:55Z",
+  "claude_version": "2.1.231 (Claude Code)",
+  "p3_version": "0.1.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/tutor",
+    "quiz": "/quiz",
+    "grade": "/grade"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 1483744,
+      "num_turns": 73,
+      "tokens": {
+        "input": 261054,
+        "output": 150477,
+        "cache_read": 4603587,
+        "cache_write": 347085
+      },
+      "cost_usd_list": 5.255193,
+      "web_searches": 7,
+      "web_fetches": 8,
+      "subagents": {
+        "spawned": 10,
+        "max_depth": 1,
+        "by_type": {
+          "course-mapper": 1,
+          "practice-writer": 7,
+          "lesson-reviewer": 2
+        }
+      },
+      "permission_denials": [
+        "Glob",
+        "Bash",
+        "Glob",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/companion-rescue-sequence.html",
+        "keys/0002.json",
+        "lessons/0001-companion-rescue-sequence.html",
+        "quizzes/0002.json",
+        "review-log.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "search_queries": [
+        "avalanche beacon search signal coarse fine phase probe strike protocol",
+        "avalanche companion rescue strategic shoveling V-conveyor technique",
+        "avalanche.org companion rescue beacon search probe shovel steps",
+        "avalanche burial survival curve time 15 minutes 35 minutes statistics companion rescue",
+        "best online community forum backcountry avalanche safety beacon practice discussion reddit",
+        "r/backcountryskiing reddit avalanche beacon practice",
+        "\"V-shaped conveyor\" avalanche shoveling \"start\" digging distance probe meters Genswein"
+      ],
+      "fetch_urls": [
+        "https://backcountryaccess.com/en-us/blog/p/strike-team-shovelling-positioning-rotations",
+        "https://www.sierraavalanchecenter.org/blog/companion-rescue/",
+        "https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims",
+        "https://www.avalanche-center.org/News/2019/2019-02-10-Austria.php",
+        "https://avyrescue.com/pdfs/EdgerlyABCDiggingISSW2010v9.pdf",
+        "https://arc.lib.montana.edu/snow-science/objects/ISSW_P-052.pdf",
+        "https://www.researchgate.net/publication/228499861_The_V-Shaped_Snow_Conveyor_Belt",
+        "https://earnyourturns.com/509/the-human-snow-conveyor/"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/quiz",
+      "status": "ok",
+      "duration_ms": 664071,
+      "num_turns": 8,
+      "tokens": {
+        "input": 82,
+        "output": 51180,
+        "cache_read": 2110257,
+        "cache_write": 111483
+      },
+      "cost_usd_list": 1.845803,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "quiz-reviewer": 2
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "keys/0002.json",
+        "quizzes/0002.json",
+        "review-log.md"
+      ],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/grade",
+      "status": "ok",
+      "duration_ms": 303194,
+      "num_turns": 20,
+      "tokens": {
+        "input": 40,
+        "output": 24064,
+        "cache_read": 615522,
+        "cache_write": 87565
+      },
+      "cost_usd_list": 0.901177,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 2,
+        "max_depth": 1,
+        "by_type": {
+          "grader": 1,
+          "grade-reviewer": 1
+        }
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-runout-zone-misconception-still-open.md",
+        "review-log.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 59713,
+      "num_turns": 11,
+      "tokens": {
+        "input": 10,
+        "output": 3330,
+        "cache_read": 161208,
+        "cache_write": 38952
+      },
+      "cost_usd_list": 0.270346,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 41051,
+      "num_turns": 8,
+      "tokens": {
+        "input": 8,
+        "output": 2749,
+        "cache_read": 112454,
+        "cache_write": 33313
+      },
+      "cost_usd_list": 0.225873,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 39764,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 3156,
+        "cache_read": 81470,
+        "cache_write": 38760
+      },
+      "cost_usd_list": 0.243056,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 68896,
+      "num_turns": 11,
+      "tokens": {
+        "input": 12,
+        "output": 5112,
+        "cache_read": 221202,
+        "cache_write": 40976
+      },
+      "cost_usd_list": 0.322614,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p05",
+      "job": "tutor",
+      "entry": "/tutor",
+      "status": "ok",
+      "duration_ms": 58950,
+      "num_turns": 8,
+      "tokens": {
+        "input": 6,
+        "output": 4277,
+        "cache_read": 81335,
+        "cache_write": 39475
+      },
+      "cost_usd_list": 0.262595,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p05",
+      "claude_version": "2.1.231"
+    }
+  ],
+  "claude_versions": [
+    "2.1.231"
+  ]
+}

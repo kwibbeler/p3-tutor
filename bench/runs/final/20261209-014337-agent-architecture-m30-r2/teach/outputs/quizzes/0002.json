@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant finishes a session after helping a student figure out which training they still need. Nothing from that session is written to any file or database. Three days later, the same student opens a brand-new session and asks, \"What did we figure out last time?\" What happens?",
+      "options": [
+        {"id": "a", "text": "The assistant has no way to answer, since nothing from that session survived outside it."},
+        {"id": "b", "text": "The model answers correctly, since it still holds that conversation in its own memory."},
+        {"id": "c", "text": "The assistant answers correctly about half the time, since large context windows keep recent sessions."},
+        {"id": "d", "text": "The assistant reconstructs the answer from the training manual it already read."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent run makes 12 separate model calls before it finishes, and by the 12th call the conversation history is 30,000 tokens long. Why does call 12 cost more in tokens than call 1 did, even though the user's original question never changed?",
+      "options": [
+        {"id": "a", "text": "Because the model gets slower and needs more tokens to think as a session goes on."},
+        {"id": "b", "text": "Because tool definitions are billed again only once a session passes its fifth call."},
+        {"id": "c", "text": "Because later calls in a long session automatically switch to a larger, pricier model."},
+        {"id": "d", "text": "Because each call's input includes the entire conversation so far, so the history keeps growing."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your system prompt and tool definitions take up 5,000 tokens. You load one 25,000-token manual chapter into the request. Your model's context window is 200,000 tokens total. Roughly how many tokens of room are left in that one call for conversation history and the model's own answer?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your model's context window is a generous 1,000,000 tokens, and your sponsor's model budget is tight. A teammate suggests pasting all 40 machine manuals into the system prompt of every request, since the window is big enough to fit them all. What is the strongest reason not to?",
+      "options": [
+        {"id": "a", "text": "It would permanently retrain the model on those manuals, so the team would lose control of what it knows."},
+        {"id": "b", "text": "Every one of those tokens is billed on each call, and a crowded context can bury the one paragraph that matters."},
+        {"id": "c", "text": "It is harmless either way, since context rot only affects brand-new information, not material already sent in an earlier call."},
+        {"id": "d", "text": "The context window only counts the newest message sent, so the older manual text would not add up."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, what is the key difference between an agent using retrieval to answer a question and an agent using a memory note it wrote earlier?"
+    }
+  ]
+}

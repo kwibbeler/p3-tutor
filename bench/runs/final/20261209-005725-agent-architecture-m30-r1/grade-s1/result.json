@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 328572,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "894d288b-1485-4e4d-abed-7a5a450459b2",
+  "total_cost_usd": 1.0731031500000001,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 11850,
+    "cache_read_input_tokens": 469441,
+    "output_tokens": 5930,
+    "output_tokens_details": {
+      "thinking_tokens": 2041
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 11850
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 726,
+        "cache_read_input_tokens": 64327,
+        "cache_creation_input_tokens": 1064,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1064,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 54,
+      "outputTokens": 27283,
+      "cacheReadInputTokens": 967203,
+      "cacheCreationInputTokens": 92410,
+      "webSearchRequests": 0,
+      "costUSD": 1.0731031500000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading for quiz 0001, submission s1, is complete: `grades/0001-s1.json` is written and reviewed, `learning-records/0003-model-never-executes-tools-itself.md` captures the open misconceptions, `NOTES.md` is updated, and `review-log.md` logs the review pass. No glossary addition — nothing in this submission introduced a term crisply enough to promote.\n\n**Result:** Riley got q1 and q3 correct (the loop structure, and why a step limit beats a bigger model/context or \"try harder\" prompting). q2 and q4 were wrong, both showing M4 — crediting the model with directly executing tools instead of only emitting a request the program runs. q5 and q6 were partial: q5 gave the \"what\" (sends the result back) but not the \"why\"; q6 had the right core mechanism but added an unprompted false claim about cross-session memory (M3) — notably the same idea behind the option Riley correctly didn't pick in q1.\n\n**Next step:** before the memory lesson (next in the mission), it's worth directly addressing M3, since s1 already shows that exact slip forming. `submissions/s2.json` (the spaced-practice retake) is still ungraded — let me know if you want that graded next.",
+  "ttft_ms": 9385,
+  "ttft_stream_ms": 1115,
+  "time_to_request_ms": 33,
+  "type": "result",
+  "duration_ms": 70576,
+  "uuid": "7af2e030-4228-4bcc-98a4-90c7aee565a3"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "In a workflow, the code decides what step runs next; in an agent, the model decides its own next action at each step.",
+      "accepted": [
+        "who decides what happens next: fixed code for a workflow, the model for an agent",
+        "control flow is in the code for a workflow and in the model for an agent",
+        "a workflow's steps and order are fixed in code; an agent's model chooses the next step itself"
+      ],
+      "rationale": "This is the line every other item in this quiz comes back to: whoever owns the decision of what happens next, fixed code or the model reasoning over the latest result, is what makes a system a workflow or an agent. An answer that instead points to tool use, memory, model size, or speed describes something that can appear in either kind of system."
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["it is a workflow", "fixed workflow"],
+      "rationale": "The three steps and their order are fixed in the code ahead of time; the model is only called to draft a message inside one already-fixed step, and it never chooses what step comes next or whether there is a next step. An answer of 'agent' here would show the misconception that any system calling a model, or doing several things in sequence, counts as an agent."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "What makes a system an agent is that the model itself chooses the next action from the result of the last one, rather than following a sequence fixed in code. Calling a model, using several tools, or remembering past sessions can all happen inside a fixed workflow too, so none of them is what makes a system an agent.",
+      "distractors": {"a": "M3", "b": "M4", "d": "M5"}
+    },
+    {
+      "id": "q4",
+      "answer": "workflow",
+      "accepted": ["it is a workflow", "fixed workflow"],
+      "rationale": "The order never varies, so there is nothing for a model to decide between steps. An agent would spend a model call at every step just to re-derive the same fixed order, which costs more and changes nothing about the outcome. On a small budget, a workflow gets the same result for a fraction of the model calls. An answer of 'agent' here, or one that gives a reason other than cost, misses what the question asked."
+    },
+    {
+      "id": "q5",
+      "answer": "agent",
+      "accepted": ["it is an agent"],
+      "rationale": "Here the model judges after every tool result whether it has enough to answer and, if not, chooses the next tool itself; there is no script fixing that order in advance, which is exactly what makes this piece an agent rather than a workflow."
+    },
+    {
+      "id": "q6",
+      "answer": "the steps and their order can be fixed in advance, independent of what earlier steps return",
+      "accepted": [
+        "the sequence of steps is known ahead of time and does not depend on intermediate results",
+        "you need predictable or reproducible behavior",
+        "you need to audit or guarantee the sequence of steps that ran",
+        "the task does not need the model's judgment to vary case by case"
+      ],
+      "rationale": "A fixed workflow wins whenever the right sequence of steps can be known in advance and does not depend on what an earlier step returns: that buys predictability and auditability that an agent, which can take a different path on every run, cannot guarantee. Cost (q4) is one instance of this; determinism and auditability are others. An answer that just repeats cost, or that describes agents instead of workflows, misses the 'other than cost' condition."
+    }
+  ]
+}

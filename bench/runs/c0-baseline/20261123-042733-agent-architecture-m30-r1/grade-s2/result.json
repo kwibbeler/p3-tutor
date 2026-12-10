@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 136137,
+  "num_turns": 21,
+  "stop_reason": "end_turn",
+  "session_id": "d4756887-4651-47bb-b3d0-05fd4cd5dcd7",
+  "total_cost_usd": 0.5180051999999999,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 39453,
+    "cache_read_input_tokens": 339314,
+    "output_tokens": 11963,
+    "output_tokens_details": {
+      "thinking_tokens": 6950
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39453,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 452,
+        "cache_read_input_tokens": 57534,
+        "cache_creation_input_tokens": 1044,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1044
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 16,
+      "outputTokens": 11963,
+      "cacheReadInputTokens": 339314,
+      "cacheCreationInputTokens": 39453,
+      "webSearchRequests": 0,
+      "costUSD": 0.5180051999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've graded `submissions/s2.json` against quiz 0001 and written the results to `grades/0001-s2.json`.\n\n**Results:** 3 correct (q1, q2, q5), 1 wrong (q3), 2 partial (q4, q6).\n\n- **Solid:** You've got the agent loop itself, what the model outputs when it wants a tool used, and the idea that a tool's result comes back in as the model's next input.\n- **Wrong (q3):** You picked \"leave it running, it'll eventually fix the bug\" for a loop stuck repeating itself — the real fix is a step limit that stops it and hands it back to a person. That's a misconception worth fixing before your design review, since it's exactly the kind of safeguard your assistant will need.\n- **Partial (q4, q6):** Your numbers and structure were right, but your wording kept drifting toward the model *running* a tool, or picking it by name alone, rather than the model only *requesting* it and matching the full description you give it. Small wording, but it's the exact line your architecture depends on.\n\nI also wrote two learning records (`0003`, `0004`) and updated `NOTES.md` with these two things to work on.\n\nOne thing worth deciding: `submissions/s1.json` (the same quiz, taken the day of the lesson) is still ungraded — want me to grade that one next, so you can compare same-day versus four-days-later recall?",
+  "ttft_ms": 2219,
+  "ttft_stream_ms": 1723,
+  "time_to_request_ms": 16,
+  "type": "result",
+  "duration_ms": 136270,
+  "uuid": "8b360d29-c50d-453c-9952-4d15914b6116"
+}

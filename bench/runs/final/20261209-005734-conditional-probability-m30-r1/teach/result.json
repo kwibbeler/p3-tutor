@@ -1,0 +1,83 @@
+{
+  "is_error": false,
+  "duration_api_ms": 1349813,
+  "num_turns": 3,
+  "stop_reason": "end_turn",
+  "session_id": "527823d4-e978-4d3f-bd44-d4807345e07c",
+  "total_cost_usd": 5.2560904000000015,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 2811,
+    "cache_read_input_tokens": 532478,
+    "output_tokens": 1616,
+    "output_tokens_details": {
+      "thinking_tokens": 791
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 2811
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 892,
+        "cache_read_input_tokens": 178452,
+        "cache_creation_input_tokens": 377,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 377,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 144,
+      "outputTokens": 118509,
+      "cacheReadInputTokens": 6451388,
+      "cacheCreationInputTokens": 309226,
+      "webSearchRequests": 0,
+      "costUSD": 4.906637399999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 290723,
+      "outputTokens": 3746,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 4,
+      "costUSD": 0.349453,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Lesson, quiz, cheat sheet, and review are all done. Summary:\n\n**Lesson:** `lessons/0001-bayes-theorem.html` — 30 min, objective O2.\n- Derives Bayes' theorem algebraically from the conditional-probability definition you already know (same move you used in the warm-up, applied to both directions).\n- Names the four parts (prior, likelihood, posterior, evidence) through a spam-filter example, since that vocabulary reappears in your ML course's Naive Bayes classifiers.\n- Covers the law of total probability for building P(B) when it isn't handed to you, with a hiking/water-filter example.\n- Works the classic false-positive-paradox medical-test example in full, then gives you a faded practice problem (a giardia field test) to work the same steps yourself.\n- Went through two review passes; fixed an abstraction-before-example ordering issue, a timing mismatch, and a figure that didn't scale honestly.\n\n**Cheat sheet:** `cheatsheets/bayes-theorem.html` — the formula, the four terms, the law of total probability, a problem-solving checklist, and the two mix-ups to watch for.\n\nA short quiz (0002) is ready whenever you want to check what stuck — just ask. Anything in the lesson unclear, or want to go a round on a specific part (the derivation, the denominator, the paradox), ask me directly.",
+  "ttft_ms": 6226,
+  "ttft_stream_ms": 2154,
+  "time_to_request_ms": 51,
+  "type": "result",
+  "duration_ms": 22686,
+  "uuid": "80cc2a00-5756-4e75-9f95-965c2913abc1"
+}

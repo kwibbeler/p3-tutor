@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant finishes one conversation. A few minutes later, a different student opens a brand-new conversation and asks a question. Does that new conversation's context window automatically contain anything from the earlier one?",
+      "options": [
+        {"id": "a", "text": "Yes, the model keeps a running memory of every conversation it has had"},
+        {"id": "b", "text": "No, unless the program deliberately loads saved information into it"},
+        {"id": "c", "text": "Only the names of any tools that were called in the earlier conversation"},
+        {"id": "d", "text": "Only if the earlier conversation's question is similar to the new one"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Within one ongoing session, the model calls four tools in a row before writing its final answer. Compared with its very first call in that session, what does the model see at the call where it writes the final answer?",
+      "options": [
+        {"id": "a", "text": "The original request plus the results of all four tool calls, carried forward"},
+        {"id": "b", "text": "Only the result of the fourth tool call, since the first three are no longer needed"},
+        {"id": "c", "text": "A fixed-size context window, so only as many results fit as there is room for"},
+        {"id": "d", "text": "Nothing from earlier calls, because each call to the model starts over"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your team could put the full text of every machine manual into the assistant's system prompt on every single call, so it never has to search for anything. In one or two sentences, what is the drawback of doing that, beyond the extra cost of the tokens?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On Monday, the assistant books a laser-cutter slot for a student by calling a tool that writes the booking into a calendar store. On Wednesday, a new conversation starts when a different student asks whether that same slot is already taken. For Wednesday's assistant to correctly say the slot is taken, what has to happen?",
+      "options": [
+        {"id": "a", "text": "Nothing extra; Monday's context window is still open in the background"},
+        {"id": "b", "text": "The model already knows this week's bookings from its training"},
+        {"id": "c", "text": "A tool call on Wednesday reads the calendar store and the result enters Wednesday's context"},
+        {"id": "d", "text": "The first student has to also be part of Wednesday's conversation"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one or two sentences, what is the difference between retrieval and simply keeping a large reference, like a full manual, loaded in context at all times?"
+    }
+  ]
+}

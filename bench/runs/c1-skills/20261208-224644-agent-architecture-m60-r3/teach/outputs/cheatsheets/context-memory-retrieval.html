@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context, memory, retrieval</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.15rem; margin: 1.75rem 0 0.5rem; }
+    dfn { font-style: normal; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0; font-family: var(--sans); }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .box { border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; font-family: var(--sans); font-size: 0.92rem; }
+    .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+    figure { margin: 1.25rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-family: var(--sans); font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      main { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from Lesson 1</div>
+  <h1>Context, memory, retrieval: where does this fact go?</h1>
+
+  <h2>The three places, side by side</h2>
+  <table>
+    <thead><tr><th>Place</th><th>Answers</th><th>Lives where between calls</th></tr></thead>
+    <tbody>
+      <tr><td><dfn>Context window</dfn></td><td>What does this one model call see right now?</td><td>Nowhere &mdash; rebuilt from scratch, call by call</td></tr>
+      <tr><td><dfn>Memory</dfn></td><td>What did an earlier session establish that this one needs?</td><td>A file or record you wrote on purpose</td></tr>
+      <tr><td><dfn>Retrieval</dfn></td><td>Which part of a large, mostly fixed reference does this question need?</td><td>A pre-built, searchable index</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Decide in three questions</h2>
+  <figure>
+    <svg viewBox="0 0 640 260" role="img" aria-labelledby="flow-title">
+      <title id="flow-title">A decision flowchart: is the fact already in this message, does it depend on an earlier session, or does it come from a large static reference</title>
+      <defs>
+        <marker id="farrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="210" y="10" width="220" height="50" rx="8"/>
+        <line x1="320" y1="60" x2="320" y2="90" marker-end="url(#farrow)"/>
+        <rect x="20" y="95" width="260" height="50" rx="8" style="stroke: var(--ok)"/>
+        <rect x="360" y="95" width="260" height="50" rx="8"/>
+        <line x1="150" y1="145" x2="150" y2="170"/>
+        <line x1="490" y1="145" x2="490" y2="170" marker-end="url(#farrow)"/>
+        <rect x="360" y="175" width="260" height="50" rx="8" style="stroke: var(--accent)"/>
+        <rect x="360" y="235" width="260" height="20" rx="4" style="stroke-dasharray:3 3"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle">
+        <text x="320" y="33">Does the current message</text>
+        <text x="320" y="51">already say it?</text>
+        <text x="150" y="124" style="fill: var(--ok)">Yes &rarr; it's already in context.</text>
+        <text x="150" y="140" style="fill: var(--ok)">Nothing extra needed.</text>
+        <text x="490" y="124">No &rarr; does it depend on an</text>
+        <text x="490" y="140">earlier session or this one user?</text>
+        <text x="490" y="198" style="fill: var(--accent)">No, it's a large, mostly</text>
+        <text x="490" y="214" style="fill: var(--accent)">fixed reference &rarr; retrieval</text>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <text x="490" y="248">Yes &rarr; memory (write now, read in a later session)</text>
+      </g>
+    </svg>
+    <figcaption>Already said in this message: plain context, no extra step. Specific to this user and must survive a session boundary: memory. A large, mostly unchanging reference: retrieval.</figcaption>
+  </figure>
+
+  <div class="box warn">
+    <strong>Two traps.</strong> (1) A fact the student just typed is already in context &mdash; it does not need a memory lookup. (2) A fact that is the same for everyone (a manual, a policy) is not memory, even if you keep asking about it; it is retrieval, searched fresh (against a pre-built index) every time.
+  </div>
+
+  <h2>The cost formula</h2>
+  <div class="box ok">
+    <code>cost &asymp; tokens &times; (price per million tokens &divide; 1,000,000)</code>
+    <p style="margin:0.5rem 0 0;">Input and output tokens are usually priced differently, and every token in the context window &mdash; system prompt, tool definitions, and the whole transcript so far &mdash; is billed on every call that includes it.</p>
+  </div>
+
+  <h2>Quick glossary</h2>
+  <table>
+    <tbody>
+      <tr><td><strong>Token</strong></td><td>The small unit of text a model reads, writes, and is billed in.</td></tr>
+      <tr><td><strong>Context window</strong></td><td>Everything one model call can see: system prompt, tool definitions, the transcript so far, and the output being written.</td></tr>
+      <tr><td><strong>Context rot</strong></td><td>Accuracy and recall degrading as more tokens fill the window, even before any hard limit.</td></tr>
+      <tr><td><strong>Session</strong></td><td>One continuous run of the agent loop; everything in it stays in context until it ends.</td></tr>
+      <tr><td><strong>Memory</strong></td><td>A note written outside the context window on purpose, so a later session can read it back in.</td></tr>
+      <tr><td><strong>Retrieval</strong></td><td>Searching a large, mostly static reference and loading only the relevant part into context.</td></tr>
+    </tbody>
+  </table>
+
+  <footer>
+    From <a href="../lessons/0001-context-and-memory.html">Lesson 1: Context and memory</a>. Sources: <a href="https://docs.claude.com/en/docs/build-with-claude/context-windows">Anthropic, Context windows</a>; <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering for AI agents</a>; <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Anthropic, Memory tool</a>.
+  </footer>
+</main>
+</body>
+</html>

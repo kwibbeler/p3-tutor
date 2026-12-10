@@ -1,0 +1,7 @@
+# Notes
+
+The learner is comfortable with algebra, calculus, and differential equations, and knows basic probability from high school: sample spaces, P(A) as a fraction of equally likely outcomes, complements, and P(A or B). From the first session (O1), they can now read and write conditional notation, state the definition P(A | B) = P(A and B) / P(B), and compute a conditional probability when the numbers are given directly, as they did correctly on quiz 0001 q2.
+
+They have not yet seen Bayes' theorem, the law of total probability, or the definition of independence. They get stuck translating word problems: they sometimes put the condition on the wrong side of the bar (M1, quiz 0001 q1), they write the notation but leave out the value (q3), and when a conditional probability is given they apply it to the whole population instead of only the group it is conditioned on (q5). They also seem to think of "independent" as meaning "can't happen together," which will matter for O3 (M2).
+
+In a later tutor exchange (before O2's lesson), they stated M1 in general, conceptual form: claiming P(A | B) and P(B | A) are the same thing because "the bar just connects the two events." This is broader than the word-problem flip seen in O1/quiz 0001 — it is a belief about the notation itself, not just a translation slip. Corrected with the shared-numerator/different-denominator argument and a spam-filter example. Worth re-checking when O2 (Bayes' theorem) is taught, since the whole point of Bayes' rule is to relate these two different quantities.

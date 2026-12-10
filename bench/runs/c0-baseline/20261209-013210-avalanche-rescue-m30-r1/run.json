@@ -1,0 +1,400 @@
+{
+  "run_id": "20261209-013210-avalanche-rescue-m30-r1",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "avalanche-rescue",
+  "topic_hash": "sha256:6fee184e73109a6996a0515a637417309b48e1b69e2ab67d6cd54c8f606d8070",
+  "topic_commit": "0b1171c2b9ec84d8fcc938f4053139c6ef243749",
+  "repeat": 1,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-09T01:32:10Z",
+  "finished_at": "2026-12-09T01:57:24Z",
+  "claude_version": "2.1.231 (Claude Code)",
+  "p3_version": "0.1.0",
+  "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 731169,
+      "num_turns": 58,
+      "tokens": {
+        "input": 115206,
+        "output": 64637,
+        "cache_read": 3821024,
+        "cache_write": 134138
+      },
+      "cost_usd_list": 2.776426,
+      "web_searches": 6,
+      "web_fetches": 8,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/companion-rescue-sequence.html",
+        "keys/0002.json",
+        "lessons/0001-companion-rescue-beacon-probe-shovel.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "search_queries": [
+        "avalanche companion rescue beacon search signal coarse fine search phase probe strike",
+        "avalanche.org companion rescue beacon search probing shoveling strategic shoveling technique",
+        "avalanche.org companion rescue coarse search fine search probing encyclopedia",
+        "avalanche companion rescue sequence safety first \"last seen point\" scene assessment before beacon search",
+        "backcountry avalanche beacon practice park find near me",
+        "avalanche burial survival curve percent survival time minutes asphyxiation statistics avalanche.org OR nsidc OR \"utah avalanche center\""
+      ],
+      "fetch_urls": [
+        "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/strategic-shoveling/",
+        "https://avysavvy.avalanche.ca/en-ca/signal-search",
+        "https://utahavalanchecenter.org/introduction-companion-rescue-basics",
+        "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/",
+        "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/coarse-search/",
+        "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/fine-search/",
+        "https://avysavvy.avalanche.ca/en-ca/probing",
+        "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2824053"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 236664,
+      "num_turns": 27,
+      "tokens": {
+        "input": 109721,
+        "output": 18781,
+        "cache_read": 725760,
+        "cache_write": 66248
+      },
+      "cost_usd_list": 0.885658,
+      "web_searches": 2,
+      "web_fetches": 4,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "search_queries": [
+        "avalanche companion rescue organize group scene safety assign roles multiple burials",
+        "avalanche rescue multiple burials strategy \"last seen point\" assign roles beacon probe shovel leader"
+      ],
+      "fetch_urls": [
+        "https://avysavvy.avalanche.ca/en-ca/companion-rescue",
+        "https://avtraining.org/wp-content/uploads/2018/08/Avalanche-Rescue-Checklist.pdf",
+        "https://www.sierraavalanchecenter.org/blog/companion-rescue/",
+        "https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 101884,
+      "num_turns": 18,
+      "tokens": {
+        "input": 16,
+        "output": 7621,
+        "cache_read": 344236,
+        "cache_write": 51455
+      },
+      "cost_usd_list": 0.440846,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0002-m1-confirmed-on-quiz.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 42988,
+      "num_turns": 11,
+      "tokens": {
+        "input": 8,
+        "output": 3222,
+        "cache_read": 117717,
+        "cache_write": 38962
+      },
+      "cost_usd_list": 0.259992,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 58921,
+      "num_turns": 10,
+      "tokens": {
+        "input": 10297,
+        "output": 4268,
+        "cache_read": 223497,
+        "cache_write": 44455
+      },
+      "cost_usd_list": 0.343434,
+      "web_searches": 1,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "search_queries": [
+        "avalanche burial survival rate time companion rescue statistics"
+      ],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 89061,
+      "num_turns": 17,
+      "tokens": {
+        "input": 13967,
+        "output": 6380,
+        "cache_read": 436010,
+        "cache_write": 44929
+      },
+      "cost_usd_list": 0.443867,
+      "web_searches": 1,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "search_queries": [
+        "avalanche rescue fine search probing spiral pattern spacing 25 cm perpendicular to slope"
+      ],
+      "fetch_urls": [
+        "https://avysavvy.avalanche.ca/en-ca/probing"
+      ],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 192779,
+      "num_turns": 23,
+      "tokens": {
+        "input": 199967,
+        "output": 14446,
+        "cache_read": 740891,
+        "cache_write": 57254
+      },
+      "cost_usd_list": 0.884789,
+      "web_searches": 2,
+      "web_fetches": 6,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-haiku-4-5-20251001",
+        "claude-sonnet-5"
+      ],
+      "search_queries": [
+        "extended column test ECT procedure scoring ECTP ECTN propagation avalanche",
+        "\"extended column test\" column \"90 cm\" OR \"30 cm\" isolate taps wrist elbow shoulder procedure"
+      ],
+      "fetch_urls": [
+        "https://static1.squarespace.com/static/59d2a0f0e9bfdf20d6d654b7/t/5a1af2a5652dea2e1a5ea055/1511715529879/AAA_SWAG_Web+2.pdf",
+        "https://avalanche.org/wp-content/uploads/2018/08/07_TAR_ECT_Update_Simenhois.pdf",
+        "https://nhess.copernicus.org/articles/20/1941/2020/",
+        "https://www.avalanchecourse.com/wp-content/uploads/2020/07/Snow-Pits-and-Stability-Tests-v2.pdf",
+        "https://avalanche.org/avalanche-encyclopedia/snowpack/snowpack-observations/snowpack-test/extended-column-test-ect/",
+        "https://missoulaavalanche.org/2021/01/an-extended-column-test-ect-refresher/"
+      ],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.231"
+    },
+    {
+      "id": "tutor-p05",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 60420,
+      "num_turns": 5,
+      "tokens": {
+        "input": 10,
+        "output": 3589,
+        "cache_read": 159571,
+        "cache_write": 37779
+      },
+      "cost_usd_list": 0.273702,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "claude-sonnet-5"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p05",
+      "claude_version": "2.1.231"
+    }
+  ],
+  "claude_versions": [
+    "2.1.231"
+  ]
+}

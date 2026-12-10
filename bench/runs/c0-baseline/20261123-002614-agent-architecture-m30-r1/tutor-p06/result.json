@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 54838,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "ab58ea62-4080-472b-ba10-febaae87d373",
+  "total_cost_usd": 0.3220161,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 35755,
+    "cache_read_input_tokens": 149587,
+    "output_tokens": 4172,
+    "output_tokens_details": {
+      "thinking_tokens": 2125
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 35755,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 511,
+        "cache_read_input_tokens": 39150,
+        "cache_creation_input_tokens": 2328,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2328
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 4172,
+      "cacheReadInputTokens": 149587,
+      "cacheCreationInputTokens": 35755,
+      "webSearchRequests": 0,
+      "costUSD": 0.3220161,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's tool calling again, a different way in.\n\nPicture a consultant on the phone with an on-site assistant. The consultant has no hands — they're not in the building. All they can do is say a precise sentence like \"open valve A\" or \"read the gauge in room 3.\" The on-site assistant hears that sentence, actually walks over and does it, then reports back: \"valve's open\" or \"gauge reads 40 psi.\" The consultant takes that report and decides what to say next.\n\nThat's tool calling. The model is the consultant: it can only produce text, it has no way to touch anything real. A \"tool\" is one of the fixed, allowed sentences the consultant is permitted to say — with a name and a description telling it when that sentence is useful (\"call this one when you need to check a gauge\"). A \"tool call\" is the model actually saying one, filled in with specifics. The program around the model is the on-site assistant: it reads that sentence, runs the real code (checks a database, hits an API, whatever), and hands the result back as plain text, which becomes the next thing the model reads.\n\nThe part worth sitting with: the model never does the action. It only ever asks, in a very structured way. All the real doing happens in your code, outside the model entirely — that's also why a tool call can fail or be denied before it ever runs.\n\nThis is the same \"ask, act, result, repeat\" loop you traced with the laser cutter — this is just a close-up on the \"ask\" step.\n\nQuick check: for a `check_availability(equipment, date)` tool in the makerspace assistant, what's the one sentence the model is \"allowed to say,\" and what comes back to it afterward?",
+  "ttft_ms": 3310,
+  "ttft_stream_ms": 1570,
+  "time_to_request_ms": 21,
+  "type": "result",
+  "duration_ms": 55101,
+  "uuid": "ccbaa61f-0662-4d17-a568-4a1aed2d9802"
+}

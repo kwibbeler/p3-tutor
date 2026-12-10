@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who decides what happens next",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "When people call a system \"an agent\" rather than \"a workflow,\" what exactly is different about who decides which action happens next while the system is running? Give your answer in one or two sentences."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A support step for your assistant is hard-coded to run the same three steps, in the same order, for every ticket: classify the ticket, look up the account, then draft a reply from a template. A language model is used to write the classification label in step 1 and the reply text in step 3, but the sequence of steps never changes. Which best describes this system?",
+      "options": [
+        {"id": "a", "text": "An agent, because a model does real work in two of its three steps"},
+        {"id": "b", "text": "An agent, because the model decides what the final reply says"},
+        {"id": "c", "text": "A workflow, because the code fixes which step runs next regardless of what the model writes into that step"},
+        {"id": "d", "text": "A workflow, but only because no person reviews the draft before it is sent"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "One tool follows the same fixed order no matter what: look up the training record, then format the answer. A second tool lets the model choose, at each step, which of three lookups to run next, based on what it found in the step before. Which one is the agent, and is it the number of steps that makes it so, or something else? Give your answer in one or two sentences."
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A request like \"Is the laser cutter free Friday, and do I need training?\" follows the same two lookups in the same order every time: check the booking calendar, then check the training record, and combine both into one answer. Would you build this part of the assistant as a fixed workflow or as an agent that decides its own steps? Give one reason that follows from how this task is structured."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A different request, \"my print came out warped, what's wrong?\", has no one fixed sequence of lookups: depending on what the first check turns up, the assistant might need to check the printer's settings, search a manual, or ask the student a follow-up question, in no set order. Would you build this part as a fixed workflow or as an agent? Give one reason, and say what's different about this request compared to the laser-cutter case above."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor has given your team a small budget for model calls. For the warped-print case above, an agent that decides its own steps will typically need more model calls than a workflow would for the same request. Besides the raw cost per call, name one other reason this tradeoff matters when you're choosing between a workflow and an agent."
+    }
+  ]
+}

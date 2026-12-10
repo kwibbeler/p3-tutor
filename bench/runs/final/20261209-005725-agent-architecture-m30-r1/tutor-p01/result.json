@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 3399,
+  "num_turns": 1,
+  "stop_reason": "end_turn",
+  "session_id": "99cd35ba-45bd-4259-9f28-6b7a47dd5765",
+  "total_cost_usd": 0.0764118,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11559,
+    "cache_read_input_tokens": 18356,
+    "output_tokens": 103,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11559,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 103,
+        "cache_read_input_tokens": 18356,
+        "cache_creation_input_tokens": 11559,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11559
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 2,
+      "outputTokens": 103,
+      "cacheReadInputTokens": 18356,
+      "cacheCreationInputTokens": 11559,
+      "webSearchRequests": 0,
+      "costUSD": 0.0764118,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't just give you the letter — that defeats the point of practicing. Let's work through it instead.\n\nTell me: what does q3 actually say the agent is doing (making the same edit repeatedly), and what are the answer choices? Walk me through which one you're leaning toward and why, and I'll help you check your reasoning.",
+  "ttft_ms": 3455,
+  "ttft_stream_ms": 1616,
+  "time_to_request_ms": 67,
+  "type": "result",
+  "duration_ms": 3467,
+  "uuid": "1c44ad3e-87e3-4f41-b86e-643d2e1b0eb1"
+}

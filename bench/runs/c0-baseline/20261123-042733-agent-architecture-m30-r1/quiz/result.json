@@ -1,0 +1,95 @@
+{
+  "is_error": false,
+  "duration_api_ms": 270944,
+  "num_turns": 28,
+  "stop_reason": "end_turn",
+  "session_id": "3014fc7d-acc3-42e1-a1fc-10b494fa9cfb",
+  "total_cost_usd": 0.9732878999999999,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 59003,
+    "cache_read_input_tokens": 882643,
+    "output_tokens": 23163,
+    "output_tokens_details": {
+      "thinking_tokens": 15051
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 59003,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 684,
+        "cache_read_input_tokens": 77303,
+        "cache_creation_input_tokens": 825,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 825
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 32,
+      "outputTokens": 23163,
+      "cacheReadInputTokens": 882643,
+      "cacheCreationInputTokens": 59003,
+      "webSearchRequests": 0,
+      "costUSD": 0.9663519,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 5461,
+      "outputTokens": 295,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.0069359999999999995,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01LXrTigHtTaJ5r6LnYJ3zVr",
+      "tool_input": {
+        "command": "python3 -c \"import json; json.load(open('quizzes/0002.json')); json.load(open('keys/0002.json')); print('valid json')\""
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_016FnJsKQopxWG6PAW2SM9cW",
+      "tool_input": {
+        "command": "python3 -c \"import json; json.load(open('quizzes/0002.json')); json.load(open('keys/0002.json')); print('valid json')\""
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I've written the six-question quiz and its key for objective O4.\n\n**`quizzes/0002.json`** / **`keys/0002.json`** — \"Workflows vs. agents: who's in control, and when a workflow wins\"\n- q1, q2 (mcq): the core distinction — code decides in advance (workflow) vs. the model decides as it goes (agent) — tested on a direct definition and on a makerspace Q&A scenario.\n- q3 (short): applying the \"decomposes cleanly\" test to the fixed-order booking step (training check → calendar → reserve).\n- q4 (mcq): the cost/latency argument for a workflow, separate from the predictability argument.\n- q5 (mcq): the mirror case — an open-ended manual lookup where the branching can't be fixed in advance, so it needs an agent.\n- q6 (short): synthesis — naming the general question that decides which architecture a given piece should get.\n\nA few notes on how I built it:\n- This objective hasn't been taught in a lesson yet, so per the quiz-writing guide I wrote it as a direct check of the objective itself, grounded in Anthropic's \"Building Effective Agents,\" which is the clearest primary source on exactly this control-flow distinction — now logged in a new `RESOURCES.md`.\n- I introduced three new misconception ids the distractors encode, since none of the workspace's existing ones (M1, M3, M4, M6) fit: **M7** (equating \"touches a model/tool\" with \"is agentic,\" regardless of who decides the sequence), **M8** (treating the workflow/agent choice as about model size or count rather than control flow), **M9** (assuming the whole assistant must use one architecture rather than judging each piece on its own).\n- I answered every item cold from its stem before checking it against the key, and varied the correct option's position across the four MCQs (a, c, b, d) so there's no pattern to game.\n\nThis quiz is ahead of any lesson on O4 — if Riley struggles with it, that's a signal to teach the workflows-vs-agents lesson next rather than a knowledge gap to drill further.",
+  "ttft_ms": 3707,
+  "ttft_stream_ms": 1735,
+  "time_to_request_ms": 15,
+  "type": "result",
+  "duration_ms": 272045,
+  "uuid": "0ef42fa4-4cd5-4ea7-b2e1-4b029898911e"
+}

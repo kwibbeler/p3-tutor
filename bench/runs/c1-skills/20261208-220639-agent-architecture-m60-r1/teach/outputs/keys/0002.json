@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "\"Plenty of room to spare\" rules out a and c: it fits, and the model can process it. The real cost is paid on every single call (b), and the flood of mostly-irrelevant handbook text competes for the model's attention against the few tokens that answer this specific request (context rot). Fine-tuning (d) retrains the model's weights and is not how a document gets used for one request; it also confuses retrieval/preloading with fine-tuning (M7).",
+      "distractors": {"a": "M5", "c": "M5", "d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 800,
+      "tolerance": 60,
+      "rationale": "2,800 characters ÷ 3.5 characters per token = 800 tokens. The 950-token system prompt is a distractor detail that this question doesn't need; only the excerpt's own character count matters here."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A new session starts with an empty context window; nothing from yesterday's conversation is there unless the program wrote a note during that session and deliberately loaded it back now. Options a, c and d all assume some form of automatic carryover across a session boundary — whether \"the same machine,\" \"the same student,\" or \"just the final line\" — and none of that happens on its own.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "Preload it in the system prompt, because it is small and needed on almost every request, so paying the lookup cost of retrieval for it would not be worth it.",
+      "accepted": [
+        "Preload it: it's small and needed nearly every time, so retrieving it on demand would cost more in overhead than just always including it.",
+        "Preload, since it's small, stable, and used on most requests; retrieval is for large or rarely-needed content like a full manual."
+      ],
+      "rationale": "Full credit needs both the choice (preload) and the reason (small + needed almost every time, unlike a large or rarely-needed document, which would call for retrieval instead). Answering only \"preload\" with no reason, or giving a reason that doesn't reference size or frequency of need, is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "Write a note (e.g. a database row or file) recording the certification outside the context window and load it back in when that student is recognized again; fine-tuning would retrain the model's weights for one fact about one student, which is slow, expensive, and the wrong tool for a fact that needs to update instantly and differs per student.",
+      "accepted": [
+        "Save it as a memory record (a file or database entry) tied to that student, and read it back on their next visit; fine-tuning changes the model itself and is far too slow and broad a tool for one student's one fact.",
+        "The program should write the fact to persistent storage and reload it later, not fine-tune; fine-tuning is for changing general behavior, not storing one fast-changing, per-student fact."
+      ],
+      "rationale": "Full credit needs both parts: the correct mechanism (a deliberately written and reloaded memory record) and why fine-tuning is wrong for this (it retrains the model's weights, which is slow, costly, and a mismatch for a fact that is per-student and needs to be updated the moment it changes). An answer that only names one part, such as 'save it to a database' with no comment on fine-tuning, is partial. Proposing fine-tuning as the right approach shows M7."
+    }
+  ]
+}

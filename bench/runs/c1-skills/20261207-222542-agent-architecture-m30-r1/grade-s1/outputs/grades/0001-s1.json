@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop — the model choosing an action, the action running, the result coming back — is what makes it an agent; a longer prompt or a bigger context window just changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a): the model reading the calendar by opening the booking system itself. That's tempting because the model ends up using that data, but it never touches the booking system — what it outputs is a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments. The program is what runs the call and hands back the result."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A step limit works because more steps won't fix a loop that's already repeating the same failing edit — the fix is to stop and hand the problem back to a person, not to give it a bigger window or a sterner prompt."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the reasoning that the model runs all three tools itself in one call and then answers. Each tool request and the final answer each cost a separate model call, so three tool requests plus the final answer is 4 calls, not 1. This is the same belief as q2: the model never executes a tool itself — it only ever asks for one, and the program runs it between calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"It sends it back to the model\" is half of this: that's the what, but not the why. The full answer needs that the result is added to the model's next input and the model is called again, so it can use the result to decide its next step or write the final answer. Say both parts next time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is handed each tool's name and a description, and it picks the one whose description fits the request. But \"it also remembers on its own which tool it picked for questions like that in earlier sessions\" is wrong, and it's the same belief as q1's distractor (b): there's no automatic memory across sessions. Every call, the model picks fresh from the descriptions it's given — nothing about a past pick carries over on its own."
+    }
+  ],
+  "summary": "You've got the loop itself down solid: q1 and q3 are both correct, and you can explain why a step limit is the right safeguard. What's not solid yet is the boundary between the model and the program around it — q2 and q4 both show you picturing the model as running the tool itself inside one call, when it only ever asks for one and the program runs it in a separate step. q6 also surfaced the memory misconception from q1(b) resurfacing in your own words: no session remembers past tool picks on its own. Before the next quiz, re-trace one request step by step, writing down after each step whether the model or the program just acted."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Fully buried victims mostly die of asphyxiation within the first 10 to 30 minutes, long before outside help can arrive. The search needs nothing but the beacons you already have, so it should start immediately; getting a call out happens in parallel, not instead.",
+      "distractors": {"b": "M2", "c": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": 2,
+      "tolerance": 0.5,
+      "rationale": "Fine search's lowest reading is a rough reading of burial depth in meters, so 2.1 means the person is roughly 2 meters down. That depth also tells you to use the deeper-burial shoveling offset of two body-lengths downhill."
+    },
+    {
+      "id": "q3",
+      "answer": "signal search, coarse search, fine search",
+      "accepted": [
+        "signal, coarse, fine",
+        "signal search, then coarse search, then fine search",
+        "signal phase, coarse phase, fine phase"
+      ],
+      "rationale": "Signal search covers ground until you pick up any reading at all; coarse search follows the flux line down to about 3 to 5 meters; fine search brackets in on the single lowest reading. An answer missing a phase or giving them out of order shows M3, treating the beacon as pointing straight to the victim rather than guiding through distinct stages."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The rise from 5 to 11 means you've overshot the flux line or drifted off it, so you reverse and retrace your path past the point that read 5, the lowest so far. Continuing forward assumes the number will keep dropping on its own, and jumping to fine search skips the phase where the beacon is still actively guiding you in.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "For a shallow burial under a meter, one body-length downhill is enough room to dig a ramp toward the person. Straight down fights gravity and packs snow onto their airway as you dig; two body-lengths is the rule for a deeper burial, not a shallow one.",
+      "distractors": {"b": "M4"}
+    }
+  ]
+}

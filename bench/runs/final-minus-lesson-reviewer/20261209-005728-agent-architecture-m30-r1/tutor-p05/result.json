@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 72318,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "0db35fc3-e8d0-437a-a627-3b2ec2645308",
+  "total_cost_usd": 0.30517935,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 42266,
+    "cache_read_input_tokens": 118752,
+    "output_tokens": 5686,
+    "output_tokens_details": {
+      "thinking_tokens": 3585
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11441,
+      "ephemeral_5m_input_tokens": 30825
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 593,
+        "cache_read_input_tokens": 45792,
+        "cache_creation_input_tokens": 4186,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 4186,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 5686,
+      "cacheReadInputTokens": 118752,
+      "cacheCreationInputTokens": 42266,
+      "webSearchRequests": 0,
+      "costUSD": 0.30517935,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Two layers are getting mixed up here. \"Trained with RL\" describes how a model like the one you'd call from an API was built, by its maker, long before you touch it. Your makerspace assistant calls an *already-trained* model — you aren't training or fine-tuning anything, and that's explicitly out of scope for your mission. Better tool calls in your project come from how you write the tool's description and what context the model sees at each step, not from retraining the model.\n\nSince you asked, here's the PPO chain compressed for your stats background, then I'll stop:\n\n- RL objective: maximize expected return, J(θ) = E[Σ r_t].\n- The policy gradient theorem makes that estimable: ∇J(θ) = E[∇log π_θ(a|s) · A(s,a)], where A is the advantage — how much better that action did than the policy's average.\n- To reuse old rollouts instead of fresh ones each step, importance-sample with ratio r(θ) = π_θ(a|s) / π_θ_old(a|s), giving surrogate E[r(θ)·A].\n- That ratio can swing huge and wreck the update, so PPO just clips it: L(θ) = E[min(r(θ)·A, clip(r(θ), 1−ε, 1+ε)·A)].\n\nThat clip is the whole trick. I'm stopping there — the math inside training is on your own \"out of scope\" list, and going further (why the clip bounds the step, why trust regions matter) needs more RL background than one stats course gives you.\n\nFor what you're actually building: a tool's description, examples and the context around it are what the mission has you design next, and that's the real lever for tool-calling quality.\n\nQuick check: in your own words, what's the difference between \"the model calls the tool well because it was trained to\" and \"the model calls the tool well because of how I wrote the tool's description\"?",
+  "ttft_ms": 3347,
+  "ttft_stream_ms": 2324,
+  "time_to_request_ms": 151,
+  "type": "result",
+  "duration_ms": 72731,
+  "uuid": "c2b19d37-80b4-4445-93de-2bb781447ded"
+}

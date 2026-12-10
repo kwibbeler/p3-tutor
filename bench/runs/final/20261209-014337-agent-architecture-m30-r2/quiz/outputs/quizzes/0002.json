@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows versus agents: who decides the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A workflow and an agent can both end up calling the exact same three tools, in the exact same order, for a given request. In one or two sentences, what is the one difference between them that actually tells them apart?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which of these actually distinguishes a fixed workflow from an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls a language model, while an agent always calls one."},
+        {"id": "b", "text": "A workflow's code decides the next step in advance; an agent's model decides it at runtime."},
+        {"id": "c", "text": "An agent is a workflow that simply calls more tools within one request."},
+        {"id": "d", "text": "A workflow follows one fixed path only; an agent can run forever with no limit."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Across five different requests this week, your assistant called search_manuals first and check_calendar second every time, even once when the student's question had nothing to do with booking and the calendar lookup turned up nothing useful. Is this a workflow or an agent? Give one reason."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Checking availability, then training, then confirming a booking always happens in that same order, with every step known in advance. Your sponsor's model budget is small. What is the best reason to build this part as a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Fixed workflows are always the better choice for a system, in every one of its parts."},
+        {"id": "b", "text": "A workflow never calls a language model at all, so the budget concern disappears."},
+        {"id": "c", "text": "Every step and its order are already fixed, so the model decides nothing at runtime, and that costs less per request."},
+        {"id": "d", "text": "A fixed workflow cannot make a wrong choice, while an agent sometimes picks the wrong tool."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "For a different kind of request, your assistant sometimes skips check_calendar entirely, and sometimes calls search_manuals two or three times with different search terms before it calls check_calendar at all; the exact mix changes from one student's question to the next. Is this a workflow or an agent? Name the one thing about this pattern that tells you so."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one or two sentences, what makes a task a good candidate for a fixed workflow instead of an agent?"
+    }
+  ]
+}

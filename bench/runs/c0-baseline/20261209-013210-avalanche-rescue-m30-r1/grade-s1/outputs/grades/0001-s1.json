@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked stopping on the flat valley floor right below the slope. That's the flat-ground trap: a 40-degree slope loaded with fresh snow can run its debris far out onto ground that looks flat and safe. The right call is option b, getting past the runout zone entirely onto terrain not connected to the slope above."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. arctan(50/70) is about 35.5 degrees, which rounds to 36. That also lands inside the 30-45 degree band where most avalanches start, which you'll confirm again in q5."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You named start zone and track, but left off the runout zone, the third part of the path where the slide slows and the debris piles up. That's the same zone you underestimated in q1, so it's worth fixing both at once: start zone, track, runout zone."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. A whumpf is the sound of a weak layer collapsing, direct evidence the snowpack is unstable, and it can trigger slopes above or beside you even while you're standing on flat ground. Good catch, and worth connecting to q1: the same flat ground that felt safe there is exactly where this warning matters."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, 30 degrees is the lower end of the range where most avalanches start."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Shooting cracks is a real red flag, so that half is right. But general windiness isn't the signal; wind loading is: snow transported and piled onto the downwind (leeward) side of a ridge or slope, which can overload it fast. That's the same mix-up from last session, so it hasn't stuck yet; picture snow streaming off a ridgeline and drifting into a pocket on the far side."
+    }
+  ],
+  "summary": "The slope-angle math (q2, q5) and reading a whumpf as direct evidence of instability (q4) are solid. What still needs work is the flat-ground trap: you chose to stop in a runout zone in q1 and left the runout zone off your list of path parts in q3, which is the same misconception (M1) showing up twice. You also mixed up general wind with wind loading again in q6, the same confusion from last session. Before the next lesson, look at a photo of a runout zone and say out loud why it's still exposed, and review the leeward-drifting example until you can describe wind loading without using the word 'windy'."
+}

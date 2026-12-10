@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "In a workflow the developer's code decides the next step, fixed in advance; in an agent the model itself decides the next step, at runtime.",
+      "accepted": [
+        "code decides in a workflow; the model decides in an agent",
+        "a workflow's steps are fixed in advance by the program; an agent's model chooses the next step as it goes",
+        "in a workflow the control flow is hardcoded by the developer; in an agent the model owns the control flow"
+      ],
+      "rationale": "The defining difference is who owns the control flow: a workflow's sequence of steps is written into the code ahead of time, while an agent's model chooses its own next action based on what it has seen so far. An answer that instead points to things like model size, memory, or tool count misses this and should be treated as incomplete."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "What makes a step agent-like is whether the model itself is choosing the next action at runtime, not whether a language model is invoked somewhere inside it, how many tools it touches, or whether a human could review it afterward. A fixed sequence that happens to call a model for one sub-task (such as phrasing text) is still a workflow, because the code, not the model, decided that call would happen and when.",
+      "distractors": {
+        "a": "M7",
+        "c": "M8",
+        "d": "M9"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "Workflow, because the steps and their order are the same for every student and never change, so they can be fixed in the code in advance; there is nothing left for a model to decide.",
+      "accepted": [
+        "workflow - the three steps always happen in the same order for everyone, so it can be hardcoded",
+        "fixed workflow, since the sequence is identical every time and known ahead of time"
+      ],
+      "rationale": "The task can be cleanly decomposed into a fixed, predictable sequence of subtasks, which is exactly when a workflow is the better choice. Answering 'agent' here, or citing flexibility the task does not need, shows a readiness to reach for an agent even when the steps are already fully known (M10)."
+    },
+    {
+      "id": "q4",
+      "answer": "Agent, because the number and order of lookups needed depends on what is found along the way and cannot be fixed in advance, so the model must decide at each point what to check next and when to stop.",
+      "accepted": [
+        "agent - you can't know ahead of time which checks are needed or in what order, so the model has to decide as it goes",
+        "agent, since the required steps vary by student and can't be hardcoded into one fixed path"
+      ],
+      "rationale": "This is the case the source material points to directly: when it is difficult or impossible to predict the required steps ahead of time, a fixed path cannot be hardcoded, so the model needs to direct its own process. An answer of 'workflow' here, or one that tries to enumerate a single fixed order that would always work, shows the model missing that the steps genuinely vary by request (M10 in reverse: assuming a workflow can always be found if you just think about it enough)."
+    },
+    {
+      "id": "q5",
+      "answer": "Predictability and a steady, lower cost: a workflow takes the same cheap path every time, while an agent might take a longer or different path to the same result, with no benefit since the task never actually varies.",
+      "accepted": [
+        "predictability/consistency, and often cost - the agent could take a different or more expensive route for no real gain",
+        "you give up the guarantee that it always runs the same way for the same cost"
+      ],
+      "rationale": "When a task is already fully decomposable into fixed steps, letting a model decide the path anyway only adds variance in behavior and cost, not value; workflows offer predictability and consistency for well-defined tasks, which is exactly what is at stake here. An answer that names a benefit instead of a cost, or says nothing is given up, has not connected the tradeoff to this specific case."
+    },
+    {
+      "id": "q6",
+      "answer": "The record and calendar lookups fit a fixed workflow, because they always run in the same order; the second part fits agent-style behavior, because the model itself is choosing what to do next (re-check, ask, or answer) based on what it has seen, rather than following one path fixed in the code.",
+      "accepted": [
+        "lookups = workflow (fixed order, always run); the second part = agent, since the model picks its own next move each time",
+        "first part is a workflow since it's always the same two steps in the same order; second part is agent-style because the model, not the code, decides whether to re-check, ask, or answer"
+      ],
+      "rationale": "A single system can combine both: the part with a fixed, known order belongs in a workflow, and the part where the model itself picks the next action from several options, based on what it has seen, is agent-style control. What makes the second part agent-style is specifically that the model is choosing among re-checking, asking, or answering at runtime, not merely that its output varies; a fixed branch over already-known conditions would still be a workflow. Treating the whole system as one category instead of splitting it by part shows the learner is classifying at the wrong grain (M11)."
+    }
+  ]
+}

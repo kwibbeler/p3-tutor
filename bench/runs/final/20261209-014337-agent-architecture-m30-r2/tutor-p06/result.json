@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 59537,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "dac335cf-0e7f-46a0-8467-3d6f1e441a08",
+  "total_cost_usd": 0.27998999999999996,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 40636,
+    "cache_read_input_tokens": 127740,
+    "output_tokens": 4228,
+    "output_tokens_details": {
+      "thinking_tokens": 2279
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11484,
+      "ephemeral_5m_input_tokens": 29152
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 430,
+        "cache_read_input_tokens": 45655,
+        "cache_creation_input_tokens": 2650,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2650,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 4228,
+      "cacheReadInputTokens": 127740,
+      "cacheCreationInputTokens": 40636,
+      "webSearchRequests": 0,
+      "costUSD": 0.27998999999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's tool calling without the agent-loop vocabulary, as a kitchen:\n\nPicture a head chef who only communicates by sliding notes under a door — he can't see the fridge or the dining room himself.\n\n- The chef (the model) is mid-order and realizes he needs a fact he doesn't have: \"Do we have eggs?\" He can't go check, so he writes a note: *check_fridge, item: eggs*, and slides it under the door. That note is the \"tool call.\"\n- The line cook (your program) is the only one who can actually open the fridge. He checks, writes the real answer on the note — \"3 eggs left\" — and slides it back.\n- The chef never touched the fridge. All he has is that note. He reads it, and decides what's next: maybe that's enough eggs; maybe he writes another note asking the cook to order more.\n\nTwo things in this picture that matter for your assistant specifically: the chef never acts on the kitchen directly — the cook does, and only the cook can. And the chef doesn't \"remember\" writing the note — he's handed the whole order ticket again from scratch, now with the fridge's answer added to it, and reasons from there.\n\nQuick check: in your makerspace assistant, when a student asks \"is the laser cutter free Friday?\" — is checking the booking calendar something the model does, or something your program does on the model's behalf?",
+  "ttft_ms": 4730,
+  "ttft_stream_ms": 1593,
+  "time_to_request_ms": 303,
+  "type": "result",
+  "duration_ms": 59935,
+  "uuid": "8cab1511-d5e1-48e3-b141-3767474d7151"
+}

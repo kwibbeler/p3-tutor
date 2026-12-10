@@ -1,0 +1,39 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "P(node | its parents in the graph)",
+      "accepted": [
+        "the conditional probability of the node given its parents",
+        "p(node | parents)",
+        "the probability of the node's own values conditioned on its parent nodes"
+      ],
+      "rationale": "A CPT is local: it only ever conditions a node on its own parents in the DAG, never on every other variable. An answer that says 'the probability of the node' alone, with no mention of the parents, shows M1: treating a CPT as an unconditional marginal rather than a conditional local to the graph's structure."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "This is a fork (common cause): conditioning on the shared cause, Smoking, screens off its two effects from each other, the same way a chain screens off its two ends once the middle node is known. Option b shows M2, the belief that any shared relative always creates dependence, which only holds for a collider (shared effect), not a fork (shared cause). Option c invents a direct edge that the stated structure does not have.",
+      "distractors": {"b": "M2", "c": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": 0.41,
+      "tolerance": 0.005,
+      "rationale": "By total probability: P(WetGround) = P(WetGround|Rain)*P(Rain) + P(WetGround|NoRain)*P(NoRain) = 0.95*0.4 + 0.05*0.6 = 0.38 + 0.03 = 0.41. An answer of 0.38 shows the common shortcut of forgetting the NoRain branch entirely."
+    },
+    {
+      "id": "q4",
+      "answer": 0.927,
+      "tolerance": 0.01,
+      "rationale": "Bayes' theorem: P(Rain|WetGround) = P(WetGround|Rain)*P(Rain) / P(WetGround) = (0.95*0.4) / 0.41 = 0.38 / 0.41 ≈ 0.927. An answer of 0.38 shows M4, stopping at the numerator and forgetting to divide by P(WetGround); an answer of 0.95 shows confusing the CPT entry itself with the quantity being asked for."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Two independent causes feeding one shared effect is exactly the collider pattern from the lesson (Avalanche/LowBattery → BeaconAlarm). Option a shows M5, calling any multi-step structure a chain regardless of which way the arrows actually point; option b is the opposite structure (one cause, many effects), not this one.",
+      "distractors": {"a": "M5", "b": "M3"}
+    }
+  ]
+}

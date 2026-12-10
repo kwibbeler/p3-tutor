@@ -1,0 +1,91 @@
+{
+  "is_error": false,
+  "duration_api_ms": 2012406,
+  "num_turns": 9,
+  "stop_reason": "end_turn",
+  "session_id": "e4bce457-9d72-4679-8737-1cf90304d90a",
+  "total_cost_usd": 9.089261199999996,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 9824,
+    "cache_read_input_tokens": 2136244,
+    "output_tokens": 5612,
+    "output_tokens_details": {
+      "thinking_tokens": 2363
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 9824
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 653,
+        "cache_read_input_tokens": 241585,
+        "cache_creation_input_tokens": 1988,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1988,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 236,
+      "outputTokens": 178658,
+      "cacheReadInputTokens": 16200449,
+      "cacheCreationInputTokens": 369389,
+      "webSearchRequests": 0,
+      "costUSD": 8.959525199999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 65756,
+      "outputTokens": 2796,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 5,
+      "costUSD": 0.129736,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01Kh9cCRCC7bCzaiUgjDLY2W",
+      "tool_input": {
+        "file_path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-_o6f8c20/keys/0002.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "This all reads cleanly. The lesson, cheat sheet, quiz, and key are in good shape, the review log is recorded, and `NOTES.md`/`RESOURCES.md` are updated. Here's the summary for Riley.\n\nThe first lesson is ready: **`lessons/0001-context-and-memory-in-an-agent.html`** — 10 minutes on objective O3.\n\nIt covers three things, each tied to the makerspace assistant:\n- **The context window** — everything resent to the model on one call (system prompt, tool definitions, transcript, tool results, output), and why every token in it costs money and accuracy, even well inside the size limit (context rot).\n- **Between steps vs. between sessions** — why the assistant looks like it \"remembers\" mid-conversation (the program resends the transcript automatically), and why that stops cold at a new session unless something was explicitly saved and read back in.\n- **Notes and retrieval as memory** — when to have the assistant write its own notes vs. when to just retrieve from a system that already tracks the fact (like a booking database), plus just-in-time retrieval vs. pre-loading for long manuals.\n\nIt uses a running day-pack/trailhead-logbook/guidebook analogy throughout, three worked SVG figures, a warm-up recall, three scored practice checks, and a worked example with a faded \"your turn\" on a CNC-booking scenario. There's also a one-page cheat sheet at `cheatsheets/context-and-memory.html` for quick reference later.\n\nA fresh 5-item quiz (quiz 0002) is ready whenever you want to check what stuck — just ask.\n\nOne thing for you: I introduced two new misconception IDs in this workspace (`O3-M1`, `O3-M2`), namespaced by objective rather than bare `M1`/`M2`, since I can't read old keys to check for collisions. Noted in `NOTES.md` as the convention going forward.\n\nAsk me anything about the lesson, or say the word when you want the quiz.",
+  "ttft_ms": 4867,
+  "ttft_stream_ms": 1014,
+  "time_to_request_ms": 50,
+  "type": "result",
+  "duration_ms": 72677,
+  "uuid": "9b77e305-ce77-47b7-8f4d-1bba88456e1e"
+}

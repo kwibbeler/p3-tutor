@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 301621,
+  "num_turns": 20,
+  "stop_reason": "end_turn",
+  "session_id": "0bbe4e9b-32bf-4958-9866-ef61d9ab241e",
+  "total_cost_usd": 0.90117735,
+  "usage": {
+    "input_tokens": 22,
+    "cache_creation_input_tokens": 52340,
+    "cache_read_input_tokens": 495458,
+    "output_tokens": 7846,
+    "output_tokens_details": {
+      "thinking_tokens": 1588
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12032,
+      "ephemeral_5m_input_tokens": 40308
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 303,
+        "cache_read_input_tokens": 58442,
+        "cache_creation_input_tokens": 1019,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1019,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 40,
+      "outputTokens": 24064,
+      "cacheReadInputTokens": 615522,
+      "cacheCreationInputTokens": 87565,
+      "webSearchRequests": 0,
+      "costUSD": 0.90117735,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading for quiz 0001, submission s1 (Jordan Lee) is written to `grades/0001-s1.json`, reviewed with no findings, and logged.\n\n**Results:** q2, q4, q5 correct; q1 wrong (M1 — picked the flat valley floor as a stopping spot); q3 and q6 partial (q3 dropped \"runout zone\"; q6 confused general wind with wind loading).\n\nNotable: the learner applies the runout-zone rule correctly when it's framed as recognizing a hazard sign (q4's whumpf) but not when it's framed as a stopping decision or terminology recall (q1, q3) — recorded in `learning-records/0002`, with `NOTES.md` updated accordingly.\n\n**Next step:** before moving to O2 (companion rescue), revisit the runout-zone idea specifically in decision-making framing, and re-clarify wind loading vs. general wind.",
+  "ttft_ms": 9739,
+  "ttft_stream_ms": 9217,
+  "time_to_request_ms": 163,
+  "type": "result",
+  "duration_ms": 302480,
+  "uuid": "0478e773-c6df-4116-b4f5-e6641970a467"
+}

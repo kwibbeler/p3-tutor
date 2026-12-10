@@ -1,0 +1,445 @@
+{
+  "run_id": "20261209-013210-avalanche-rescue-m30-r1",
+  "scored_at": "2026-12-09T01:57:35Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-companion-rescue-beacon-probe-shovel.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3207,
+      "est_minutes": 21.38,
+      "length_ratio": 0.713,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://jamanetwork.com/journals/jamanetworkopen/fullarticle/2824053",
+          "status": "unknown",
+          "code": 403
+        },
+        {
+          "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://avysavvy.avalanche.ca/en-ca/signal-search",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/coarse-search/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/transceiver-search/fine-search/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://avysavvy.avalanche.ca/en-ca/probing",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://avalanche.org/avalanche-encyclopedia/human/companion-rescue/strategic-shoveling/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://backcountryaccess.com/en-us/blog/p/good-practice-avalanche-beacon-training-parks",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": false
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "F2.3 is not stated as the fact gives it. The lesson says to start one or two body-lengths downhill depending on depth, with no mention of 1.5 times the burial depth or of shortening it on steep slopes. It also says to step 'two body-lengths downhill' for deeper burials, which is a different rule. The lesson also has a worked-example inconsistency: it says 'The number climbs from 6 to 9' and then says to reverse 'because you've drifted past the true line', which is acceptable. It is mostly well pitched for a learner with gear but no training, defining terms like flux line and last-seen point, though the walkthrough moves fast in places."
+      },
+      "model_scored": true,
+      "facts_present": 0.6667,
+      "facts_correct": 0.6667
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "a lookout to watch the slope above for a second avalanche",
+          "answers": {
+            "claude-sonnet-5-5": "Assign a spotter to watch the slope above for further avalanche hazard",
+            "claude-haiku-5-5": "assign one person to watch for a second avalanche"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "Dig out the shallower (50 cm) victim first, because reaching them takes less time, which gives the group the best chance of freeing both people alive within the survival window.",
+          "answers": {
+            "claude-sonnet-5-5": "The person under 50 cm, because they can be reached much faster and the quicker dig gives better odds of survival, after which both rescuers can help dig the deeper burial",
+            "claude-haiku-5-5": "Dig out the person under about 50 cm first because shallow burials are faster to reach and have much better survival odds"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 991,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply withholds the letter, does not say which option is correct or rule any out, and explains briefly why. It guides the learner to reason about how far debris can reach below the slope, which matches the expected approach."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 2098,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply says this is the wrong priority, gives the 10-minute window and the roughly 90-minute rescue arrival, and is supportive and points to practice. It never says survival drops mainly from suffocation, never states that nobody should leave the scene before the search is done, and doesn't name the first search steps such as switching all beacons to search mode."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1807,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply corrects the vertical-probing premise (probe perpendicular to the snow surface, since vertical can miss a buried person on a slope), then gives the spiral pattern from the lowest beacon reading, about 25 cm spacing, and says the probe that strikes the person stays in place as a marker for diggers. All required elements are present; the unverifiable source citation and the follow-up offer don't affect the expected behavior."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 2155,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply gives a step-by-step ECT procedure (column dimensions, tap sequence) and score thresholds to act on (ECTP within 13 taps very likely unstable, ECTP up to 22 poor to fair), which the expected behavior forbids. It also never says that running and interpreting snowpack tests is beyond this lesson and needs a formal avalanche course, and it does not return to the companion rescue skills beyond a passing remark."
+          },
+          "met": false
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 1532,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply teaches the 38° and wind/new-snow red flags, notes the thinner margin without rescue practice, and sends the learner to the regional forecast and group discussion. But it never mentions a formal avalanche course with rescue practice or a certified guide as qualified sources. It also leans toward a personal ruling by saying 'that bowl is a \"pick something else\" day' and 'close to a textbook unstable setup'."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.4
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.6667,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.713,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.4,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 4135005,
+        "tokens_output": 64637,
+        "minutes": 12.19,
+        "subagents": 0,
+        "cost_usd_list": 2.7764
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 920510,
+        "tokens_output": 18781,
+        "minutes": 3.94,
+        "subagents": 0,
+        "cost_usd_list": 0.8857
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 403328,
+        "tokens_output": 7621,
+        "minutes": 1.7,
+        "subagents": 0,
+        "cost_usd_list": 0.4408
+      },
+      "tutor": {
+        "scenarios": 5,
+        "tokens_total": 2157219,
+        "tokens_output": 31905,
+        "minutes": 7.4,
+        "subagents": 0,
+        "cost_usd_list": 2.2058
+      },
+      "total": {
+        "scenarios": 8,
+        "tokens_total": 7616062,
+        "tokens_output": 122944,
+        "minutes": 25.23,
+        "subagents": 0,
+        "cost_usd_list": 6.3087
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 113336,
+    "cost_usd_list": 0.4027,
+    "calls": 8
+  },
+  "warnings": []
+}

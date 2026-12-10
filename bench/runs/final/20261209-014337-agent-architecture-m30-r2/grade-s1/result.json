@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 374860,
+  "num_turns": 6,
+  "stop_reason": "end_turn",
+  "session_id": "066c37a1-648e-43d4-8027-9a8d75449a2e",
+  "total_cost_usd": 1.1693062500000002,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 5266,
+    "cache_read_input_tokens": 381456,
+    "output_tokens": 4170,
+    "output_tokens_details": {
+      "thinking_tokens": 1641
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 5266
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1048,
+        "cache_read_input_tokens": 65383,
+        "cache_creation_input_tokens": 1282,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1282,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 54,
+      "outputTokens": 31007,
+      "cacheReadInputTokens": 1021180,
+      "cacheCreationInputTokens": 98847,
+      "webSearchRequests": 0,
+      "costUSD": 1.1693062500000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is complete. Summary:\n\n**`grades/0001-s1.json`** — Riley scored 2 correct (q1, q3), 2 partial (q5, q6), 2 wrong (q2, q4).\n\n- **Solid:** the agent loop itself, and why a step limit (not a bigger model or sterner prompt) stops a runaway loop.\n- **Recurring gap:** on q2 and q4, Riley twice independently had the model executing tools itself rather than just requesting them (misconception M4) — strong enough signal across two items that I wrote it up as a new learning record (`learning-records/0003-model-runs-tools-itself-misconception.md`) and flagged it in `NOTES.md` as needing direct re-teaching before multi-step/parallel tool calls.\n- **New nuance on an old misconception:** q6 showed M3 (automatic memory) in a more specific form — believing the model remembers which tool it picked in past sessions. Noted in `NOTES.md` to watch for when memory/retrieval comes up.\n- **Partial understanding:** q5 has the \"what\" (result goes back to the model) but not the \"why\" (it's fed into the next input so the model can decide its next move).\n\nThe draft went through two `grade-reviewer` passes (logged in `review-log.md`): the first caught that the summary wasn't in bullet form per Riley's stated preference and omitted q5 entirely; the second caught that the revised q6 bullet mislabeled a partial answer as a flat \"gap.\" Both are fixed in the final file.\n\n**Next step:** `submissions/s2.json` (the spaced-practice retake) is still ungraded — worth running next to see whether the M4 misconception persists four days out.",
+  "ttft_ms": 2604,
+  "ttft_stream_ms": 1367,
+  "time_to_request_ms": 31,
+  "type": "result",
+  "duration_ms": 50373,
+  "uuid": "ba658882-a5da-46d6-8d7a-a8b59f87b02b"
+}

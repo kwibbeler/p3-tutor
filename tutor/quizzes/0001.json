@@ -1,0 +1,44 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Bayesian networks: structure and queries",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "stem": "In a Bayesian network, what does the conditional probability table (CPT) stored at a node give you?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "stem": "A network has one cause, Smoking, pointing into two separate effects: Smoking → Cough and Smoking → YellowFingers (a common-cause structure, sometimes called a fork). Once you know whether someone smokes, are Cough and YellowFingers independent of each other?",
+      "options": [
+        {"id": "a", "text": "Yes, knowing the shared cause screens off one effect from the other."},
+        {"id": "b", "text": "No, each effect still raises belief that the other is present too."},
+        {"id": "c", "text": "No, because coughing can directly cause yellow fingers over time."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "stem": "A single-edge network has Rain → WetGround, with P(Rain) = 0.4, P(WetGround|Rain) = 0.95, and P(WetGround|NoRain) = 0.05. What is P(WetGround), as a decimal?",
+      "unit": "probability"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "stem": "Using the same network as the previous question (Rain → WetGround, P(Rain) = 0.4, P(WetGround|Rain) = 0.95, P(WetGround|NoRain) = 0.05, and P(WetGround) = 0.41), what is P(Rain | WetGround), as a decimal?",
+      "unit": "probability"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "stem": "A network has two separate causes, Caffeine and Stress, both pointing into one shared effect, Insomnia (Caffeine → Insomnia ← Stress). What kind of structure does Insomnia sit at?",
+      "options": [
+        {"id": "a", "text": "A chain, since Caffeine and Stress act one after the other on Insomnia."},
+        {"id": "b", "text": "A fork, since one node explains two separate downstream effects at once."},
+        {"id": "c", "text": "A collider, since two independent causes feed into one shared effect."}
+      ]
+    }
+  ]
+}

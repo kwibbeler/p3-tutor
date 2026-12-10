@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    p.sub { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; margin: 0 0 1.5rem; }
+    .box { border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; border: 1px solid var(--rule); }
+    .box .label { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.3rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    figure { margin: 1.25rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    a { color: var(--accent); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok-soft: #fff; --warn-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11pt; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">One page. From <a href="../lessons/0001-context-and-memory.html">lesson 1, objective O3</a>.</p>
+
+  <h2>Three terms</h2>
+  <div class="box">
+    <span class="label">Context window</span>
+    <p>Everything sent to the model for one call: system prompt, tools, conversation so far, tool results. The model keeps nothing of its own between calls &mdash; the program resends it all, every time.</p>
+  </div>
+  <div class="box">
+    <span class="label">Memory</span>
+    <p>Information deliberately saved outside the model (a file, a database row) after one session, and read back into context at the start of a later session. Nothing crosses the gap between sessions unless a step does this on purpose.</p>
+  </div>
+  <div class="box">
+    <span class="label">Retrieval</span>
+    <p>A tool call (e.g. <code>search_manual(query)</code>) that searches a large shared document and returns only the relevant snippet, instead of the whole document, for this one step's context.</p>
+  </div>
+
+  <h2>Deciding where a fact belongs</h2>
+  <figure>
+    <svg viewBox="0 0 640 220" role="img" aria-labelledby="cs-fig-title">
+      <title id="cs-fig-title">A decision tree for where a piece of information belongs</title>
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="255" y="10" width="130" height="50" rx="6" style="stroke: var(--accent)"/>
+        <rect x="20" y="130" width="170" height="60" rx="6"/>
+        <rect x="235" y="130" width="170" height="60" rx="6"/>
+        <rect x="450" y="130" width="170" height="60" rx="6"/>
+      </g>
+      <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+        <text x="320" y="32" style="fill: var(--accent)">Where does this fact</text>
+        <text x="320" y="50" style="fill: var(--accent)">need to come from?</text>
+        <text x="105" y="152" font-size="13">Only needed for</text>
+        <text x="105" y="168" font-size="13">this one call?</text>
+        <text x="105" y="184" font-size="12">&rarr; pass it in directly</text>
+        <text x="320" y="152" font-size="13">Specific to one person/</text>
+        <text x="320" y="168" font-size="13">entity, across sessions?</text>
+        <text x="320" y="184" font-size="12">&rarr; memory file</text>
+        <text x="535" y="152" font-size="13">Part of a large shared</text>
+        <text x="535" y="168" font-size="13">reference document?</text>
+        <text x="535" y="184" font-size="12">&rarr; retrieval tool</text>
+      </g>
+      <g stroke="currentColor" stroke-width="1.5" fill="none">
+        <line x1="290" y1="60" x2="130" y2="126"/>
+        <line x1="320" y1="60" x2="320" y2="126"/>
+        <line x1="355" y1="60" x2="520" y2="126"/>
+      </g>
+    </svg>
+    <figcaption>Ask this before adding anything new to the assistant's design.</figcaption>
+  </figure>
+
+  <h2>Costs to remember</h2>
+  <table>
+    <tr><th>Fact</th><th>Why it matters</th></tr>
+    <tr><td>A token is &asymp; 0.75 words.</td><td>Lets you estimate what a prompt or document will cost.</td></tr>
+    <tr><td>Every call resends the whole context.</td><td>Cost per call grows across a run, not just once.</td></tr>
+    <tr><td>Context rot</td><td>Accuracy can drop as irrelevant tokens pile up, even before cost does.</td></tr>
+    <tr><td>A step limit caps both</td><td>Simplest safeguard against a runaway, costly loop.</td></tr>
+  </table>
+
+  <h2>Two mix-ups to avoid</h2>
+  <div class="box" style="border-left: 4px solid var(--warn); background: var(--warn-soft);">
+    <p>"The model remembers me" &mdash; no: the program resends the conversation every call, and nothing survives a new session unless memory was written and read back deliberately.</p>
+  </div>
+  <div class="box" style="border-left: 4px solid var(--warn); background: var(--warn-soft);">
+    <p>"A bigger context window means I don't need retrieval" &mdash; no: a bigger window still costs more per token sent and still suffers context rot from irrelevant material; retrieval keeps calls small and focused regardless of window size.</p>
+  </div>
+
+  <footer>
+    <p>Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a> &middot; <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Platform Docs, "Context windows"</a> &middot; <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude Platform Docs, "Memory tool"</a></p>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 45,
+      "tolerance": 2,
+      "rationale": "A search strip can never be wider than the beacon's reception range, or a signal in the gap can be walked past entirely undetected. With a 45 m range, the strip width must be at most 45 m, so two strips cover the 90 m field with no gap."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Two beacons communicate over a curved magnetic dipole field, so the arrow is only a local direction tangent to the field line at your current position, not a fixed bearing. A rising-then-falling number as you hold a straight line means you've drifted off that curve, and the fix is to re-read the arrow and adjust heading, not push through on the original bearing.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Go back to the 2.1 spot and search perpendicular to that line, because fine search finds the true minimum by checking two perpendicular directions.",
+      "accepted": [
+        "turn 90 degrees at the 2.1 point and search the perpendicular line, since the real minimum is found by crossing two perpendicular passes",
+        "return to the lowest point and search at a right angle to it to find the true minimum",
+        "go back to where it read 2.1 and search perpendicular (90 degrees) from there"
+      ],
+      "rationale": "A rising number means you've passed the minimum on this line. Fine search alternates minimizing along one axis and then the perpendicular axis through the best point found, which converges on the point closest to the buried beacon. An answer that says to keep going, or to probe at the climbing number, shows the beacon-as-GPS-pin misconception (M3): treating any decreasing-then-not-decreasing number as good enough instead of needing the cross-axis check."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A strike that gives with springy resistance is the signature of a body; a hard, dead strike is rock or ground. Once you get the springy strike, leave the probe in place as the shoveling marker rather than pulling it or pushing deeper to \"double check\" by feel alone.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": "About 1.5 m downhill of the probe, so you dig in at an angle instead of straight down on top of them.",
+      "accepted": [
+        "roughly one burial depth downhill (about 1.5 m here), not on top of the probe, so the trench angles in toward the victim instead of going straight down on them",
+        "about 1.5 meters downhill, because digging straight down on top of the probe collapses snow onto the victim and fights gravity"
+      ],
+      "rationale": "On a slope, the dig starts about one burial depth downhill of the probe (here, about 1.5 m), so the trench approaches the victim at an angle. Digging straight down on top of the probe fights gravity the whole way, collapses the walls inward onto the victim, and crowds a team into a hole too narrow to work in."
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Notes
+
+The learner is comfortable with algebra, calculus, and differential equations, and knows basic probability from high school: sample spaces, P(A) as a fraction of equally likely outcomes, complements, and P(A or B). From the first session (O1), they can now read and write conditional notation, state the definition P(A | B) = P(A and B) / P(B), and compute a conditional probability when the numbers are given directly, as they did correctly on quiz 0001 q2.
+
+They have not yet seen Bayes' theorem, the law of total probability, or the definition of independence. They get stuck translating word problems: they sometimes put the condition on the wrong side of the bar (M1, quiz 0001 q1), they write the notation but leave out the value (q3), and when a conditional probability is given they apply it to the whole population instead of only the group it is conditioned on (q5). They also seem to think of "independent" as meaning "can't happen together," which will matter for O3 (M2).
+
+Quiz 0002 checks O3 (show whether two events are independent) ahead of any O3 lesson, per QUIZZES.md: no lesson on independence exists yet, so the quiz is a diagnostic of the objective itself. Each item that needs the independence test states it inline (P(A and B) = P(A) x P(B), or P(A | B) = P(A)), since the learner already has the conditional-probability definition from O1 but has never been taught this condition. Two new misconceptions appear in its distractors, not seen before in this workspace:
+- **M3**: assuming independent events must have equal individual probabilities (P(A) = P(B)).
+- **M4**: assuming that if one event is a subset of another (or otherwise determines it), the two must be independent — the opposite of the truth.
+Quiz 0002 q1 and q4(d) also re-test M2 directly in new scenarios (marbles; a card that's both a club and black), since NOTES already flagged it as likely for this learner.

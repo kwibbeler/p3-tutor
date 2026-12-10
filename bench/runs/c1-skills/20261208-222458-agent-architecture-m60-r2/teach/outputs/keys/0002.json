@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Nothing is stored on the model's side between calls; the program builds each call's input by including the earlier turns as text, so the four-message-old fact is sitting in this call's input along with everything else. The model never updates its trained knowledge mid-chat (c) and the context window is not a server-side archive (d); both repeat the idea that something persists on its own without being resent.",
+      "distractors": {"a": "M3", "c": "M9", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A new chat is a new session, and a session's context window starts empty unless the program deliberately loads something into it; with no change to the design, Thursday's input holds only the system prompt, tool definitions and the new question. Automatic summarization (a) is a real technique (compaction) but only when deliberately configured, not a default; the model does not retain past sessions on its own (c); and the context window has no built-in mechanism to extract and carry forward 'the important fact' by itself (d).",
+      "distractors": {"a": "M10", "c": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": 15000,
+      "tolerance": 0,
+      "rationale": "Ignoring the question in both cases: without the manual, one request uses the 1,000-token system prompt and tool definitions. Loading the manual adds the full 15,000 tokens on top of that same 1,000, for 16,000. The difference is 16,000 - 1,000 = 15,000 tokens -- exactly the size of the manual, since it is resent in full on every request regardless of whether that request needed it."
+    },
+    {
+      "id": "q4",
+      "answer": "Something in that later session's input must read the record file's contents back into the model's context before or while it answers; writing the fact down is not enough by itself.",
+      "accepted": [
+        "The program has to read the saved file back into the model's input during the new session; otherwise the model never sees the fact.",
+        "A tool call in the new session must fetch that record and put it into context, since the model doesn't automatically see files it hasn't been given."
+      ],
+      "rationale": "Full credit needs both parts: that the file alone changes nothing, and that some later call must deliberately load its contents into context. An answer that stops at 'the file has to exist' or 'someone has to check it' without saying it must enter the model's input is partial. An answer invoking retraining shows M9."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A bigger window changes capacity, not judgment: it says nothing about which part of a manual is relevant to a given question, so pasting everything in still invites context rot and still costs more than fetching just the needed section (Section 5). Larger windows are not inherently slower in a way that depends on the question asked (b) and are not restricted to models without tool-calling (c), both of which are simply untrue; and a larger window does not change what's resent on every call, only the ceiling on how much could be (d), which is the M11 misconception.",
+      "distractors": {"d": "M11"}
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "session": "20261209-203220-quiz",
+  "job": "quiz",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T20:32:20Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261103-225421-agent-architecture-m30-r1",
+        "20261209-005725-agent-architecture-m30-r1"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261123-002614-agent-architecture-m30-r1",
+        "20261209-014337-agent-architecture-m30-r2"
+      ],
+      "item": "quiz"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261123-042733-agent-architecture-m30-r1",
+        "20261209-022943-agent-architecture-m30-r3"
+      ],
+      "item": "quiz"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "more short answer questions",
+      "could_tell": true,
+      "picked_at": "2026-12-09T20:33:04Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "tie",
+      "reason": "the seem the same",
+      "could_tell": false,
+      "picked_at": "2026-12-09T20:33:25Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "left",
+      "reason": "shorter and more concise",
+      "could_tell": false,
+      "picked_at": "2026-12-09T20:33:41Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T20:33:54Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 2
+    },
+    "ties": 1,
+    "non_tie": 2,
+    "p_value": 0.5,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 3,
+      "share": 0.3333
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "quiz",
+          "reason": "more short answer questions"
+        },
+        {
+          "pair_id": "003",
+          "item": "quiz",
+          "reason": "shorter and more concise"
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "002",
+          "item": "quiz",
+          "reason": "the seem the same"
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0,
+          0
+        ]
+      },
+      "final": {
+        "quiz_key_agreement": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "quiz_ambiguous": [
+          0,
+          0,
+          0
+        ],
+        "quiz_wrong_key": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 3,
+        "scenarios": 3,
+        "tokens": [
+          546048,
+          720258,
+          970597
+        ],
+        "output": [
+          18667,
+          17194,
+          23458
+        ],
+        "minutes": [
+          3.46,
+          7.35,
+          4.57
+        ],
+        "subagents": [
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.718375,
+          0.922894,
+          0.973288
+        ]
+      },
+      "final": {
+        "runs": 3,
+        "scenarios": 3,
+        "tokens": [
+          1175542,
+          1216219,
+          1296390
+        ],
+        "output": [
+          44394,
+          40371,
+          45175
+        ],
+        "minutes": [
+          8.96,
+          8.46,
+          9.22
+        ],
+        "subagents": [
+          1,
+          2,
+          2
+        ],
+        "cost": [
+          1.338352,
+          1.332288,
+          1.42293
+        ]
+      }
+    }
+  }
+}

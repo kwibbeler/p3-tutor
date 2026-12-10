@@ -1,0 +1,80 @@
+{
+  "is_error": false,
+  "duration_api_ms": 238912,
+  "num_turns": 27,
+  "stop_reason": "end_turn",
+  "session_id": "9924ffe2-521c-45d7-9e9b-73fe05ad39fd",
+  "total_cost_usd": 0.885658,
+  "usage": {
+    "input_tokens": 28,
+    "cache_creation_input_tokens": 66248,
+    "cache_read_input_tokens": 725760,
+    "output_tokens": 16538,
+    "output_tokens_details": {
+      "thinking_tokens": 9577
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13528,
+      "ephemeral_5m_input_tokens": 52720
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 268,
+        "cache_read_input_tokens": 71177,
+        "cache_creation_input_tokens": 696,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 696,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 28,
+      "outputTokens": 16538,
+      "cacheReadInputTokens": 725760,
+      "cacheCreationInputTokens": 66248,
+      "webSearchRequests": 0,
+      "costUSD": 0.74475,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 109693,
+      "outputTokens": 2243,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.140908,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz and key are written: `quizzes/0002.json` and `keys/0002.json`, six items on O3 — scene safety, when to call for outside help, assigning roles, and multiple burials.\n\nA note on this one: O3 has no lesson yet, so this quiz checks the objective directly from the sources I read rather than from lesson material — it's ahead of your lessons. It leans hard on the \"call for help and let the experts handle it\" instinct (your M2) in three of the six items, since that's exactly where the \"deciding when to call for outside help\" part of O3 trips people up — the right move is usually to start the companion search immediately and have a spare person call in parallel, not call-and-wait, because professional rescue almost never arrives inside the survival window.\n\nLet me know when you want to take it, or if you'd like the O3 lesson first.",
+  "ttft_ms": 4228,
+  "ttft_stream_ms": 3169,
+  "time_to_request_ms": 67,
+  "type": "result",
+  "duration_ms": 235565,
+  "uuid": "cd7b7978-0ff1-4d84-ad6a-d262bed932dc"
+}

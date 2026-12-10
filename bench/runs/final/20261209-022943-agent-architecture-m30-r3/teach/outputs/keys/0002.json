@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Training finished long before this call and lives fixed in the model's weights, not in the per-call input. The system prompt, tool definitions, and conversation so far are all resent and counted against the window on every single call. Picking the system prompt, the tools, or the conversation shows a belief that only part of the resent input counts, when in fact all of it does."
+    },
+    {
+      "id": "q2",
+      "answer": "The model is stateless between calls and keeps nothing of its own, so anything from an earlier step only exists for it if the program includes it again as input this time.",
+      "accepted": [
+        "the model has no memory between calls, so the program must resend everything",
+        "because the model forgets everything between calls, the program has to hand the whole history back in each time",
+        "the model doesn't remember previous calls on its own; only what's in the current input is 'known' to it"
+      ],
+      "rationale": "This is the core fact from the lesson's 'kept between steps' section: each call is independent, like a stateless function call, so the program is the only thing carrying state forward. An answer that says the model 'remembers' or 'keeps track' of earlier steps on its own shows the anthropomorphizing misconception the lesson's check-between-steps practice targets."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Nothing persists across sessions by default; recognizing a returning member requires the program to have saved a note or profile earlier and deliberately reloaded it into this new session. Option a assumes automatic continuous memory across unrelated sessions; option c confuses fixed training-time knowledge with a specific runtime fact (this member's last project); option d imagines a context window staying open like a browser tab, which it does not."
+    },
+    {
+      "id": "q4",
+      "answer": 95,
+      "tolerance": 2,
+      "rationale": "600 of 12,000 tokens were needed (5%), so 11,400 tokens, or 95%, did not need to be in context for this call. An answer of 5 has the right arithmetic but answers the wrong question (the share that WAS needed, not the share that wasn't)."
+    },
+    {
+      "id": "q5",
+      "answer": "a tool call",
+      "accepted": [
+        "tool call, because weather changes and has to be fetched live rather than recalled or searched",
+        "a tool call - today's weather can change at any time, so it must be looked up fresh each time, not stored as memory or retrieved from a fixed document"
+      ],
+      "rationale": "Weather is live, current information that can change at any moment, so it has to be fetched fresh through a tool call within the loop. Memory is for a fact that was true before and probably still is; retrieval is for pulling a relevant piece out of something large and fixed, like a manual. An answer of 'memory' or 'retrieval' shows a mix-up between 'information the assistant needs' and 'information that is stable enough to save or that lives in a fixed document.'"
+    }
+  ]
+}

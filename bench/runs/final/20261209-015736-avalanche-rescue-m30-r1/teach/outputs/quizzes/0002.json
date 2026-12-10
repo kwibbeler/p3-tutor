@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Companion rescue: beacon, probe, and shovel",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Your beacon's reception range is about 45 meters. To make sure a lone signal search covers a 90-meter-wide debris field with no gaps, what is the maximum width, in meters, you should use for each search strip?",
+      "unit": "meters"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "During coarse search, the distance number jumps from 12 to 9 to 14 as you keep walking in a fairly straight line. What is the most likely explanation, and what should you do?",
+      "options": [
+        {"id": "a", "text": "The beacon's first reading already gives the straight-line direction, so small jumps like this can be ignored."},
+        {"id": "b", "text": "You've drifted off the curving field line, so re-read the arrow and adjust your heading now."},
+        {"id": "c", "text": "You are still too far from the victim for any beacon reading to be meaningful yet."},
+        {"id": "d", "text": "Two different buried beacons nearby are interfering with each other's signals right now."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In fine search, your lowest reading along a straight line is 2.1, and then the number starts climbing again as you keep going. In one sentence, what should you do next, and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "While probing in your grid, you feel a strike that gives slightly with a springy resistance, different from the hard, solid strike you felt at a rock earlier in the same grid. What should you do?",
+      "options": [
+        {"id": "a", "text": "Pull the probe out; a springy strike usually means another rock, so try the next grid point."},
+        {"id": "b", "text": "Leave the probe in place: a springy, giving strike means a body, and it's now your shovel marker."},
+        {"id": "c", "text": "Push the probe deeper first to see whether the resistance changes before deciding anything at all."},
+        {"id": "d", "text": "Pull the probe out completely and restart your entire fine search about two meters away."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O2",
+      "stem": "You and a partner get a probe strike at 1.5 m depth on a steep slope. About how far from the probe, and in which direction, should you start digging, and why not directly on top of the probe?"
+    }
+  ]
+}

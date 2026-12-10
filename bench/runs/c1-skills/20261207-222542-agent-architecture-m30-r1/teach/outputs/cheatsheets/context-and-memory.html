@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+               --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; }
+    dfn { font-style: normal; font-weight: 700; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0 1.25rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .box { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .box.ok { border-color: var(--ok); background: var(--ok-soft); }
+    ol.steps { padding-left: 1.2rem; }
+    ol.steps li { margin-bottom: 0.4rem; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet</div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>The three places information can live</h2>
+  <table>
+    <tr><th>Place</th><th>What it is</th><th>Survives a session?</th></tr>
+    <tr><td><dfn>Context window</dfn></td><td>The tokens one model call actually sees: instructions, tools, history, response.</td><td>No &mdash; gone when the session ends.</td></tr>
+    <tr><td><dfn>Memory</dfn> (notes)</td><td>Small, dynamic facts the agent/program writes to storage as it works.</td><td>Yes &mdash; if written, and only if someone loads it back in.</td></tr>
+    <tr><td><dfn>Retrieval store</dfn></td><td>Large, static reference material (manuals, policies) indexed outside context.</td><td>Yes &mdash; it was never in context to begin with.</td></tr>
+  </table>
+
+  <h2>Decide where a piece of information belongs</h2>
+  <ol class="steps">
+    <li>Does the model need it <em>right now, for this step</em>? &rarr; It must be in the <strong>context window</strong>, nowhere else helps.</li>
+    <li>Is it a small fact your own agent/program produces, that changes over time (a booking, a training record, a running tally)? &rarr; Write it as a <strong>note</strong> to persistent storage.</li>
+    <li>Is it long, static, human-written reference material (a manual, a policy)? &rarr; Put it in a <strong>retrieval store</strong>, indexed, and search it just in time.</li>
+    <li>Is it in context right now but not needed for the rest of this call? &rarr; Leave it out next time; it is pure cost and a contributor to context rot.</li>
+  </ol>
+
+  <div class="box ok">
+    <strong>Rule of thumb:</strong> nothing survives a session boundary by default. If a fact might matter later, something has to write it down before the session ends, and something has to deliberately read it back in at the start of the next one.
+  </div>
+
+  <h2>Why "just load it all in" fails even with a huge window</h2>
+  <ul>
+    <li><strong>Cost:</strong> billed mostly by tokens in and out; unused tokens are money for nothing.</li>
+    <li><strong>Context rot:</strong> accuracy at finding/using the right fact drops as irrelevant tokens pile up &mdash; a bigger window is not a free upgrade.</li>
+  </ul>
+
+  <h2>Quick vocabulary</h2>
+  <table>
+    <tr><td><dfn>token</dfn></td><td>The unit the model counts in; roughly a word or a word-piece.</td></tr>
+    <tr><td><dfn>context rot</dfn></td><td>Accuracy degrading as token count in the window grows.</td></tr>
+    <tr><td><dfn>structured note-taking</dfn></td><td>Writing compact, persisted notes (a to-do list, a status file) outside context as you go.</td></tr>
+    <tr><td><dfn>just-in-time retrieval</dfn></td><td>Keeping an index outside context and loading only the matching piece on demand.</td></tr>
+    <tr><td><dfn>RAG</dfn></td><td>Retrieval-augmented generation: feeding a retrieved search result into context before the model answers.</td></tr>
+  </table>
+
+  <footer>
+    From <a href="../lessons/0001-context-and-memory-in-an-agent.html">Lesson 0001: Context and memory in an agent</a>. Primary source: <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>.
+  </footer>
+</main>
+</body>
+</html>

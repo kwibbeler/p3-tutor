@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: Companion Rescue Sequence</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+               --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-family: var(--sans); font-size: 1.5rem; margin: 0 0 0.25rem; }
+    .sub { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 1.5rem; }
+    h2 { font-family: var(--sans); font-size: 1.05rem; color: var(--accent); margin: 1.75rem 0 0.5rem;
+         border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+    .box { background: var(--accent-soft); border-radius: 6px; padding: 0.75rem 1rem; margin: 0.75rem 0; font-size: 0.92rem; }
+    .ok { background: var(--ok-soft); border-radius: 6px; padding: 0.75rem 1rem; margin: 0.75rem 0; font-size: 0.92rem; }
+    footer { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); margin-top: 2rem; border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #333; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; }
+      html { font-size: 11pt; } main { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Companion Rescue Sequence</h1>
+  <p class="sub">One fully buried person &middot; objective O2 &middot; companion to <a href="../lessons/0001-companion-rescue-sequence.html">lesson 0001</a></p>
+
+  <div class="box"><strong>First move, before any searching:</strong> everyone not buried switches their beacon from send to search mode; check each other. Scan for a last-seen point and any visible clue. Call for outside help once the search is moving &mdash; never instead of starting it.</div>
+
+  <h2>Beacon search: three phases</h2>
+  <table>
+    <tr><th>Phase</th><th>Range</th><th>What you do</th></tr>
+    <tr><td>Signal</td><td>~40&ndash;50 m (beacon range)</td><td>Zigzag strips no wider than the range; hold beacon steady, don't rotate it; scan the snow too &mdash; a visible clue can end it.</td></tr>
+    <tr><td>Coarse</td><td>Signal down to ~3&ndash;5 m</td><td>Follow the arrow and watch the number fall. The arrow is tangent to a curved field line, not a straight bearing &mdash; re-check it every few steps.</td></tr>
+    <tr><td>Fine</td><td>&lt; 3&ndash;5 m</td><td>Beacon low and parallel to the snow, move ~25&ndash;30 cm/s. Find the lowest point on one line, then turn 90&deg; and search the perpendicular line through it.</td></tr>
+  </table>
+
+  <h2>Probing</h2>
+  <ul>
+    <li>Insert straight down (perpendicular to the snow) at the fine-search spot.</li>
+    <li>No strike? Grid outward, ~25 cm spacing, spiraling from that spot.</li>
+    <li><strong>Soft, springy strike</strong> = body &mdash; leave the probe in as your marker.</li>
+    <li><strong>Hard, dead strike</strong> = rock/ground &mdash; pull it, try the next grid point.</li>
+  </ul>
+
+  <h2>Strategic shoveling (V-conveyor)</h2>
+  <table>
+    <tr><th>Parameter</th><th>Rule</th></tr>
+    <tr><td>Start point</td><td>Downhill of the probe &mdash; ~1&times; burial depth on a slope, ~2&times; on flat ground.</td></tr>
+    <tr><td>Trench length</td><td>~1.5&times; burial depth.</td></tr>
+    <tr><td>Trench width</td><td>~1.25&ndash;2 m, depending on team size.</td></tr>
+    <tr><td>Team spacing</td><td>~0.8 m apart in a V behind the lead.</td></tr>
+    <tr><td>Technique</td><td>Chop blocks, never pry; pass snow back like a conveyor.</td></tr>
+    <tr><td>Rotation</td><td>Swap the lead every 2&ndash;3 minutes, sooner if tiring.</td></tr>
+  </table>
+  <div class="ok">Never dig straight down on top of the probe. Leave it in place as your marker and dig in from downhill, at an angle.</div>
+
+  <h2>Why speed matters</h2>
+  <p>Survival is roughly 87&ndash;91% if dug out within 7&ndash;10 minutes, dropping to roughly 25&ndash;28% by about 35 minutes. Outside help essentially never arrives inside that window from the backcountry &mdash; the people on scene are the real rescue.</p>
+
+  <footer>From the companion rescue lesson (objective O2). Sources: Ortovox Safety Academy; Backcountry Access; Sierra Avalanche Center; Avalanche-Center.org.</footer>
+</main>
+</body>
+</html>

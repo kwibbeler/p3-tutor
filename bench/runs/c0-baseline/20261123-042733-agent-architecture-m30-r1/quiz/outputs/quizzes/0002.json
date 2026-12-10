@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who's in control, and when a workflow wins",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "In the distinction between workflows and agents, what decides which step happens next while the system is running?",
+      "options": [
+        {"id": "a", "text": "In a workflow, the code decides, following steps fixed in advance; in an agent, the model decides, choosing its next action as it goes."},
+        {"id": "b", "text": "In a workflow, the model decides at every step; in an agent, the code decides everything in advance."},
+        {"id": "c", "text": "In both a workflow and an agent, the model decides every step, since only the model can call a tool."},
+        {"id": "d", "text": "In both a workflow and an agent, the code decides every step, since the model only ever writes the final answer."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your teammate designs the manual Q&A part of the assistant so that, for each student question, the model itself decides whether to search the manuals, pull up the training record, or just answer from what it already knows, and decides on its own when it has enough to give a final answer. Is this a workflow or an agent, and what in the description tells you so?",
+      "options": [
+        {"id": "a", "text": "It's a workflow, because it always calls search_manuals first."},
+        {"id": "b", "text": "It's a workflow, because a human wrote the tool descriptions in advance."},
+        {"id": "c", "text": "It's an agent, because the model itself chooses which tool to use, and when it is done."},
+        {"id": "d", "text": "It's an agent, because the task involves a language model at all."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The booking step of the assistant always does the same three things in the same order: check the student's training record, check the calendar, then reserve the slot if both check out. In one or two sentences, is this better built as a fixed workflow or as an agent, and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Besides matching how cleanly a task decomposes into fixed steps, what is the main cost-and-latency reason to prefer a workflow over an agent when a task's steps and their order are already known?",
+      "options": [
+        {"id": "a", "text": "A workflow needs no language model at all, while an agent always needs at least two."},
+        {"id": "b", "text": "A workflow does not spend a model call deciding what to do next, since the code already knows the next step; an agent typically does."},
+        {"id": "c", "text": "A workflow is always faster because it uses a smaller language model than an agent does."},
+        {"id": "d", "text": "A workflow never fails, while an agent fails on roughly half of its steps."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks the assistant, \"Can I use the 3D printer for a metal part, and if not, what should I use instead?\" Answering well might need zero, one, or several manual lookups, in an order that depends on what the first lookup turns up. Which architecture fits this part of the assistant best, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because manual lookups should always happen in a fixed order."},
+        {"id": "b", "text": "An agent, because every part of the assistant should be built the same way for consistency."},
+        {"id": "c", "text": "A workflow, because questions about materials never need a tool call at all."},
+        {"id": "d", "text": "An agent, because the number and order of lookups needed depends on the question and what earlier lookups return."}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one or two sentences, what question should you ask about one piece of the assistant to decide whether to build that piece as a fixed workflow or as an agent?"
+    }
+  ]
+}

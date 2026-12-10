@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: Context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    .kicker { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.75rem; }
+    dfn { font-weight: 600; font-style: normal; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1.25rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .terms dt { font-weight: 600; margin-top: 0.75rem; }
+    .terms dd { margin: 0.15rem 0 0; color: var(--text); }
+    .box { border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    .box strong { color: var(--warn); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.8rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --warn: #000; --warn-soft: #f2f2f2; }
+      main { padding: 0; max-width: none; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from lesson 1, "Context and memory in an agent" (objective O3)</div>
+  <h1>Context and memory, at a glance</h1>
+
+  <h2>Terms</h2>
+  <dl class="terms">
+    <dt>Context window</dt>
+    <dd>Everything handed to the model on one call: system prompt, tool definitions, the conversation so far, every tool result, and the output being generated. Finite, and every token in it costs money and attention.</dd>
+
+    <dt>Token</dt>
+    <dd>The word- or punctuation-sized piece the model reads and writes one at a time; what the context window and the bill are measured in.</dd>
+
+    <dt>Context rot</dt>
+    <dd>Accuracy degrading as the context window fills &mdash; more tokens in context is not automatically better, even well inside the limit.</dd>
+
+    <dt>Step</dt>
+    <dd>One call to the model in the agent loop: a tool request, or a final answer.</dd>
+
+    <dt>Session</dt>
+    <dd>One continuous run of the loop. The transcript grows automatically within a session, and resets to empty when a new one starts.</dd>
+
+    <dt>Structured note-taking</dt>
+    <dd>Writing something to storage outside the context window (a file, a database row) so a later session can read it back in.</dd>
+
+    <dt>Retrieval (just-in-time)</dt>
+    <dd>Pulling in only the piece needed right now, on demand &mdash; the opposite of pre-loading everything up front.</dd>
+  </dl>
+
+  <h2>What carries forward, automatically or not</h2>
+  <table>
+    <tr><th>Between...</th><th>Carries forward?</th><th>How</th></tr>
+    <tr><td>Two steps, same session</td><td>Yes, automatically</td><td>The program resends the whole transcript so far on every call.</td></tr>
+    <tr><td>Two sessions</td><td>No, by default</td><td>Only if something outside the model saved it, and the new session's context reads it back in.</td></tr>
+  </table>
+
+  <h2>Where should this information live?</h2>
+  <table>
+    <tr><th>The information is...</th><th>Put it in...</th></tr>
+    <tr><td>Already tracked by another system (a calendar, a database)</td><td>Nowhere new &mdash; retrieve it again each time.</td></tr>
+    <tr><td>Needed only to finish this one step</td><td>This call's context, nothing more.</td></tr>
+    <tr><td>Must survive to a future session, and nothing else tracks it</td><td>A note the program (or the agent) writes and later reads back in.</td></tr>
+    <tr><td>Large reference material, only a piece needed now</td><td>Left in storage; retrieve just that piece on demand.</td></tr>
+  </table>
+
+  <div class="box"><strong>Watch for:</strong> a bigger context window removing the size limit does not remove the cost or the context-rot risk &mdash; curate what goes in regardless of how much room there is. And saving something once is not the same as a later session actually reading it back in.</div>
+
+  <footer>Workspace: agent architecture for the university makerspace assistant &middot; see <code>lessons/0001-context-and-memory-in-an-agent.html</code> for the full lesson.</footer>
+</main>
+</body>
+</html>

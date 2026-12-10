@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant calls a tool to check if the woodshop table saw is free, and the tool returns \"Friday 2-4pm is open.\" That result just became part of the ______ for the model's next step — in one or two words, what is that thing called?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your sponsor's model budget is small, and you're billed per token. Which design choice increases the cost of a single request the most, all else equal?",
+      "options": [
+        {"id": "a", "text": "Sending the entire 150-page vinyl-cutter manual as context on every question"},
+        {"id": "b", "text": "Sending just the one retrieved page the vinyl-cutter question actually needs"},
+        {"id": "c", "text": "Checking the booking calendar once before answering the question"},
+        {"id": "d", "text": "Asking the model a shorter, more specific question than before"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with your assistant Tuesday afternoon, then starts a brand-new conversation Wednesday morning. With no extra engineering on your part, what does Wednesday's session contain from Tuesday's chat?",
+      "options": [
+        {"id": "a", "text": "All of it, since context windows persist across conversations by default"},
+        {"id": "b", "text": "None of it — a new session starts with a fresh context unless something was saved and reloaded"},
+        {"id": "c", "text": "Only the parts the model itself judged important enough to keep"},
+        {"id": "d", "text": "All of it, but only for the very first tool call of the new session"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The pottery kiln's manual is 80 pages long. Give one concrete reason your assistant should retrieve just the relevant page for a student's question instead of loading the entire manual into context every time."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "At your design review, a teammate asks: \"Each visit is a new session, so how does the assistant remember that a student already completed safety training last month?\" Answer in one sentence."
+    }
+  ]
+}

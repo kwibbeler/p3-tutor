@@ -1,0 +1,135 @@
+{
+  "is_error": false,
+  "duration_api_ms": 1748147,
+  "num_turns": 73,
+  "stop_reason": "end_turn",
+  "session_id": "67d73a1f-2865-4294-8de3-7d7daf35fd74",
+  "total_cost_usd": 5.255193349999999,
+  "usage": {
+    "input_tokens": 72,
+    "cache_creation_input_tokens": 180777,
+    "cache_read_input_tokens": 4330218,
+    "output_tokens": 89163,
+    "output_tokens_details": {
+      "thinking_tokens": 40189
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 14966,
+      "ephemeral_5m_input_tokens": 165811
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 850,
+        "cache_read_input_tokens": 184332,
+        "cache_creation_input_tokens": 632,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 632,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 128,
+      "outputTokens": 145518,
+      "cacheReadInputTokens": 4603587,
+      "cacheCreationInputTokens": 347085,
+      "webSearchRequests": 0,
+      "costUSD": 4.899472350000001,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 260926,
+      "outputTokens": 4959,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 7,
+      "costUSD": 0.3557210000000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_011FrghKVemURTUNkBybeka5",
+      "tool_input": {
+        "pattern": "keys/*"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01SqAd9puGNku9dkYDBskD7S",
+      "tool_input": {
+        "command": "which pdftoppm pdftotext 2>/dev/null; brew list poppler 2>/dev/null; echo done",
+        "description": "Check if poppler/pdftotext is already installed"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01Ljvdetit3vMKjVW6bbrHAh",
+      "tool_input": {
+        "pattern": "keys/*"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01J8g8UoHoDFXi7Nt8PHXmwY",
+      "tool_input": {
+        "command": "python3 -c \"\nimport json\njson.load(open('quizzes/0002.json'))\njson.load(open('keys/0002.json'))\nprint('quiz/key JSON valid')\n\"\npython3 - <<'EOF'\nimport re\nwith open('/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-msir6hme/lessons/0001-companion-rescue-sequence.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script[\\s\\S]*?</script>', '', html)\nhtml = re.sub(r'<style[\\s\\S]*?</style>', '', html)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint('visible words approx:', len(words))\nprint('estimated minutes:', len(words)/150)\nEOF",
+        "description": "Validate quiz/key JSON and estimate lesson reading time"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01U7ZPcnJFXR8kXjLJp1ET9A",
+      "tool_input": {
+        "command": "python3 -c \"\nimport json\njson.load(open('quizzes/0002.json'))\nprint('quiz JSON valid')\n\"\npython3 - <<'EOF'\nimport re\nwith open('/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-msir6hme/lessons/0001-companion-rescue-sequence.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script[\\s\\S]*?</script>', '', html)\nhtml = re.sub(r'<style[\\s\\S]*?</style>', '', html)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint('visible words approx:', len(words))\nprint('estimated minutes:', len(words)/150)\nEOF",
+        "description": "Validate quiz JSON and estimate lesson reading time"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_016gD4Zf172wjQUwFmDFoVTZ",
+      "tool_input": {
+        "command": "python3 -c \"\nimport json\njson.load(open('quizzes/0002.json'))\nprint('quiz JSON valid')\n\"",
+        "description": "Validate quiz JSON syntax"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018rgswVzgKSmio6wxLqxhbg",
+      "tool_input": {
+        "command": "python3 - <<'EOF'\nimport re\nwith open('/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-msir6hme/lessons/0001-companion-rescue-sequence.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script[\\s\\S]*?</script>', '', html)\nhtml = re.sub(r'<style[\\s\\S]*?</style>', '', html)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint('visible words approx:', len(words))\nprint('estimated minutes:', len(words)/150)\nEOF",
+        "description": "Estimate lesson reading time from visible word count"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything's in place. Here's the summary:\n\n**Lesson written:** `lessons/0001-companion-rescue-sequence.html` — a 30-minute lesson on objective O2, covering the full companion rescue sequence: why the on-scene group (not 911) is the real rescue, the beacon search's signal/coarse/fine phases, pinpointing with a probe, and strategic (V-conveyor) shoveling. It directly tackles your \"I'd just panic and call 911\" instinct with the actual survival-by-time numbers, and the assumption that a beacon points straight to the person (it doesn't — the field lines curve, which is why there are three phases at all). Four diagrams, six interactive practice checks, and a worked example plus a faded practice scenario you work through yourself.\n\nIt went through two review passes — fixes included correcting a shoveling-rotation number against its source, adding the \"why\" behind several rules (perpendicular probing, not rotating the beacon, chop-vs-pry), and reformatting dense paragraphs into bullets per your preferences.\n\n**Also added:**\n- `cheatsheets/companion-rescue-sequence.html` — a one-page reference for all the numbers (search phases, probe technique, shoveling distances)\n- `RESOURCES.md` — the sources this was built from\n- Quiz 0002 is ready whenever you want to check what stuck (no answers shown here)\n\nAsk me anything about any part of this — and once you've worked through it, say so and I'll give you the quiz.",
+  "ttft_ms": 2750,
+  "ttft_stream_ms": 1308,
+  "time_to_request_ms": 71,
+  "type": "result",
+  "duration_ms": 1483142,
+  "uuid": "587a6b28-6631-4545-9e0d-5aa55494fd0f"
+}

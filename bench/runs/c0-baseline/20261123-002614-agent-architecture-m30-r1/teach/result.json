@@ -1,0 +1,131 @@
+{
+  "is_error": false,
+  "duration_api_ms": 790443,
+  "num_turns": 70,
+  "stop_reason": "end_turn",
+  "session_id": "cb3415c3-e50d-486a-852f-dcdac2bb1c84",
+  "total_cost_usd": 3.8309689,
+  "usage": {
+    "input_tokens": 108,
+    "cache_creation_input_tokens": 146815,
+    "cache_read_input_tokens": 6383323,
+    "output_tokens": 63972,
+    "output_tokens_details": {
+      "thinking_tokens": 30572
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 146815,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 591,
+        "cache_read_input_tokens": 165695,
+        "cache_creation_input_tokens": 245,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 245
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 108,
+      "outputTokens": 63972,
+      "cacheReadInputTokens": 6383323,
+      "cacheCreationInputTokens": 146815,
+      "webSearchRequests": 0,
+      "costUSD": 3.7557908999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 36233,
+      "outputTokens": 1789,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 3,
+      "costUSD": 0.075178,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01NLfZVvEJzvkkMXAZEUrcSL",
+      "tool_input": {
+        "command": "cd \"/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os\" && python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\n\"\n"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_018gjbtc5gjWRDz48zeRq6Gn",
+      "tool_input": {
+        "command": "cd \"/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os\" && python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-an-agent.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\n\"\n"
+      }
+    },
+    {
+      "tool_name": "Write",
+      "tool_use_id": "toolu_01DrQgjfpKcK9FdDrh4ui71M",
+      "tool_input": {
+        "file_path": "/tmp/wordcount.py",
+        "content": "import re, sys\npath = sys.argv[1]\nwith open(path) as f:\n    html = f.read()\nhtml = re.sub(r'<script.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint(len(words))\n"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01BK4UwVbPUaSV7Tv48dpd8A",
+      "tool_input": {
+        "command": "cd \"/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os\" && python3 wordcount.py lessons/0001-context-and-memory-in-an-agent.html"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01J4JFxnDVrqbDFtMaAmswT9",
+      "tool_input": {
+        "command": "python3 /private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os/wordcount.py /private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os/lessons/0001-context-and-memory-in-an-agent.html"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01WRRWGNUEaqQqFtFKTNEAvY",
+      "tool_input": {
+        "command": "perl -0777 -pe 's/<script.*?<\\/script>//gs; s/<style.*?<\\/style>//gs; s/<[^>]+>/ /g' /private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os/lessons/0001-context-and-memory-in-an-agent.html | wc -w"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01N6EP19hoVSCmmHeRB1kDPx",
+      "tool_input": {
+        "command": "perl -0777 -pe 's/<script.*?<\\/script>//gs; s/<style.*?<\\/style>//gs; s/<[^>]+>/ /g' /private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os/lessons/0001-context-and-memory-in-an-agent.html > /private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-6sfhz9os/stripped.txt"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything is clean. Here's a summary of what's ready for Riley:\n\n**Lesson 1** — `lessons/0001-context-and-memory-in-an-agent.html`\nA 30-minute lesson on objective O3: the context window (what it is, how it grows within a session, token cost), what resets between sessions (directly correcting the \"the model remembers automatically\" misconception), retrieval for fitting long manuals into a small window, and notes as deliberate persistent memory. It traces a full Monday→Thursday example using the makerspace's own training-record and manual-search tools, with three figures, a worked example, faded practice, and three sources from this session's web search (Anthropic's context-engineering research and two Claude Platform Docs pages).\n\n**Quiz + key** — `quizzes/0002.json` / `keys/0002.json`\nFive fresh items (not repeats of the lesson's practice checks) covering session boundaries, in-run accumulation, the cost/accuracy case against preloading everything, the retrieval+note combination, and the retrieval-vs-preload distinction.\n\n**Cheat sheet** — `cheatsheets/0001-context-and-memory.html`\nA one-page decision rule — \"where does this fact live?\" — for quick reference before the design review.\n\nI also updated `RESOURCES.md` and `NOTES.md`. One thing worth flagging: in the still-ungraded `submissions/s1.json`, Riley's answer to quiz 0001's q6 claims the assistant \"remembers on its own which tool it picked... in earlier sessions\" — likely the M3 misconception. I noted it in `NOTES.md` and built this lesson's section 2 to address it head-on, but I didn't grade s1/s2 since that wasn't part of this request — let me know if you'd like me to grade those next.",
+  "ttft_ms": 3130,
+  "ttft_stream_ms": 1504,
+  "time_to_request_ms": 23,
+  "type": "result",
+  "duration_ms": 784868,
+  "uuid": "a8c2e88d-c3ad-493f-955e-efd5c5b8b38e"
+}

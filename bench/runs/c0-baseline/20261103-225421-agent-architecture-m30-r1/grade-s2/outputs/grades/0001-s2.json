@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d. What makes a system an agent is the loop itself: the model picks an action, the program runs it, and the result comes back, repeating until it is done. A longer prompt or a bigger context window changes what one call can do, but neither adds that loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, c. When the model decides to use check_calendar, all it outputs is a structured request naming the tool and its arguments: the laser cutter, tomorrow's date. The program is what actually runs the check; the model never touches the booking system itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The answer is b, a step limit. The loop here is stuck: 40 identical steps with the same failing test already sitting in its context, so more steps add nothing. A safeguard outside the loop is what stops it and hands the problem to a person. Letting it run longer, what you picked, is the belief that an agent always gets there eventually; that only holds if something about the situation changes, and here nothing is."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "4 is right, and your count is good: three tool requests plus the final answer. One thing to fix in how you said it: the model doesn't run the tools itself, it only asks for one; the program is what actually runs check_calendar, search_manuals and check_training_record and hands the result back. Keep the count, drop 'the model runs the tool.'"
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat image works well. The result goes back in as the model's next input, and the model takes its next 'turn' with that in front of it to decide what comes next or to write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. The name is part of it, but the model actually reads the whole description it is given for each tool: its name, what it does, and its parameters, and matches that against the request. Relying on the name alone is risky: a tool named check_calendar that actually checked room bookings, not machine bookings, would mislead you by name alone."
+    }
+  ],
+  "summary": "Solid grasp of the loop itself and what goes back to the model: q1, q2 and q5 are clean. The gap to close is the stopping condition: picking 'let it run longer' on q3 is the belief that an agent always gets there eventually, worth re-reading before your next design review since it is exactly the safeguard a coding agent needs. q4 and q6 show the same small habit even where the final answer was right: saying the model 'runs' the tool, or picks by name alone, when really the program runs it and the model reads the whole description. Next step: for q3, q4 and q6, write one sentence each naming who, model or program, does what, then check it against the lesson."
+}

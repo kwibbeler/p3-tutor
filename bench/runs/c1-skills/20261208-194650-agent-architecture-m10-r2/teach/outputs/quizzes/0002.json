@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant has answered 30 questions in one long chat session with a student today. For the call that produces the 31st reply in that same session, which of these is true?",
+      "options": [
+        {"id": "a", "text": "The whole 30-exchange conversation is resent as text in the call that produces the 31st reply"},
+        {"id": "b", "text": "Only the newest message is sent, since the model keeps the earlier exchanges in memory itself"},
+        {"id": "c", "text": "The context window resets automatically after each reply, so only one exchange is ever sent"},
+        {"id": "d", "text": "The earlier tool results are dropped automatically, but the chat messages stay in the window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A model call is billed for input tokens and output tokens separately, and each new turn in a chat resends the whole conversation so far. In one sentence, what happens to the cost of each new turn as the same chat gets longer, even if every new student message is just as short as the first one?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student closes the chat with your assistant and comes back two weeks later with a new question, in a new session. The program saved nothing to a file or database during the first visit. What does the new session's context window contain about that first visit?",
+      "options": [
+        {"id": "a", "text": "Nothing; the new context window starts with no trace of the earlier session"},
+        {"id": "b", "text": "The full transcript of the earlier session, since context carries over by default"},
+        {"id": "c", "text": "Only the assistant's final answer, since models cache their last reply automatically"},
+        {"id": "d", "text": "Everything except the tool results, since those are treated as temporary"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant needs two things for the 3D printer: (1) the manual's safe temperature range for a given filament type, which never changes, and (2) whether a specific student, Dana, still has a pending print reservation from last week. For each of the two, say whether it should be handled by retrieval over the manual or by reading a saved note, and give a one-sentence reason for each."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team debates pasting the entire 150-page safety manual into the system prompt on every call, so the assistant never has to search for anything. What is the strongest argument against this?",
+      "options": [
+        {"id": "a", "text": "No context window is physically large enough to hold that much text at all"},
+        {"id": "b", "text": "Pasting it in costs more in tokens per call, and the model's accuracy at pulling out the right detail degrades as context grows, a pattern called context rot"},
+        {"id": "c", "text": "The model would refuse to answer any question that includes text it was not specifically fine-tuned on"},
+        {"id": "d", "text": "The model can only process conversation text, not manual pages, so none of the pasted text would be usable"}
+      ]
+    }
+  ]
+}

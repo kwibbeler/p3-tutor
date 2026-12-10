@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Within one request to your makerspace assistant, the model calls check_calendar, gets a result, then calls search_manuals. When the model is called a third time, right after search_manuals returns, what is in its input?",
+      "options": [
+        {"id": "a", "text": "Only the result search_manuals just returned, on its own"},
+        {"id": "b", "text": "The original question, both tool calls, and both of their results together"},
+        {"id": "c", "text": "Only the original question, sent fresh to the model each time"},
+        {"id": "d", "text": "Nothing new; the model already holds both results in its own memory"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student chats with the assistant on Tuesday about the 3D printer queue. On Friday they start a brand-new conversation and ask a follow-up on the same topic. Nothing was written to a file, and no tool was called to look anything up again. What does the Friday session's model see of Tuesday's conversation?",
+      "options": [
+        {"id": "a", "text": "Nothing at all; Friday's context window starts empty"},
+        {"id": "b", "text": "All of it, because it is the same assistant talking to the same student"},
+        {"id": "c", "text": "Only Tuesday's final answer, kept automatically as a short summary"},
+        {"id": "d", "text": "Part of it, automatically, as long as the context window is large enough to fit both days"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, what is the difference between what a memory note written to a file gives an agent and what a larger context window gives it?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant must answer questions from a 200-page equipment manual. Which approach best avoids both high token cost and degraded recall from an overloaded context window?",
+      "options": [
+        {"id": "a", "text": "Paste the full 200-page manual into context on every question asked"},
+        {"id": "b", "text": "Keep the whole manual permanently in the system prompt on every call"},
+        {"id": "c", "text": "Search the manual for the matching section and load only that section for this question"},
+        {"id": "d", "text": "Ask the student to paste in the relevant manual text themselves"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student tells the assistant they are left-handed and asks that this be noted for future bandsaw safety briefings; no other system tracks this. In one or two sentences, what has to happen for a session next month to know this about the student?"
+    }
+  ]
+}

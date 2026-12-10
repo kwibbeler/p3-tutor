@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "Who decides the next step: in a workflow the order is fixed in code ahead of time; in an agent, the model chooses it at runtime.",
+      "accepted": [
+        "control flow: code decides in advance for a workflow, the model decides at runtime for an agent",
+        "the workflow's order is hard-coded, the agent's order is chosen by the model as it runs",
+        "who owns the control flow - the programmer in advance, or the model live"
+      ],
+      "rationale": "Calling the same tools in the same order is not what makes a system a workflow or an agent; what matters is whether that order was written into the code beforehand or is being chosen by the model as the request runs. An answer that points to the number or kind of tools, or to one being 'smarter', misses the actual distinction."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A workflow and an agent can both call a language model and both call several tools; the difference is only in who fixes the order those calls happen in. Option a wrongly assumes a workflow has no model in it at all; option c wrongly measures agency by tool-call count rather than who decides; option d describes a missing step limit, which is a safety concern for agents, not the definition of one.",
+      "distractors": {"a": "M1", "c": "M2", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "workflow",
+      "accepted": ["it's a workflow", "fixed workflow"],
+      "rationale": "The assistant repeats the exact same sequence regardless of whether the second tool's result is useful, which only happens when that order is fixed in the code and never reconsidered; a model actually deciding at runtime would have no reason to call a tool it had no use for. A learner who answers 'agent' here is likely judging by the mere presence of tool calls rather than by whether the order ever responds to what was actually asked (M2)."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Because every step and its order are already known, there is nothing left for a model to decide while the request is running, and skipping that runtime decision is exactly what keeps the cost down. Option a overgeneralizes to every part of every system; option b wrongly assumes a workflow has no model call to pay for; option d treats a workflow as error-free, when a hard-coded step can just as easily be wrong as a model's choice.",
+      "distractors": {"a": "M4", "b": "M1", "d": "M5"}
+    },
+    {
+      "id": "q5",
+      "answer": "agent",
+      "accepted": ["it's an agent"],
+      "rationale": "Both whether check_calendar gets called and how many times search_manuals is retried are changing from one request to the next; that kind of run-to-run variation is only possible when the model, not a sequence fixed in the code, is choosing the next step as it goes. A learner who answers 'workflow' here is likely missing that this variability is itself the evidence that the path was never fixed in advance."
+    },
+    {
+      "id": "q6",
+      "answer": "Every step, and the order and conditions for each one, can be worked out and written down in advance, so nothing is left for the model to decide while the request runs.",
+      "accepted": [
+        "the steps and their order are fully known ahead of time, so there's no runtime decision to hand to the model",
+        "it's predictable and well-defined enough to enumerate every path in advance"
+      ],
+      "rationale": "A fixed workflow is the better choice exactly when there is no real decision left to delegate to the model at runtime: the steps, their order, and the conditions between them can all be enumerated beforehand, which also tends to make the result cheaper and more predictable than letting the model choose each step. An answer built on 'workflows are simpler' or 'workflows are always safer' shows the overgeneralization in M4 rather than this reason."
+    }
+  ]
+}

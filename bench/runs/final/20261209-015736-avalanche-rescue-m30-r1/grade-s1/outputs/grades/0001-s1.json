@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked stopping on the flat valley floor below the slope. That's M1: treating 'not steep' as 'safe' and forgetting the slope's runout zone. A 40-degree slope after heavy new snow can push debris well out onto that flat ground — the flat ground is still inside the hazard footprint. Correct answer is b: move past the runout onto terrain not connected to the slope above, like staying clear of a dam's flood zone rather than just avoiding the dam wall itself."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: arctan(50/70) ≈ 35.5°, rounds to 36. That's inside the 30-45° range where most slabs release."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "Start zone and track are right; you dropped runout zone. This is the same gap as q1: the runout doesn't register as a real, named part of the avalanche path in your model, not even on a terminology question. Full sequence: start zone, track, runout zone — the runout is where debris slows and piles up, often on flat ground."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You tied the whumpf to weak-layer collapse and to connected slopes above you, not just your own flat spot — that's the runout-zone logic applied correctly here. Notice you got this right in the whumpf framing but missed the same rule in q1's stopping-for-a-snack framing; it's one rule, not two."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, 30° is the lower bound of the 30-45° range most avalanches start in."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Shooting cracks is a valid red flag. 'Really windy' is not, on its own — that's confusing general wind with wind loading: snow actively being deposited onto a lee slope in the last day or two. A windy ridge with no snow left to move isn't adding instability. Example: a cornice visibly growing or a plume blowing snow onto a slope is wind loading; dry wind with bare rock underneath is not."
+    }
+  ],
+  "summary": "Angle thresholds (q2, q5) and reading a whumpf as instability (q4) are solid. The runout zone is the weak point: it dropped out of both your terminology (q3) and your stopping decision (q1), and general wind is still getting confused with wind loading (q6). Next step: redo the runout-zone photo exercise from the lesson and review the wind-loading definition, then retry q1/q3/q6-style questions."
+}

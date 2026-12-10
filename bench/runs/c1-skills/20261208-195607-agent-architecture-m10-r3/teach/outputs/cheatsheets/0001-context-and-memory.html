@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+               --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.05em; color: var(--accent); }
+    .sub { color: var(--muted); font-family: var(--sans); font-size: 0.9rem; margin: 0 0 1.5rem; }
+    dfn { font-weight: 700; font-style: normal; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; font-family: var(--sans); margin: 0.5rem 0 1rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--accent-soft); border-radius: 4px; padding: 0.1em 0.3em; }
+    .rule { border: none; border-top: 1px solid var(--rule); margin: 2rem 0; }
+    figure { margin: 1rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.8rem; color: var(--muted); font-family: var(--sans); margin-top: 0.4rem; }
+    .decide { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.25rem; margin: 0.75rem 0; }
+    .decide h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">One-page reference for objective O3 &middot; see <code>lessons/0001-context-and-memory.html</code> for the full lesson</p>
+
+  <h2>Three terms</h2>
+  <table>
+    <tr><th>Term</th><th>Is</th></tr>
+    <tr><td><dfn>Context window</dfn></td><td>All tokens given to the model for one call: system prompt, tool descriptions, conversation so far, tool results so far. Session-scoped; discarded when the session ends.</td></tr>
+    <tr><td><dfn>Retrieval</dfn></td><td>A tool call that searches something too big for context (a manual, a knowledge base) and returns only the matching piece, on demand.</td></tr>
+    <tr><td><dfn>Notes (memory)</dfn></td><td>A fact written to storage outside the model, then loaded back into a later session's context. The only thing that crosses a session boundary.</td></tr>
+  </table>
+
+  <h2>Deciding where something lives</h2>
+  <div class="decide">
+    <h3>Already in this session's conversation or tool results?</h3>
+    <p>It's in the context window. Free to use this call; costs tokens on every later call in this session too.</p>
+  </div>
+  <div class="decide">
+    <h3>Too big to fit in context at all (a manual, a catalog, a database)?</h3>
+    <p>Keep it outside the model, indexed for search. Use <strong>retrieval</strong>: a tool call that returns only the relevant slice, just-in-time.</p>
+  </div>
+  <div class="decide">
+    <h3>A small fact that must survive to a <em>later session</em> (a student's training status, a booking made last week)?</h3>
+    <p>Write it as a <strong>note</strong> to external storage now. Load it into context at the start of any session that needs it &mdash; nothing crosses a session boundary on its own.</p>
+  </div>
+
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-labelledby="cs-fig-title">
+      <title id="cs-fig-title">Where a piece of information should live</title>
+      <g font-family="system-ui, sans-serif" font-size="14">
+        <rect x="10" y="15" width="190" height="60" rx="8" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+        <text x="105" y="40" text-anchor="middle" font-weight="700" style="fill: var(--accent)">In context now</text>
+        <text x="105" y="60" text-anchor="middle" fill="currentColor">leave it &mdash; it's free this call</text>
+
+        <rect x="225" y="15" width="190" height="60" rx="8" style="fill: var(--ok-soft); stroke: var(--ok)"/>
+        <text x="320" y="40" text-anchor="middle" font-weight="700" style="fill: var(--ok)">Too big for context</text>
+        <text x="320" y="60" text-anchor="middle" fill="currentColor">retrieval tool, just-in-time</text>
+
+        <rect x="440" y="15" width="190" height="60" rx="8" fill="none" style="stroke: var(--muted)"/>
+        <text x="535" y="40" text-anchor="middle" font-weight="700" style="fill: var(--muted)">Must survive a session</text>
+        <text x="535" y="60" text-anchor="middle" fill="currentColor">write + load it as a note</text>
+
+        <text x="320" y="110" text-anchor="middle" style="fill: var(--muted)">All three are only "in context" at the moment the model actually needs them.</text>
+        <text x="320" y="132" text-anchor="middle" style="fill: var(--muted)">Nothing persists, grows, or carries over unless a tool call or the</text>
+        <text x="320" y="154" text-anchor="middle" style="fill: var(--muted)">program explicitly puts it there.</text>
+      </g>
+    </svg>
+    <figcaption>Three questions, three destinations. When in doubt: nothing is automatic.</figcaption>
+  </figure>
+
+  <hr class="rule">
+  <p class="sub">Common mix-up to watch for: believing the model remembers something across sessions, or recalls a detail just because it was once in a context window, without anything being explicitly saved and reloaded. It doesn't &mdash; check what, specifically, re-supplies that fact.</p>
+</main>
+</body>
+</html>

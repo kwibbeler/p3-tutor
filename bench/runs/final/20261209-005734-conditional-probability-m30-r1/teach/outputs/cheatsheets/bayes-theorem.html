@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet: Bayes' theorem</title>
+<style>
+  :root {
+    --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+    --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+    --code-bg: #f3efe6;
+    --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#171614; --text:#e9e5dc; --muted:#a49e93; --rule:#36332e; --accent:#eaa77a; --accent-soft:#2c231d; --warn:#f0a3ac; --warn-soft:#2f1f22; --code-bg:#23211e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:var(--serif); line-height:1.5; }
+  main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+  h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+  h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+  .sub { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 1rem; }
+  .formula { font-family: var(--mono); font-size: 1.1rem; text-align:center; background: var(--code-bg); border-radius:6px; padding: 0.75rem 1rem; margin: 0.75rem 0; }
+  table { width:100%; border-collapse: collapse; font-size: 0.92rem; }
+  th, td { text-align:left; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
+  th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+  ol { padding-left: 1.2rem; }
+  .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 4px; padding: 0.6rem 0.9rem; margin: 0.75rem 0; font-size: 0.92rem; }
+  @media print {
+    :root { --bg:#fff; --text:#000; --muted:#444; --rule:#ccc; --accent:#000; --accent-soft:#f2f2f2; --warn:#000; --warn-soft:#f2f2f2; --code-bg:#f2f2f2; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Bayes' theorem</h1>
+  <p class="sub">One-page reference &middot; goes with lesson 0001</p>
+
+  <h2>The formula</h2>
+  <div class="formula">P(A|B) = P(B|A) &middot; P(A) / P(B)</div>
+  <p>Derived by writing P(A &cap; B) two ways &mdash; P(A|B)&middot;P(B) and P(B|A)&middot;P(A) &mdash; and setting them equal.</p>
+
+  <h2>The four parts</h2>
+  <table>
+    <tr><th>Term</th><th>Symbol</th><th>Meaning</th></tr>
+    <tr><td>Prior</td><td>P(A)</td><td>Belief about A before any evidence</td></tr>
+    <tr><td>Likelihood</td><td>P(B|A)</td><td>How likely the evidence is, if A is true</td></tr>
+    <tr><td>Posterior</td><td>P(A|B)</td><td>Updated belief about A, after the evidence</td></tr>
+    <tr><td>Evidence</td><td>P(B)</td><td>Overall probability of the evidence, across every case</td></tr>
+  </table>
+
+  <h2>When P(B) isn't given: law of total probability</h2>
+  <div class="formula">P(B) = P(B|A)&middot;P(A) + P(B|A<sup>c</sup>)&middot;P(A<sup>c</sup>)</div>
+  <p>Split into A and "not A," weight each branch's rate of B by how common that branch is, then add.</p>
+
+  <h2>Procedure for a word problem</h2>
+  <ol>
+    <li>Name the hypothesis (A) and the evidence (B).</li>
+    <li>Find the prior P(A) and its complement P(A<sup>c</sup>).</li>
+    <li>Find the likelihood P(B|A) and the false-alarm rate P(B|A<sup>c</sup>).</li>
+    <li>Build the evidence P(B) with the law of total probability.</li>
+    <li>Plug into Bayes' theorem for the posterior P(A|B).</li>
+  </ol>
+
+  <h2>Two mix-ups to watch for</h2>
+  <div class="warn"><strong>M3 &mdash; swapping the conditional:</strong> P(A|B) and P(B|A) are equal only when P(A) = P(B). Don't assume a conditional and its reverse match.</div>
+  <div class="warn"><strong>M4 &mdash; ignoring the base rate:</strong> a test's accuracy (likelihood) is not the trustworthiness of a positive result (posterior). On a rare condition, false alarms from the large unaffected group can swamp true positives from the small affected group.</div>
+
+  <p class="sub">Sources: <a href="https://en.wikipedia.org/wiki/Bayes%27_theorem">Wikipedia, "Bayes' theorem"</a>; <a href="https://en.wikipedia.org/wiki/Law_of_total_probability">Wikipedia, "Law of total probability"</a>; <a href="https://math.hmc.edu/funfacts/medical-tests-and-bayes-theorem/">Harvey Mudd College Fun Fact</a>.</p>
+</main>
+</body>
+</html>

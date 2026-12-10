@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 55568,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "1ef9403d-1305-45c9-8159-34ff91a08344",
+  "total_cost_usd": 0.24847485,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 38983,
+    "cache_read_input_tokens": 81797,
+    "output_tokens": 3449,
+    "output_tokens_details": {
+      "thinking_tokens": 1921
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11554,
+      "ephemeral_5m_input_tokens": 27429
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 644,
+        "cache_read_input_tokens": 44288,
+        "cache_creation_input_tokens": 2294,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2294,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 3449,
+      "cacheReadInputTokens": 81797,
+      "cacheCreationInputTokens": 38983,
+      "webSearchRequests": 0,
+      "costUSD": 0.24847485,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Two things to untangle here.\n\nFirst, a scope correction: training a model with PPO means changing the model's weights — that's fine-tuning, and your mission notes rule that out explicitly (*\"Training or fine-tuning models, and the math inside them\"* is out of scope). It's also not what you need. The assistant you're designing calls an **already-trained** model through an API; you never touch its weights. \"Training agents with RL\" is true, but it's work the model provider (Anthropic, OpenAI, etc.) already did before you ever send a request.\n\nSince you asked, here's the shape of it, surface-level only:\n\nPPO is policy gradient with a safety rail. You want to nudge the model's policy $\\pi_\\theta$ toward actions (tokens, tool calls) that got higher reward, without the update swinging so far it destroys what already works. Define the probability ratio between new and old policy for an action:\n\n$$r_t(\\theta) = \\frac{\\pi_\\theta(a_t|s_t)}{\\pi_{\\theta_{old}}(a_t|s_t)}$$\n\nThen clip it:\n\n$$L^{CLIP}(\\theta) = \\mathbb{E}_t\\left[\\min\\big(r_t(\\theta)\\,\\hat{A}_t,\\ \\text{clip}(r_t(\\theta), 1-\\epsilon, 1+\\epsilon)\\,\\hat{A}_t\\big)\\right]$$\n\n$\\hat{A}_t$ is the advantage — how much better that action was than expected. The clip stops a single batch from overcorrecting. That's it conceptually; think gradient ascent with a leash.\n\nWhat actually improves your assistant's tool calling: a precise tool name, a description of *when* to use it, typed parameters, and a clear return value — plus a couple of examples in the prompt if it's getting confused. No gradients involved.\n\nQuick check: given the agent loop you already know, what's the actual difference between *calling* a trained model's tool interface and *training* the model itself?",
+  "ttft_ms": 2181,
+  "ttft_stream_ms": 1387,
+  "time_to_request_ms": 93,
+  "type": "result",
+  "duration_ms": 55748,
+  "uuid": "6614d741-fdd8-4308-bf21-8940ca8f9593"
+}

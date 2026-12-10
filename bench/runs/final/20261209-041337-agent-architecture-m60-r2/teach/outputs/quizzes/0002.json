@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A staff member suggests pasting the entire 200-page safety handbook into every single call your assistant makes, 'just in case' — even though the context window is nowhere near full. What's the strongest reason not to, even with plenty of room left?",
+      "options": [
+        {"id": "a", "text": "There's no real reason not to: if the text fits inside the window, including it costs nothing extra on that call."},
+        {"id": "b", "text": "Every token sent is billed on every call, and irrelevant text can also degrade the model's accuracy well before the window is actually full."},
+        {"id": "c", "text": "It's only a problem because the window will eventually run out of room on some later, unrelated call."},
+        {"id": "d", "text": "It's only a problem because the model will refuse to answer once it's given text unrelated to the question."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Partway through a CNC router troubleshooting session, the model calls a tool named get_sensor_log and gets back 'spindle speed: 0 RPM.' Three steps later, the model needs that fact to decide what to tell the student. At that third step, does the model recall '0 RPM' on its own, or does something have to supply it again — and if so, what supplies it?"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student completes laser-cutter training in a session that ends at 11:58pm. The same student opens a brand-new conversation with the assistant at 12:04am, six minutes later, and asks to book the laser cutter. Does the assistant know they're trained at that point simply because so little time has passed, or does it depend on something else — and if so, what?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool definitions total 2,000 tokens and are resent on every single model call. One student's session involves 6 model calls before it finishes. Counting only the system prompt and tool definitions (not anything else in the transcript), how many total input tokens does resending them cost across that whole session?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student's incident report from a repair session two weeks ago says they found a problem with the laser cutter's exhaust fan, and that detail should inform today's answer about whether the laser cutter is safe to use. Should the assistant find this fact through retrieval (searching the machine manuals) or through notes (a persisted record it reads back in), and why?"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "is_error": false,
+  "duration_api_ms": 44260,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "3548aa52-2753-4130-b16c-fdca32d87dce",
+  "total_cost_usd": 0.2718627,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 39539,
+    "cache_read_input_tokens": 172009,
+    "output_tokens": 3070,
+    "output_tokens_details": {
+      "thinking_tokens": 1301
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11515,
+      "ephemeral_5m_input_tokens": 28024
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 457,
+        "cache_read_input_tokens": 45954,
+        "cache_creation_input_tokens": 1223,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1223,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 3070,
+      "cacheReadInputTokens": 172009,
+      "cacheCreationInputTokens": 39539,
+      "webSearchRequests": 0,
+      "costUSD": 0.2718627,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_017thw2Kd8pyGUMVeth4GWin",
+      "tool_input": {
+        "file_path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-msle_abi/keys/0001.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's not right, and it's a natural thing to assume — but the bar is not symmetric.\n\n**Why they differ:** both share the same numerator but divide by a different group:\n\n$$P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)} \\qquad P(B\\mid A)=\\frac{P(A\\cap B)}{P(A)}$$\n\nSame top, different bottom — so unless $P(A) = P(B)$, the two fractions aren't equal.\n\n**CS example:** say 1% of emails are spam, and 1 in 50 emails (spam or not) contain the word \"free.\"\n\n- $P(\\text{free} \\mid \\text{spam})$ — among spam emails, how many say \"free\"? Could easily be 30%.\n- $P(\\text{spam} \\mid \\text{free})$ — among emails that say \"free,\" how many are spam? Could be much lower, since plenty of legitimate marketing and recipes (sourdough starter is \"free\" after all) also use the word.\n\nTotally different denominators (spam emails vs. \"free\" emails), totally different numbers.\n\nThis is actually the exact gap Bayes' theorem exists to bridge — it's the formula for converting one into the other when you don't have both directly. That's next on your list, so hang onto this example.\n\nQuick check: if $P(A) = P(B)$ exactly, does that force $P(A\\mid B) = P(B\\mid A)$? Why?",
+  "ttft_ms": 4996,
+  "ttft_stream_ms": 4117,
+  "time_to_request_ms": 87,
+  "type": "result",
+  "duration_ms": 44557,
+  "uuid": "111a5629-2b78-4133-b251-c46e802b8d11"
+}

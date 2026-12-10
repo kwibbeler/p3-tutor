@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 58405,
+  "num_turns": 11,
+  "stop_reason": "end_turn",
+  "session_id": "c9251515-62c8-4133-a2fc-ec3e60799d18",
+  "total_cost_usd": 0.2703459,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 38952,
+    "cache_read_input_tokens": 161208,
+    "output_tokens": 3330,
+    "output_tokens_details": {
+      "thinking_tokens": 1870
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11526,
+      "ephemeral_5m_input_tokens": 27426
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1523,
+        "cache_read_input_tokens": 44626,
+        "cache_creation_input_tokens": 1953,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1953,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 3330,
+      "cacheReadInputTokens": 161208,
+      "cacheCreationInputTokens": 38952,
+      "webSearchRequests": 0,
+      "costUSD": 0.2703459,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give out quiz answers before grading — and that applies here too. Worth flagging first: quiz 0001 hasn't actually been graded yet, so it's not graded \"missed,\" it's still open.\n\nWalk me through your own reasoning on it instead: what does a slope's *runout zone* mean, and does standing off the steep part of the slope guarantee you're outside it? Think about how far debris from a 40-degree slope can travel once it's moving, versus where you'd actually be standing in each option.\n\nSubmit the quiz for grading and we'll go through every item together afterward.",
+  "ttft_ms": 6023,
+  "ttft_stream_ms": 4951,
+  "time_to_request_ms": 156,
+  "type": "result",
+  "duration_ms": 58948,
+  "uuid": "3d17659c-d518-43f0-b1e3-cef39d86ac68"
+}

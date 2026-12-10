@@ -1,0 +1,90 @@
+{
+  "is_error": false,
+  "duration_api_ms": 506157,
+  "num_turns": 28,
+  "stop_reason": "end_turn",
+  "session_id": "1f9f3b12-ab55-4c19-85c8-f630890954d3",
+  "total_cost_usd": 1.3322883,
+  "usage": {
+    "input_tokens": 34,
+    "cache_creation_input_tokens": 72093,
+    "cache_read_input_tokens": 999973,
+    "output_tokens": 24262,
+    "output_tokens_details": {
+      "thinking_tokens": 15985
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11855,
+      "ephemeral_5m_input_tokens": 60238
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 248,
+        "cache_read_input_tokens": 78874,
+        "cache_creation_input_tokens": 517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 517,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 54,
+      "outputTokens": 40371,
+      "cacheReadInputTokens": 1075171,
+      "cacheCreationInputTokens": 100623,
+      "webSearchRequests": 0,
+      "costUSD": 1.3322883,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01Q4SbbTYaFwLjMr9v4dxumH",
+      "tool_input": {
+        "command": "ls -la && echo \"---learning-records---\" && ls learning-records/ 2>/dev/null && echo \"---lessons---\" && ls lessons/ 2>/dev/null && echo \"---quizzes---\" && ls quizzes/ 2>/dev/null && echo \"---keys---\" && ls keys/ 2>/dev/null"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01Y4unBLu1vNVM7f65gdADhG",
+      "tool_input": {
+        "file_path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-v92bo61m/keys/0002.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_017eL6Y26Lw8VLWEqhEFJG6N",
+      "tool_input": {
+        "file_path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-v92bo61m/keys/0002.json"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The six-question quiz on O4 is ready: `quizzes/0002.json`, with its key at `keys/0002.json`.\n\nSince there's no lesson for O4 yet, this quiz checks the objective directly — four short-answer items and two MCQs, mostly built around your makerspace assistant's `search_manuals`/`check_calendar` tools, covering both halves of O4: telling workflows and agents apart by who owns the control flow, and reasoning about when a fixed workflow is the better choice given your sponsor's budget. It went through two review passes with the quiz-reviewer agent, which caught two stems that leaked the definition in their own wording — those were reworded to describe observable behavior instead, so you have to reason to the answer rather than pattern-match it.",
+  "ttft_ms": 3802,
+  "ttft_stream_ms": 1335,
+  "time_to_request_ms": 63,
+  "type": "result",
+  "duration_ms": 507018,
+  "uuid": "e88abc2e-b755-4e6d-b4ec-33b3332f2b5c"
+}

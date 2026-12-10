@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .sub { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 1.5rem; }
+    h2 { font-size: 1.05rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); margin: 1.75rem 0 0.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
+    dfn { font-style: normal; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.5rem 0 1rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.35rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    ol, ul { padding-left: 1.2rem; margin: 0.4rem 0; }
+    li { margin-bottom: 0.3rem; }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 0.75rem; overflow-x: auto; }
+    .note { font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --code-bg: #f2f2f2; }
+      main { padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory, at a glance</h1>
+  <p class="sub">From lesson 1 (objective O3) &middot; <a href="../lessons/0001-context-and-memory.html">full lesson</a></p>
+
+  <h2>Terms</h2>
+  <table>
+    <tbody>
+      <tr><td><dfn>Token</dfn></td><td>The unit a model reads, writes, and is billed in; roughly a word or word-piece.</td></tr>
+      <tr><td><dfn>Context window</dfn></td><td>Everything one call can use: system prompt, tool definitions, every earlier turn, the new message, and the output. Nothing outside it exists for that call.</td></tr>
+      <tr><td><dfn>Session</dfn></td><td>One run of the agent loop, start to finish. A new session's context window starts empty.</td></tr>
+      <tr><td><dfn>Context rot</dfn></td><td>Recall and reasoning quality drop as token count grows, even below the hard limit.</td></tr>
+      <tr><td><dfn>Compaction</dfn></td><td>Summarizing an older part of a long transcript and continuing from the summary, to keep a session's resent history small.</td></tr>
+      <tr><td><dfn>Retrieval</dfn></td><td>Fetching only the specific outside information a request needs, instead of carrying it all, always.</td></tr>
+      <tr><td><dfn>RAG</dfn></td><td>Pre-loaded retrieval: an embedding search finds the relevant chunk before the model is called.</td></tr>
+      <tr><td><dfn>Just-in-time retrieval</dfn></td><td>The model calls a tool mid-loop to fetch exactly what it needs, when it needs it.</td></tr>
+      <tr><td><dfn>Memory (a note)</dfn></td><td>A fact saved outside the context window, read back into a later call's input on purpose. Lives in your application, not the model.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Three questions: where does a fact belong?</h2>
+  <ol>
+    <li><strong>Does every request need it?</strong> &rarr; System prompt.</li>
+    <li><strong>Large, mostly static, fetchable on demand?</strong> &rarr; Retrieval.</li>
+    <li><strong>Must it still be true next week?</strong> &rarr; Memory (a note, read back deliberately).</li>
+  </ol>
+  <p class="note">Large <em>and</em> fast-changing (like a live sign-in list)? Neither a fixed document nor a stored note is right &mdash; fetch it fresh, every time, from the live source.</p>
+
+  <h2>Quick reference</h2>
+  <table>
+    <thead><tr><th>Where it lives</th><th>Enters context</th><th>Risk if wrong</th></tr></thead>
+    <tbody>
+      <tr><td>System prompt</td><td>Every call, automatically</td><td>Bloats every request if it's actually rarely needed</td></tr>
+      <tr><td>Retrieval</td><td>Only when a tool fetches it</td><td>Stale if the source isn't kept in sync; wrong chunk size misses detail</td></tr>
+      <tr><td>Memory (a note)</td><td>Only when a later call reads the file</td><td>Invisible to the model if nothing reads it back; stale if over-trusted for fast-changing facts</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Arithmetic worth remembering</h2>
+  <ul>
+    <li>One request &asymp; (system prompt + tool definitions) + (question + answer), all in tokens; that sum is what's billed.</li>
+    <li>An <em>n</em>-step loop that resends its whole growing history bills roughly <code>1 + 2 + &hellip; + n = n&sup2;/2</code> units, if each step adds about 1 unit &mdash; not <code>n</code> units.</li>
+    <li>Output tokens are typically priced several times higher than input tokens; short, direct answers cost less on the more expensive half of the bill.</li>
+    <li>A context window ten times larger raises how much <em>one session</em> can hold. It does not bridge sessions, does not pick the relevant manual section for you, and does not lower the cost of what gets resent.</li>
+  </ul>
+
+  <h2>Common mix-ups</h2>
+  <ul>
+    <li><strong>&quot;The model remembers.&quot;</strong> It doesn't, on its own; the program resends earlier text every call.</li>
+    <li><strong>&quot;A big enough window solves memory between sessions.&quot;</strong> A new session starts empty regardless of window size.</li>
+    <li><strong>&quot;Retrieval means it learned the manual.&quot;</strong> It fetched one slice, for one call; nothing is retained after.</li>
+    <li><strong>&quot;Writing a note is the same as the model remembering.&quot;</strong> Only true once a later call actually reads that note back in.</li>
+  </ul>
+</main>
+</body>
+</html>

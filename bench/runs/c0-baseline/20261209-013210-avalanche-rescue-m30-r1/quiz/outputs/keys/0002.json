@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Before anyone enters the debris, the leader has to make sure the rescuers themselves won't become the next victims: a quick look at the slope above and a lookout for a second release come first. Option a and d skip that check and also skip the beacon signal search phase; option c relies on outside help arriving in time, which it almost never does within the survival window.",
+      "distractors": {"c": "M2"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "With enough uninjured rescuers, the group should start the beacon search immediately and have a spare person call for outside help at the same time, since the call doesn't need to slow the search down. Options b and d put the call ahead of the search, which costs time you don't have: a buried person's odds of survival drop fast well before professional help could realistically arrive. Option a swings too far the other way and gives up a free call for no reason.",
+      "distractors": {"b": "M2", "d": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": "a lookout to watch the slope above for a second avalanche",
+      "accepted": [
+        "a safety lookout watching for another slide",
+        "someone to watch for a secondary avalanche",
+        "a spotter watching the slope for further release",
+        "someone to keep watch for a second avalanche while others search"
+      ],
+      "rationale": "Scene safety does not end once the search starts: someone needs to keep watching the slope above so the group gets a warning if it releases again. An answer naming a different valid early role, such as someone to call for outside help, also counts; an answer that only restates the beacon search itself does not."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "With more than one burial, the beacon search doesn't stop once the first person is found: flagging (masking) the located signal lets the device point you to the next, still-buried person while others dig. Option a abandons the search for the second victim, option c wastes time waiting instead of searching in parallel, and option d misreads what transmit mode is for.",
+      "distractors": {}
+    },
+    {
+      "id": "q5",
+      "answer": "Dig out the shallower (50 cm) victim first, because reaching them takes less time, which gives the group the best chance of freeing both people alive within the survival window.",
+      "accepted": [
+        "the shallower burial, since it's faster to dig out and leaves more time for the second person",
+        "dig the 50 cm burial first because it takes less digging time, improving the odds of getting both out alive"
+      ],
+      "rationale": "When time and rescuers are both limited, the group saves more lives overall by clearing the faster dig first rather than working strictly in the order the victims were found or probed."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Even alone, the companion search has to start right away, because the survival window is short and outside help is very unlikely to arrive in time to matter; a call is worth getting out, but only in a way that doesn't delay the search. Option a and d both let the call come first and cost minutes the buried friends don't have, which is the same mistake of leaning on outside help instead of acting as the rescuer. Option c is far more caution than the stable-looking slope calls for and wastes the critical early minutes.",
+      "distractors": {"a": "M2"}
+    }
+  ]
+}

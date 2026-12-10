@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop structure - model picks an action, it runs, the result feeds back - is what makes it an agent, not model size or memory. That's the thing you'll build by hand soon."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The model's output is a structured request naming the tool and its arguments, like a function call signature, not the data itself and not the function's code. The program takes that signature and actually runs check_calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked c, 'leave it running.' That's the brute-force intuition: more attempts, more chances it stumbles onto the fix, like retrying a flaky test and hoping. But here the same edit keeps producing the same failing test with no new information between steps - it's stuck, not warming up, so more iterations add nothing. The real safeguard is a stopping condition (a step limit) that ends the loop and hands it back to a person, same as a timeout on a CI job."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number is right - 4 - but your reasoning has a real error, not just a slip: you wrote 'the model can only run one tool itself each time it's called.' The model never runs a tool at all; it only requests one, and the program runs it. You landed on 4 by counting three tool requests plus the final answer, which is the correct count, but the mechanism you described (the model running the tool) is exactly the thing q2 is testing and you need to unlearn before it causes a wrong answer elsewhere."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you got both halves: the result goes back in as the model's next input, and the model takes another turn with that in front of it to decide what's next. The group-chat analogy is apt - the tool result is just the next message in the thread, not something shown to the user first."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. 'By the name' is true but incomplete - the model actually reads the full tool description (name, what it does, and its parameters), not just the name string. Relying on the name alone breaks the moment two tools have similar names or a name is vague; it's the full description that disambiguates, like reading a function's docstring instead of guessing from its name."
+    }
+  ],
+  "summary": "Three gaps, all about what the model versus the program does. q3: you expect a stuck loop to eventually self-correct (M6) - it won't without a stopping condition. q4: you got the right count (4) but said the model runs the tool itself (M4); it only requests one, the program runs it. q6: tool selection was reduced to 'the name' instead of the full description the model is given. Next step: re-read the stopping-condition and tool-description sections of the agent-loop lesson, then try one more short-answer rep on 'how does the model pick a tool' before the next spaced-practice pass."
+}

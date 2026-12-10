@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A context window is working memory for one call, not a long-term memory; a new session starts from only the system prompt and tools. The August fact reaches this session only if the program fetches a saved record and adds it to the call. Options (a), (c) and (d) all assume some automatic carry-over across sessions, which does not exist.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Retrieval means searching the indexed binder and injecting only the relevant passage, keeping the call small and on-topic. Loading the whole binder (b) treats a bigger context window as automatically better and risks context rot over irrelevant pages; skipping it in favor of training (c) wrongly assumes the model's training covered this specific binder; and nothing persists between sessions on its own (d), regardless of when it was loaded.",
+      "distractors": {"b": "M2", "c": "M7", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Model calls are stateless: whatever is not in a call's input is simply not available to that call, so dropping the calendar result means the final answer is written without it. Believing the model carries the result forward on its own (a) is the misconception that a model remembers between calls by itself; there is no such validity requirement (c) and no automatic repair step (d).",
+      "distractors": {"a": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "The startup procedure fits retrieval, because it is long, shared by every student, and best found by searching its content; the membership-payment check fits a saved note, because it is one small fact tied to one specific student that must be looked up by identity.",
+      "accepted": [
+        "Retrieval for the startup procedure since it's static shared reference text; a note for the payment status since it's a per-student fact looked up by ID.",
+        "The procedure is retrieval (search a document for the relevant passage); the payment check is a note (a small persisted fact per student)."
+      ],
+      "rationale": "Full credit names both the shape of each fact (long, shared, searchable text versus small, specific, keyed fact) and the matching mechanism. Giving the right pairing with no reason, or naming only one of the two, is partial. Reversing the pairing, or treating both as retrieval or both as notes, is wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "Compact the conversation: summarize the earlier turns and continue with that shorter summary in place of the full history, instead of resending everything.",
+      "accepted": [
+        "Summarize the earlier part of the conversation and replace it with the summary so the run can continue.",
+        "Use compaction to condense older turns into a summary before continuing the run."
+      ],
+      "rationale": "The fix described in the lesson is compaction: summarizing the conversation nearing the limit and continuing from a shorter version, rather than just cutting old turns off silently or letting the call fail. An answer that only says to use a bigger context window, or to start a new session and lose the context, misses that the point is to keep the run going with what matters preserved."
+    }
+  ]
+}

@@ -125,7 +125,9 @@ Which row of the table in section 4 is it?
 Did the lessons meet their lengths, and what did the cost per minute of lesson do?
 What would you do next, and what would you want a reader to take from this?
 
-TODO: your outcome.
+All four cells land inside the 0.6-1.5 "on length" band (c1-skills 1.24 at 10min, 0.60 at 60min; final 1.33 at 10min, 0.73 at 60min), so no cell needs the "missed its length" flag from the section 3 rule. c1-skills at 60 minutes is right at the edge of the band though, since it's the closest any cell comes to being unreliable.
+
+Cost per minute (dividing by estimated minutes): roughly, c1-skills costs about 226k tokens per estimated minute at 10 minutes and 268k at 60; final costs about 746k per minute at 10 minutes and 500k at 60. So final is far more expensive per minute at 10 minutes (about 3.3x c1-skills) but that gap narrows substantially by 60 minutes (about 1.9x). final's overhead does not grow in step with length, it actually shrinks relatively as lessons get longer.
 
 ---
 

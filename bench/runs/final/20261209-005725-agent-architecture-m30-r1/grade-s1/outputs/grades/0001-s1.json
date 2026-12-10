@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d. The thing that makes it an agent is the loop structure itself — model picks an action, program runs it, result comes back — not a bigger model or a longer prompt. That same loop is what the next three questions are probing from different angles, so keep this definition sharp."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a: that the model reads the calendar entries itself by opening the booking system. It doesn't have hands on any system — all it can ever output is text. When it calls a tool, that text is a structured request naming check_calendar plus the arguments (laser cutter, tomorrow). The program is what actually opens anything and runs the lookup. This is the same belief — that the model executes things directly — that also cost you q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. 40 identical failing steps with no progress is exactly the case a step limit exists for: stop the loop and hand it back to a person rather than trusting more iterations to fix it. Context window size was never the bottleneck here since all 40 steps already fit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, reasoning that the model runs all three tools itself inside one call. It can't run anything — each model call ends with either one tool request or the final answer, never more than one action. So: 3 calls to request check_calendar, search_manuals, check_training_record, plus 1 call to write the final answer = 4. Every tool result the program sends back is itself a new input that triggers another separate model call."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"It sends it back to the model\" gets the what but drops the why. Full answer needs both: the program adds the tool result to the model's next input and calls the model again, so the model can use that result to decide its next step or write the final answer. Without the why, this reads like the result just gets handed over with no stated purpose — say what the model does with it next time."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The core answer is right: the model gets a list of tool names and descriptions and picks the one matching the request — that's the full mechanism the question asked about. But you tacked on that it \"remembers on its own which tool it picked for questions like that in earlier sessions,\" and that's false; there's no automatic memory across sessions. That's the same idea as option b in q1 (automatic memory of every earlier conversation) — you didn't pick it there as what defines an agent, but you're leaning on it here anyway. Each call only knows what's in that call's context, not what happened in a prior session."
+    }
+  ],
+  "summary": "The loop structure itself is solid (q1, q3 clean). The recurring gap is M4 — crediting the model with executing actions (opening the calendar in q2, running three tools in one call in q4) instead of just emitting a request that the program carries out. q6 also shows a stray M3 slip (assuming memory persists across sessions) — the same idea as q1's option b, which you didn't pick there but leaned on here anyway. Next step: before the next quiz attempt, write out in your own words the exact boundary at each loop step — what the model outputs vs. what the program does with it — for all three tool calls in the q4 scenario, so the model-never-executes rule gets reinforced through repetition rather than restated once."
+}

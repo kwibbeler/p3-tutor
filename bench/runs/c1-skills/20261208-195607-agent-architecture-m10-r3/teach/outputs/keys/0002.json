@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "This is context rot: every token in the window competes for a finite attention budget, so recall of one detail can degrade well before the hard limit forces a cutoff. Being under the limit (a) doesn't mean size has no cost yet, which is part of the same \"size only matters at the hard limit\" misconception (M7). Training (c) is frozen before the call starts, so nothing in a run can touch it; believing a live conversation can erase something from training shows the misconception that context and training are the same kind of memory (M8). Repeating the number in the system prompt (d) adds more tokens without addressing why recall degraded, so it doesn't fix the cause.",
+      "distractors": {"a": "M7", "c": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "Putting the whole manual in every call wastes tokens that are paid for on every single call, and past a point it makes the model worse at finding the relevant detail (context rot), not just slower or more expensive; a retrieval tool should fetch only the matching section instead.",
+      "accepted": [
+        "It costs tokens on every call and degrades recall (context rot) instead of just being free extra capacity; retrieve only the relevant section instead.",
+        "Window size isn't free: more tokens means more cost per call and worse recall of what matters, so only the needed part of the manual should go in context."
+      ],
+      "rationale": "Full credit names both costs: token cost on every call, and degraded recall (context rot) as size grows, with retrieval as the better alternative. Naming only one of the two costs, or giving no alternative, is partial. Saying there's no real downside as long as it's under the token limit shows M7."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "A session's context window is discarded when the session ends; nothing from it reaches a new session unless the program explicitly saved something to storage outside the model and loaded it back into the new session's context. Retrieval put those two pages into the first session's window only — it did not write them anywhere persistent, so the second session has to retrieve them again from the manual's index. Believing the full transcript (b) or the retrieved pages (c) carry over automatically is the misconception that the model keeps memory across sessions on its own (M3). Believing the manual's index itself loses content once something is retrieved from it (d) confuses a context window being discarded with the source being consumed — retrieval only copies from the index, it never removes from it.",
+      "distractors": {"b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "It lets the assistant pull in just the relevant section of a document that is too large to fit in context at all, on demand, instead of needing to hold the whole thing in every call.",
+      "accepted": [
+        "It fetches only the matching part of a large reference at the moment it's needed, rather than requiring the whole document to be loaded into every call.",
+        "It searches an external store and returns just the relevant chunk, so a document far bigger than the context window can still be used without ever being fully loaded in."
+      ],
+      "rationale": "A bigger context window still has a limit and still costs more per token; retrieval sidesteps the limit entirely by never loading the full document, only the matched piece, at the moment it's needed. An answer that only says 'it searches the manual' without contrasting it to loading everything upfront is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Saving the fact outside the model and loading it into context when it's needed is exactly how a note persists across a session boundary. Resending the full September conversation every time (a) works but is wasteful and still subject to context rot, the same \"just include everything\" habit as M7. Expecting the model to recall it unprompted because it was once in a context window (c) is the belief that the model remembers on its own (M3). Making the window big enough that the session never ends (d) confuses window size with session and memory design, another face of M7.",
+      "distractors": {"a": "M7", "c": "M3", "d": "M7"}
+    }
+  ]
+}

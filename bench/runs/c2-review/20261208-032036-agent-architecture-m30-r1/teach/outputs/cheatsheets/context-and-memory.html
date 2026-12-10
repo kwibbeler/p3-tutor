@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); }
+    dfn { font-style: normal; font-weight: 700; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.75rem 0; font-family: var(--sans); }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .box { background: var(--accent-soft); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; font-size: 0.95rem; }
+    .flow { font-family: var(--sans); font-size: 0.92rem; }
+    .flow ol { padding-left: 1.3rem; }
+    .flow li { margin-bottom: 0.6rem; }
+    .tag { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--ok); background: var(--ok-soft); border-radius: 4px; padding: 0.1rem 0.4rem; margin-left: 0.3rem; }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; Objective O3</div>
+  <h1>Context and memory, at a glance</h1>
+  <p>Companion to <a href="../lessons/0001-context-and-memory.html">Lesson 1, "Context and memory"</a>.</p>
+
+  <h2>Terms</h2>
+  <p><dfn>Context window</dfn>: everything sent to the model on one call &mdash; instructions, tool descriptions, conversation so far, newest input &mdash; billed in full, every call.</p>
+  <p><dfn>Session</dfn>: one continuous run of the agent loop. Its context window is discarded entirely when it ends.</p>
+  <p><dfn>Retrieval</dfn> (RAG): search a large, mostly static store and insert only the matching chunk into context, instead of carrying all of it.</p>
+  <p><dfn>Structured note</dfn>: a short, saved record of one fact that changes over time, written outside context and reloaded only when relevant.</p>
+
+  <h2>What stays, what doesn't</h2>
+  <table>
+    <thead><tr><th>Between...</th><th>Default behavior</th></tr></thead>
+    <tbody>
+      <tr><td>Steps, same session</td><td>Everything accumulates &mdash; nothing drops unless a program trims it on purpose.</td></tr>
+      <tr><td>Sessions</td><td>Nothing survives &mdash; the context is discarded, unless a program saved something and loads it back in.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Deciding where a fact belongs</h2>
+  <div class="flow">
+    <ol>
+      <li>Is it large and mostly the same for everyone (a manual, a procedure)? &rarr; <strong>Retrieval</strong>: search it, insert only the match.</li>
+      <li>Is it small, specific to one person or task, and changes over time (training status, booking history)? &rarr; <strong>A note</strong>: save the fact, reload just that line.</li>
+      <li>Is it live, current state that a system already tracks and answers right now (today's calendar)? &rarr; <strong>Neither</strong>: just call the tool; nothing is worth persisting.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <strong>The one rule that explains the other three:</strong> every token in the context window is billed on every call. Preferring retrieval and notes over "just put it all in context" is a cost decision as much as a quality one.
+  </div>
+
+  <h2>Quick examples (makerspace assistant)</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Handled by</th></tr></thead>
+    <tbody>
+      <tr><td>What's the laser cutter's safe cutting speed for acrylic?</td><td>Retrieval <span class="tag">big &amp; static</span></td></tr>
+      <tr><td>Has this student finished laser-cutter training?</td><td>A note <span class="tag">small &amp; evolving</span></td></tr>
+      <tr><td>Is the laser cutter free at 3pm today?</td><td>Neither &mdash; live tool call</td></tr>
+    </tbody>
+  </table>
+</main>
+</body>
+</html>

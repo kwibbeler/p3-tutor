@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 402191,
+  "num_turns": 28,
+  "stop_reason": "end_turn",
+  "session_id": "86dad2e9-5fbd-4993-93ef-2dfc5f784084",
+  "total_cost_usd": 1.3352034000000002,
+  "usage": {
+    "input_tokens": 32,
+    "cache_creation_input_tokens": 67454,
+    "cache_read_input_tokens": 898455,
+    "output_tokens": 19454,
+    "output_tokens_details": {
+      "thinking_tokens": 10396
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 67454,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1127,
+        "cache_read_input_tokens": 73835,
+        "cache_creation_input_tokens": 979,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 979
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 46,
+      "outputTokens": 36710,
+      "cacheReadInputTokens": 954463,
+      "cacheCreationInputTokens": 92348,
+      "webSearchRequests": 0,
+      "costUSD": 1.3352034000000002,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is done. Summary of `grades/0001-s2.json`:\n\n**5 of 6 correct.** q1, q2, q4 and q5 show Riley has the model/program boundary right — the model only ever requests a tool, the program runs it and reports back — demonstrated three separate times (q2, q4, q5), which is now recorded in `learning-records/0003-model-requests-program-executes.md` as a settled foundation for the context/memory topic coming next.\n\n**q3 — wrong (M6):** picked \"no change, it will eventually fix the bug\" for an agent stuck on 40 identical failing steps. That's the belief that a loop succeeds given enough time; 40 repeated identical failures is evidence against that, not for it.\n\n**q6 — partial:** matched the tool by name alone (\"if it's called check_calendar, it knows that's for the calendar\") rather than by its description, which is what the key says actually does the matching — a name alone can mislead.\n\nBoth gaps are now in `NOTES.md` to steer future lessons.\n\nOne process note: my first draft had accidentally graded q2–q6 against `submissions/s1.json`'s answers instead of `s2.json`'s (a mix-up in my own file tracking) — the grade-reviewer subagent caught it on the first pass, I rewrote the draft against Riley's actual s2 responses, and a second review pass caught a smaller internal contradiction in the q4 feedback and a \"Strong attempt\" opener that violates Riley's stated no-praise preference, both now fixed. Logged in `review-log.md`.\n\n**Next step:** `submissions/s1.json` for quiz 0001 is still ungraded — worth doing next, since it's the same quiz taken on the day of the lesson rather than four days later, and comparing the two would show whether M6 and the name-vs-description gap are new or were already there.",
+  "ttft_ms": 3401,
+  "ttft_stream_ms": 1283,
+  "time_to_request_ms": 84,
+  "type": "result",
+  "duration_ms": 402689,
+  "uuid": "de9836d7-cb02-4dfc-8877-e170513756e9"
+}

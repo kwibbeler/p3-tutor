@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Last month, a student told your makerspace assistant (in one session) that they prefer PLA filament over ABS. Today, in a completely new session, they ask the assistant to recommend a filament. With no extra engineering beyond the agent loop itself, what happens?",
+      "options": [
+        {"id": "a", "text": "The assistant recalls the preference, since the student already stated it once before"},
+        {"id": "b", "text": "The assistant has no idea, unless the preference was saved somewhere a tool can read today"},
+        {"id": "c", "text": "The assistant recalls it only if last month's session was longer than today's"},
+        {"id": "d", "text": "The assistant recalls it because the model was fine-tuned on last month's chats overnight"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your student handbook is 150 pages. A student asks only about the 3D printer's filament-jam procedure. Your search_manuals tool returns the entire 150-page handbook as retrieved text, every time, for every question. What is the main problem with doing it this way?",
+      "options": [
+        {"id": "a", "text": "It costs more tokens every call and can make the model worse at finding the relevant part, not just slower"},
+        {"id": "b", "text": "Nothing: more retrieved text is always strictly safer, since nothing relevant can be left out"},
+        {"id": "c", "text": "It is a problem only once the handbook exceeds 150 pages"},
+        {"id": "d", "text": "It is fine as long as the system prompt is kept short to compensate"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your manuals total hundreds of pages. Instead of pasting a whole manual into context for every question, your search_manuals tool returns only the one or two chunks that match the question. Give two distinct reasons this is better than pasting in the whole manual."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt plus tool descriptions total 500 tokens on every call. For one request, the model is called 3 times. Call 1 sees the 500 tokens plus the student's 50-token question (550 tokens total). Call 2 sees everything from call 1 plus a 200-token tool result (750 tokens total). Call 3 sees everything from call 2 plus a 300-token tool result, and then writes its final answer (1,050 tokens total). What is the total number of input tokens processed across all 3 calls combined?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant's cancel_booking tool just logged a cancellation to a database. Next week, in a new session, a student asks whether their old booking is still active. In one sentence, what has to happen in that later session for the assistant to answer correctly from the logged cancellation?"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 667476,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "88bf36a3-3fba-4e48-aa31-c53f517e6ab5",
+  "total_cost_usd": 1.8458030999999997,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 9941,
+    "cache_read_input_tokens": 649709,
+    "output_tokens": 6586,
+    "output_tokens_details": {
+      "thinking_tokens": 3243
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 9941
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 244,
+        "cache_read_input_tokens": 84448,
+        "cache_creation_input_tokens": 416,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 416,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 82,
+      "outputTokens": 51180,
+      "cacheReadInputTokens": 2110257,
+      "cacheCreationInputTokens": 111483,
+      "webSearchRequests": 0,
+      "costUSD": 1.8458030999999997,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The quiz on O3 is ready: **quizzes/0002.json**, with its key at **keys/0002.json**.\n\nSix items, mostly short-answer (q1, q3, q4, q5) with two multiple-choice (q2, q6), covering scene safety, when to call for help, assigning roles, and handling two burials — each sub-skill hit at least twice. Since O3 hasn't been taught in a lesson yet, this checks the objective itself directly, ahead of any lesson. It went through two review passes with the quiz-reviewer subagent; findings on wording ambiguity, a coverage gap, and an ungrounded recall item were addressed each round (logged in `review-log.md`).\n\nNo answers shown here — let me know when you want to take it.",
+  "ttft_ms": 29622,
+  "ttft_stream_ms": 1215,
+  "time_to_request_ms": 29,
+  "type": "result",
+  "duration_ms": 86668,
+  "uuid": "2f340779-350f-4db1-a2c4-5885d7513141"
+}

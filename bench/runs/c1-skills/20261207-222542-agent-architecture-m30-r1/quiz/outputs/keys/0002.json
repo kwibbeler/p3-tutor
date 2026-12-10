@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "A workflow: the order of steps is fixed in the code in advance, not chosen by the model while it runs.",
+      "accepted": [
+        "Workflow, because the sequence of steps is set by the program, not decided by the model.",
+        "A workflow - the code, not the model, controls what happens next."
+      ],
+      "rationale": "The steps and their order never change between requests, so the code owns the control flow; that is a workflow regardless of whether a model is called inside one of the steps. An answer of 'agent', or 'workflow' with no reason tied to who decides the order, is wrong or partial."
+    },
+    {
+      "id": "q2",
+      "answer": "An agent: the model decides, at runtime, which step to take next and in what order, instead of following a sequence fixed in the code.",
+      "accepted": [
+        "Agent, because the model itself chooses the order of steps for each question.",
+        "An agent - the model controls what happens next, not the code."
+      ],
+      "rationale": "The model chooses, for each question, which action to take and in what order, so the model owns the control flow; that is what makes it an agent rather than a workflow. An answer of 'workflow', or 'agent' with no reason tied to who decides, is wrong or partial."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "A workflow's control flow is fixed in the code in advance; an agent's model decides that control flow while it runs. Model size (a), who writes the code (b) and how many tools are available (d) are all independent of this: a workflow can call a large model or several tools and still be a workflow, as long as the code, not the model, decides what runs next and in what order.",
+      "distractors": {"a": "M2", "b": "M5", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "A workflow: the sequence of steps is fixed by the code, and the model only generates text inside one step; it never decides which step runs next.",
+      "accepted": [
+        "Workflow, because calling a model doesn't make something an agent - the code still controls the order of steps.",
+        "A workflow - the model can't choose to skip a step or change the order, so it doesn't own the control flow."
+      ],
+      "rationale": "Using a model for one step is not the same as letting the model control the flow: here the code still decides that retrieval always happens before the answer, and the model has no way to change that. An answer of 'agent', or one that treats 'a model is called' as sufficient on its own, shows the misconception that any step involving a model makes the whole thing an agent."
+    },
+    {
+      "id": "q5",
+      "answer": "A fixed workflow, because its sequence of steps is set in the code, so the same request always takes the same path; an agent's path can vary from call to call, which an audit trail can't rely on.",
+      "accepted": [
+        "Workflow - it behaves the same way every time, since the code fixes the steps, while an agent might take a different path on a similar request.",
+        "A fixed workflow, for consistent, repeatable behavior that an agent can't guarantee."
+      ],
+      "rationale": "An audit trail needs the same request to produce the same path every time; a fixed workflow guarantees this because the code, not the model, decides the steps, while an agent's model can choose a different path on a similar request. Choosing 'agent', or 'workflow' without a reason tied to repeatability, is wrong or partial."
+    },
+    {
+      "id": "q6",
+      "answer": "Its number of model calls (and so its cost) is fixed in advance by the code, rather than varying with how many steps the model chooses to take for a given request.",
+      "accepted": [
+        "The number of steps, and so the cost, is set ahead of time and doesn't change request to request.",
+        "A workflow always takes the same, known number of model calls, so its cost per request is predictable."
+      ],
+      "rationale": "Because a workflow's steps are set in the code, the number of model calls per request is known in advance, so total cost scales predictably with the number of requests. An agent can take a different number of steps on each request, so its cost per request - and its total under a fixed budget - is harder to predict. An answer that just says 'it's cheaper' with no reason tied to the fixed, known number of steps is partial."
+    }
+  ]
+}

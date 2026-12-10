@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked P(D | F) = 0.80, which flips the condition. The 80% is measured only among widgets that are already defective, so D is the condition and F is what's being measured: the correct statement is P(F | D) = 0.80. Before writing the bar, ask yourself 'which group is this percentage measured inside?'"
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. You divided P(P and C) = 0.10 by P(P) = 0.40 to get P(C | P) = 0.25, which is exactly the definition at work."
+    },
+    {
+      "id": "q3",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The order is right: P(C | D), since the 30% is measured among dog owners. But a probability statement needs a value too, and you left it off. The complete answer is P(C | D) = 0.3 - always finish with the number, not just the notation."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct - P(A | B) = P(A and B) / P(B) is the definition, word for word."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "75 comes from 0.375 x 200, which applies the 0.375 to every student. But 0.375 is P(senior | coffee), so it only applies to the 120 students who drink coffee: 0.375 x 120 = 45. A conditional probability multiplies against the group named after the bar, never the whole population."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct - B is the condition, the event you're told has already happened; A is the one you're measuring."
+    }
+  ],
+  "summary": "You have the definition solid: both numeric items where you had to divide P(A and B) by P(B) came out right, and you correctly named B as the condition in q6. Two things to fix. First, the old habit of flipping the condition is still there (q1) - keep asking which group a percentage is measured inside before you write the bar. Second, and new: on q5 you multiplied a conditional probability by the whole population instead of just the group it's conditioned on (120 coffee drinkers, not 200 students) - watch for this on any problem with a two-way table or a named subgroup. Also remember to finish notation answers with the actual value (q3), not just the P(... | ...) form. Next step: a short set of word problems mixing these two totals before we move to Bayes' theorem."
+}

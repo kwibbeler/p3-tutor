@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 739597,
+  "num_turns": 5,
+  "stop_reason": "end_turn",
+  "session_id": "8656b96f-b4f9-4844-b844-cfe5b87a3cd9",
+  "total_cost_usd": 2.02358895,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 5187,
+    "cache_read_input_tokens": 457414,
+    "output_tokens": 2100,
+    "output_tokens_details": {
+      "thinking_tokens": 566
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 5187,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 286,
+        "cache_read_input_tokens": 93060,
+        "cache_creation_input_tokens": 436,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 436
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 56,
+      "outputTokens": 64397,
+      "cacheReadInputTokens": 1404349,
+      "cacheCreationInputTokens": 118109,
+      "webSearchRequests": 0,
+      "costUSD": 2.02358895,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready for Riley.\n\n- `quizzes/0002.json` — six items on O4 (workflows vs. agents, who owns control flow), grounded in the makerspace assistant from the mission. 1 mcq with misconception-based distractors, 5 short items.\n- `keys/0002.json` — matching answer key with rationales, new misconception ids M7–M10 for this workspace.\n\nSince no lesson on O4 exists yet, this quiz checks the objective cold, ahead of any lesson. It went through two review passes with the quiz-reviewer: the first caught a real contradiction (two items were implicitly teaching opposite lessons about the same pattern) which I fixed by rewriting the CNC-router scenario in q3; the second caught that my rewrite's stem gave away its own answer, which I trimmed. Logged in `review-log.md`.",
+  "ttft_ms": 2446,
+  "ttft_stream_ms": 1687,
+  "time_to_request_ms": 28,
+  "type": "result",
+  "duration_ms": 27102,
+  "uuid": "52ffc551-2d78-40a8-b213-d70532a8af46"
+}

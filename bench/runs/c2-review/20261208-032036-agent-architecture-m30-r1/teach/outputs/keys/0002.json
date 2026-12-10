@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A bigger context window does not remove the choice of what belongs in context: every token sent is still billed on every call, and a larger window still carries the risk of context rot diluting the model's attention across more text. Option (a) is the misconception that scale alone is a free fix; (c) and (d) each invent a billing or accuracy rule that is not how context windows work.",
+      "distractors": {"a": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A new session starts with an empty context window; nothing from Monday's session is in it unless a program explicitly saved and reloaded it, which did not happen here. Option (a) is the misconception that the model itself remembers across sessions, as if a conversation updated its weights; (c) and (d) invent behaviors a model given an empty context has no way to produce.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "Searching first and inserting only the matching passage keeps the call small and on-topic: you pay only for the relevant text instead of the whole manual set, and the model's attention isn't diluted across pages that have nothing to do with the question.",
+      "accepted": [
+        "Because most of the manuals are irrelevant to one question, so retrieval avoids paying for and diluting attention across text that doesn't matter here.",
+        "It keeps the context small and relevant, which is cheaper and avoids spreading the model's attention across unrelated manual pages."
+      ],
+      "rationale": "Full credit needs both the cost reason (you don't pay for irrelevant text) and the attention reason (irrelevant text can dilute focus on what matters); either one alone is partial. An answer that only says 'it's faster' or 'it's simpler' without one of these two reasons is partial credit."
+    },
+    {
+      "id": "q4",
+      "answer": 1400,
+      "tolerance": 0,
+      "rationale": "Call 1's input is 500. Each later call adds 300 to the previous call's input: call 2 = 500 + 300 = 800, call 3 = 800 + 300 = 1100, call 4 = 1100 + 300 = 1400. An answer of 1100 skips a step; an answer of 500 or 800 stops counting too early."
+    },
+    {
+      "id": "q5",
+      "answer": "A saved note: it is one small fact about one student that must persist exactly and change over time, not a large body of text to search, and it isn't something to look up live since there's no current system holding it.",
+      "accepted": [
+        "A note, because it's a small, specific fact about one student that needs to be remembered precisely over time rather than searched for in a large document.",
+        "Notes, since this is evolving per-student state, not a big reference text (so not retrieval) and not something answerable by a live tool call (so not neither)."
+      ],
+      "rationale": "This is the shape structured notes are built for: a small, exact fact about one student that changes over the semester and must persist. It is not retrieval, because there is no large, mostly static document to search; it is not 'neither,' because there is no live system to query for a fact about the past. Answering 'retrieval' shows the misconception that any factual recall must mean searching a document; answering 'neither' or 'a live tool call' misses that past, changing facts about a specific student need to be saved somewhere to be recalled at all."
+    }
+  ]
+}

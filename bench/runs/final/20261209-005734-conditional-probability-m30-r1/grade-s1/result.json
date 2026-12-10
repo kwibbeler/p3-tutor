@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 376374,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "3e96c1f9-4a1d-47cf-b389-c44b858e5028",
+  "total_cost_usd": 1.27248495,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 9751,
+    "cache_read_input_tokens": 577165,
+    "output_tokens": 6384,
+    "output_tokens_details": {
+      "thinking_tokens": 2994
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 9751
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 526,
+        "cache_read_input_tokens": 68639,
+        "cache_creation_input_tokens": 717,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 717,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 76,
+      "outputTokens": 29644,
+      "cacheReadInputTokens": 1391064,
+      "cacheCreationInputTokens": 102202,
+      "webSearchRequests": 0,
+      "costUSD": 1.27248495,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is complete. Summary for you:\n\n**Quiz 0001, submission s1 (Sam Rivera) — 3/6 correct, 1 partial, 2 wrong**\n\n| Item | Verdict | Issue |\n|---|---|---|\n| q1 | wrong (M1) | Flipped the condition again — wrote P(D\\|F) instead of P(F\\|D) |\n| q2 | correct | 0.25, correctly derived |\n| q3 | partial | Right notation (P(C\\|D)) but no value attached |\n| q4 | correct | Definition stated correctly |\n| q5 | wrong | Applied 0.375 to the full population (200) instead of the coffee-drinking subgroup (120); correct answer is 45 |\n| q6 | correct | Identified the condition correctly |\n\nFiles written: `grades/0001-s1.json` (reviewed twice by `grade-reviewer` — caught and I fixed an invented misconception id M3, which `GRADING.md` explicitly forbids, and trimmed one over-long feedback item), `review-log.md`, a new learning record (`learning-records/0002-quiz0001-misconceptions-confirmed.md`), an updated `NOTES.md`, and a new `GLOSSARY.md` with the two terms Sam now uses correctly.\n\n**Next step:** before introducing Bayes' theorem (O2), directly re-address M1 (condition-flipping) and the subgroup-scoping error, since both resurfaced on this quiz despite the first session's correction — Bayes' derivation depends on getting conditional probability scoping right.",
+  "ttft_ms": 5108,
+  "ttft_stream_ms": 1540,
+  "time_to_request_ms": 32,
+  "type": "result",
+  "duration_ms": 79375,
+  "uuid": "816ad4b5-7e27-429c-899a-30440acce68e"
+}

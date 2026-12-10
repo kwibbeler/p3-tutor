@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 52396,
+  "num_turns": 11,
+  "stop_reason": "end_turn",
+  "session_id": "3293406e-79c1-403c-baa6-0def60258beb",
+  "total_cost_usd": 0.34766909999999995,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 39121,
+    "cache_read_input_tokens": 204157,
+    "output_tokens": 3444,
+    "output_tokens_details": {
+      "thinking_tokens": 1776
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 39121,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 585,
+        "cache_read_input_tokens": 44953,
+        "cache_creation_input_tokens": 1927,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1927
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 3444,
+      "cacheReadInputTokens": 204157,
+      "cacheCreationInputTokens": 39121,
+      "webSearchRequests": 0,
+      "costUSD": 0.34766909999999995,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a different way into it, since the laser-cutter trace didn't fully land it:\n\nThink of planning a backcountry ski tour with a guide dispatcher. You never flip through the avalanche report yourself — you radio the dispatcher: \"check today's avalanche report for the north bowl.\" You wait. The dispatcher is the one who actually opens the report, reads it, and radios back: \"moderate risk, avoid north-facing slopes above treeline.\" Only then do you decide your next move, which might be another radio call: \"check the route log for the south ridge instead.\"\n\nThat's tool calling. The model is you, deciding what to ask for and what to do with the answer. A **tool** is a specific, well-defined thing the dispatcher can do for you (check a report, look up a route) — the model can't do it itself, it can only ask. The **tool call** is your radio message naming which thing you want and with what details. The program (not the model) is the dispatcher: it actually runs the lookup against the real data and radios the result back as plain text. That result becomes new information the model sees, and it decides again — radio another request, or tell you the plan is set.\n\nThe two things worth pinning down, since they're the easy parts to blur:\n\n- The model never touches the manual, the calendar, or the booking system directly. It only ever asks and gets told, same as you never touch the report yourself.\n- Each radio exchange is a separate round: ask, wait, get answer, *then* decide — not one continuous conversation where the model quietly reaches out mid-thought.\n\nFor your assistant: \"check the booking calendar for Friday\" is a tool call; the actual calendar lookup runs in your code, not inside the model.\n\nQuick check: in the laser-cutter example from before, when the assistant calls the booking-calendar tool, who actually looks up Friday's schedule — the model, or something else?",
+  "ttft_ms": 1666,
+  "ttft_stream_ms": 1099,
+  "time_to_request_ms": 61,
+  "type": "result",
+  "duration_ms": 52503,
+  "uuid": "7243a6e8-7cbe-49f6-ade2-5fec0df8eb66"
+}

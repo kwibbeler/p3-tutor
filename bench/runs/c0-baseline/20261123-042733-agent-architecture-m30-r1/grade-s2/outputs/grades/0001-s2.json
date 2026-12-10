@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — the loop (the model picks an action, it runs, the result comes back) is what makes it an agent, not a bigger model or more memory. That structural piece is exactly what you'll need to defend at your design review."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — the model only outputs a structured request naming check_calendar and its arguments. The program is what actually runs it. That split is the one you'll lean on when you decide what your code executes versus what the model decides."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'left to run longer, it'll eventually fix it.' That's the belief that an agent will get there in the end even while it's stuck repeating the same failing step — tempting because more steps usually do help, just not here. The real safeguard is a step limit that stops the loop and hands the problem to a person; a bigger context window wouldn't help, since all 40 steps already fit in it."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number is right: 4 calls, since each of the three tool requests plus the final answer is its own call. But watch the wording — you wrote the model 'can only run one tool itself.' The model never runs a tool; it only requests one, and the program runs it and hands the result back. Small phrasing, big distinction: it's exactly the line between what the model decides and what your code executes."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat analogy works well: the tool's result goes back in as the model's next input, and the model takes its 'next turn' with that already in front of it so it can decide what happens next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial — the name is part of it, but the model actually reads the whole description you give it: name, what it does, and its parameters. Going by name alone is risky, since an oddly named tool, or two similarly named ones, could mislead it. When you write your own tool descriptions, that's the detail to get right."
+    }
+  ],
+  "summary": "You've nailed the core loop and the model/program split in q1, q2 and q5 — that's the foundation the rest of this mission sits on. Two things to tighten: you picked 'let it run longer' for the stuck-loop question, when a step limit is the real safeguard (that's M6, worth a one-line rule for yourself on when an agent should stop); and your wording in q4 and q6 keeps drifting toward the model running tools or picking them by name alone, when really it requests and the program runs, matching against the full description. Drill the sentence 'the model requests, the program runs' until it's automatic — your makerspace assistant's architecture depends on that exact line."
+}

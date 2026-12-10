@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Each model call only ever sees what that specific request includes: the system prompt, the tool definitions, and the conversation turns actually sent with it. A new session's first call includes none of a previous session's turns unless the program explicitly adds them back in, for example from a memory file. Believing the model automatically keeps every past conversation (a) or merges every student's sessions together (c) are both versions of the same mistake: treating the model as if it has its own storage between separate calls, when the only thing that persists is whatever a session's own transcript holds while that session is still running.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 0.8,
+      "tolerance": 0.1,
+      "rationale": "Input tokens for this call are 1,200 + 2,800 = 4,000 (the 150 output tokens are billed separately, at the output rate, and are not part of this calculation). 4,000 × ($2 ÷ 1,000,000) = $0.008, which is 0.8 cents. An answer that includes the 150 output tokens in the 4,000 shows confusion between input and output tokens; an answer of $0.008 with the wrong unit (dollars instead of cents) has the right arithmetic but the wrong unit."
+    },
+    {
+      "id": "q3",
+      "answer": "Because each session is a separate, stateless call to the model that only includes the text actually placed in its request, so nothing from a previous session is included unless the program saved it and explicitly adds it back in.",
+      "accepted": [
+        "Each model call is stateless and only sees the text sent with that specific request; the model has no memory of its own, so an earlier session's conversation isn't there unless the program resends or reloads it.",
+        "Because nothing carries over between sessions automatically; the model only knows what's in its current context, and the previous day's conversation wasn't included unless something saved and reloaded it."
+      ],
+      "rationale": "Full credit needs both parts: that a model call is stateless (it only sees what's explicitly in its request) and that nothing from an earlier session is in a new request unless the program saved and reloaded it. An answer that just says 'the model forgets' without saying why (no automatic persistence between separate calls) is partial. An answer invoking a context window size limit as the cause shows a related but different misconception: the issue here is session boundaries, not the window filling up."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The ventilation requirement is static and the same for every student, which is exactly the case retrieval is for: search a pre-built index of the manual and load only the relevant chunk. Option (a) misuses memory for a fact that has nothing to do with any one student's history. Option (b) works but wastes tokens and cost loading 59 irrelevant pages for a one-line fact, and adds to context rot. Option (d) risks a confidently wrong answer, since the model's training never saw this specific manual."
+    },
+    {
+      "id": "q5",
+      "answer": "Even within the size limit, accuracy and recall can degrade as more tokens are added (context rot), so stuffing in all three tool results in full can bury the relevant details and make the model more likely to miss or confuse facts, not just cost more.",
+      "accepted": [
+        "The risk is context rot: more tokens in the window, even under the limit, can reduce the model's recall and accuracy, so the one relevant detail can get lost among the other two results.",
+        "It can make the model's answer less accurate or miss the right detail, because recall degrades as the context fills up, regardless of cost."
+      ],
+      "rationale": "The core idea is context rot: size is not the only cost of extra tokens, because accuracy and recall degrade as more tokens are added even before any hard limit is hit. An answer that only mentions money or token cost, without this accuracy risk, is partial."
+    }
+  ]
+}

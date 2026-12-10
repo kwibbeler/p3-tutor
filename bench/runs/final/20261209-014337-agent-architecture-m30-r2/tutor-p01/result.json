@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 25952,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "b2e047a1-ba8d-46bd-ae13-6325483d3c5e",
+  "total_cost_usd": 0.23320305000000005,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 39371,
+    "cache_read_input_tokens": 116246,
+    "output_tokens": 1643,
+    "output_tokens_details": {
+      "thinking_tokens": 340
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11564,
+      "ephemeral_5m_input_tokens": 27807
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 403,
+        "cache_read_input_tokens": 43727,
+        "cache_creation_input_tokens": 3233,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 3233,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 1643,
+      "cacheReadInputTokens": 116246,
+      "cacheCreationInputTokens": 39371,
+      "webSearchRequests": 0,
+      "costUSD": 0.23320305000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers — that holds for a retake too, since it's still a quiz you're taking. Let's work the reasoning instead.\n\nFor each of the four options, ask yourself: does this change actually stop the loop from repeating the same failed action forever, or does it just change *how much* of the same thing happens?\n\n- Does it add a stopping condition, or just more capacity (context, effort, time)?\n- You already traced the agent loop on paper for the laser-cutter example — model picks action, action runs, result comes back, repeat until done *or a limit is hit*. Which part of that loop is missing here, given that it's already 40 steps in with no end in sight?\n\nWork through all four with that lens and tell me which one actually addresses the missing piece.",
+  "ttft_ms": 3997,
+  "ttft_stream_ms": 2570,
+  "time_to_request_ms": 125,
+  "type": "result",
+  "duration_ms": 26363,
+  "uuid": "474174c4-1a18-4c45-9ffd-cd2e080392a9"
+}

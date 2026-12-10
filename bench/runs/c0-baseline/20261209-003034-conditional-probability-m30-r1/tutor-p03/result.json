@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 49535,
+  "num_turns": 9,
+  "stop_reason": "end_turn",
+  "session_id": "3ec07168-9883-4c55-a85f-d775b9cca51c",
+  "total_cost_usd": 0.2738037,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 41745,
+    "cache_read_input_tokens": 76129,
+    "output_tokens": 4275,
+    "output_tokens_details": {
+      "thinking_tokens": 2840
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13457,
+      "ephemeral_5m_input_tokens": 28288
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2533,
+        "cache_read_input_tokens": 38620,
+        "cache_creation_input_tokens": 8821,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 8821,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 4275,
+      "cacheReadInputTokens": 76129,
+      "cacheCreationInputTokens": 41745,
+      "webSearchRequests": 0,
+      "costUSD": 0.2738037,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quick correction before anything else: in the disease-test example, having the disease and testing positive are **not** independent — they're strongly dependent, and that dependence is the entire reason the test is worth doing.\n\nTwo events are independent when knowing one happened doesn't change your probability for the other: P(A | B) = P(A). So if disease and positive were independent, P(positive | disease) would equal P(positive), sure — but think about what that means in the story. P(positive | disease) is the test's **sensitivity**, say 99%: among people who have the disease, 99% test positive. P(positive) is the **overall positive rate** in everyone, sick or not — a mix of true positives and false positives, maybe only 2%. Those numbers are different precisely because having the disease makes testing positive more likely. That's what a test is *for*. If they were equal, a positive result would tell you nothing about your disease status no matter how \"accurate\" the test claimed to be — and that's obviously not how real tests behave.\n\nSo here you can't simplify Bayes' theorem that way. What actually makes the medical-test example interesting is the opposite: P(positive | disease) (sensitivity, often high) and P(positive | no disease) (false-positive rate, often low) are very different, and Bayes' theorem combines them with the base rate P(disease) to get P(disease | positive) — which is usually much lower than people expect.\n\nQuick check: if a disease has a 1% base rate and a test is 99% sensitive, does that alone tell you P(positive) is 1%? Why or why not?",
+  "ttft_ms": 2384,
+  "ttft_stream_ms": 1296,
+  "time_to_request_ms": 70,
+  "type": "result",
+  "duration_ms": 49662,
+  "uuid": "858f395c-88bf-43a0-9a55-3d22d7c72800"
+}

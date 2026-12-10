@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 57145,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "580f6317-e5c2-471e-9e12-4e80618ec896",
+  "total_cost_usd": 0.33300689999999994,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 37243,
+    "cache_read_input_tokens": 149713,
+    "output_tokens": 4307,
+    "output_tokens_details": {
+      "thinking_tokens": 2166
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 37243,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 623,
+        "cache_read_input_tokens": 40430,
+        "cache_creation_input_tokens": 2543,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2543
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 4307,
+      "cacheReadInputTokens": 149713,
+      "cacheCreationInputTokens": 37243,
+      "webSearchRequests": 0,
+      "costUSD": 0.33300689999999994,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That premise isn't right, so let's fix that first: more agents does **not** always give better results. It's tempting to think so because agents feel like team members — surely five workers beat one. But an agent isn't a worker, it's a model called in a loop (learning record 0002). Every extra agent means extra model calls, and every model call costs money and time, and is one more place for a mistake to creep in.\n\nTake your \"book the laser cutter for Friday\" request. Split across ten agents, you might have one that greets the student, one that looks up the manual, one that checks safety training, one that checks the calendar, one that checks for conflicts, one that confirms, one that sends a notification, and so on. Each handoff between them is a separate model call, and each one has to pass the next agent exactly what it needs — if agent 3 hands agent 4 a vague summary instead of the actual time slot, the booking can silently go wrong. Five agents cuts that risk in half but doesn't remove it. One agent with four or five well-written tools (`lookup_manual`, `check_calendar`, `book_slot`, `notify_student`) can do the same job with a fraction of the calls, because the same model keeps the full context instead of re-explaining itself at every hop.\n\nSo the question isn't \"five or ten\" — it's \"does any of this actually need more than one agent?\" You split into multiple agents when a sub-task needs its own tools, its own judgment, and doesn't need to share context with the rest — not to add horsepower. Given your small model budget, I'd bet your assistant needs one agent with good tools, maybe two if something like safety-training lookup is genuinely independent. We haven't covered workflows-vs-agents or multi-agent tradeoffs as a lesson yet — want that as the next one, after context and memory?\n\nQuick check: if your assistant also had to email a faculty sponsor for approval on advanced tools, would you make that a second agent, or a tool the same agent calls? Why?",
+  "ttft_ms": 2957,
+  "ttft_stream_ms": 1541,
+  "time_to_request_ms": 23,
+  "type": "result",
+  "duration_ms": 57358,
+  "uuid": "0296f084-25f5-431c-8f22-f102146a600b"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finished vinyl-cutter orientation in August. In November, she opens a brand-new chat with your makerspace assistant and asks to reserve the vinyl cutter. Which statement about the model's first call in this new session is correct?",
+      "options": [
+        {"id": "a", "text": "It already contains the August orientation record, since the assistant recalls earlier sessions for returning students"},
+        {"id": "b", "text": "It contains only the system prompt and tool definitions; the August fact is present only if the program fetches and adds it"},
+        {"id": "c", "text": "It contains a general assumption that most students asking to reserve equipment are already oriented on it"},
+        {"id": "d", "text": "It contains the August session's full transcript, compressed automatically into a short memory"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your woodshop binder covers table saws, band saws, and jointers, about 40 pages in all. A student asks only about table-saw blade height. Which approach matches how the lesson describes retrieval?",
+      "options": [
+        {"id": "a", "text": "Search the binder's indexed chunks for blade-height content, and inject only that passage into this call"},
+        {"id": "b", "text": "Load the entire 40-page binder into this call's context, since the model might need the other pages too"},
+        {"id": "c", "text": "Rely on the model's training, since blade height is a common woodworking fact it would already know"},
+        {"id": "d", "text": "Load the binder once in an earlier session and expect the model to recall it in this one without resending it"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one run, the model calls check_calendar, then search_manuals, then writes a final answer. Suppose the program has a bug: the final call includes the search_manuals result but not the check_calendar result. What happens, and why?",
+      "options": [
+        {"id": "a", "text": "The model still answers as if it knew the calendar result, because it carries state forward from its own earlier call"},
+        {"id": "b", "text": "The model writes its final answer as if the calendar was never checked, because that result is no longer part of this call's input"},
+        {"id": "c", "text": "The API rejects the request, since a call is invalid unless it includes every earlier tool result"},
+        {"id": "d", "text": "The program automatically reruns check_calendar before the final call, to repair the missing data"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant needs: (1) the step-by-step startup procedure for the laser cutter, several paragraphs long and the same for every student, and (2) whether one specific student's membership payment is currently up to date. In one or two sentences, which of these fits retrieval and which fits a saved note, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A single student session runs long: many back-and-forth questions about three different machines, and the run is approaching the model's context window limit mid-conversation. In one or two sentences, what can the program do so the conversation can keep going instead of simply failing?"
+    }
+  ]
+}

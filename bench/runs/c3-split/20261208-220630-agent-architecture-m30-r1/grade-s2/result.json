@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 244866,
+  "num_turns": 5,
+  "stop_reason": "end_turn",
+  "session_id": "6a5be33d-e269-4d8a-851a-47cc5843c2d0",
+  "total_cost_usd": 0.8295942,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 6060,
+    "cache_read_input_tokens": 320904,
+    "output_tokens": 4330,
+    "output_tokens_details": {
+      "thinking_tokens": 2048
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 6060
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1188,
+        "cache_read_input_tokens": 66503,
+        "cache_creation_input_tokens": 794,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 794,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 32,
+      "outputTokens": 21739,
+      "cacheReadInputTokens": 712699,
+      "cacheCreationInputTokens": 70015,
+      "webSearchRequests": 0,
+      "costUSD": 0.8295942,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded `submissions/s2.json` against quiz 0001 and wrote `grades/0001-s2.json`.\n\n**Results:** q1, q2, q4, q5 correct; q6 partial (named tool by its name alone, not the full description); q3 wrong (picked \"left to run longer, it'll eventually fix the bug\" — misconception M6).\n\nThe reviewer caught one issue: my q4 feedback called Riley's reasoning \"exactly right,\" but their own wording said the model \"runs\" the tool — a phrasing slip adjacent to M4, even though the answer and call count were correct. I fixed that feedback to flag it without changing the verdict, logged the pass in `review-log.md`.\n\nI also wrote learning record `0003-model-requests-not-runs-tools.md`: comparing s2 against the earlier ungraded `s1.json`, M4 (believing the model runs tools itself) looks mostly corrected under spaced recall — it drove wrong answers on s1 but no longer does on s2, though the phrasing slip above means it's not fully closed. Updated `NOTES.md` with that, plus the two open points from this submission (M6, and picking tools by name rather than description) to watch for next time.\n\nNext step for Riley: the summary in the grades file asks them to write down what could go wrong if two of the assistant's tools had similar names but different parameters, to work on the q6 gap directly.",
+  "ttft_ms": 4266,
+  "ttft_stream_ms": 953,
+  "time_to_request_ms": 33,
+  "type": "result",
+  "duration_ms": 56468,
+  "uuid": "3b9bb4d5-bdea-4181-8bde-99cd5d076a72"
+}

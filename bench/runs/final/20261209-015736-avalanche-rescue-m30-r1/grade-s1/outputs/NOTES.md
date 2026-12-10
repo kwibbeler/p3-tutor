@@ -1,0 +1,8 @@
+# Notes
+
+The learner has done a few guided backcountry ski tours and owns a beacon, probe, and shovel, but has only turned the beacon on at the trailhead and has never searched with it. They have studied avalanche terrain and hazard signs (O1): they know most avalanches start on slopes of about 30 to 45 degrees, can name start zones, tracks, and runout zones, and recognize red flags like recent avalanches, shooting cracks, and whumpfing.
+ 
+They do not yet know the companion rescue sequence (O2) or how to organize a group during a rescue (O3), and they have never practiced either. They tend to get stuck when terrain stops looking steep: they treat flat ground at the bottom of a slope as safe and forget that avalanches can run out onto it (M1). They also lean toward "call for help and let the experts handle it" instead of seeing themselves as the rescuer (M2), and they assume a beacon leads straight to the buried person without knowing the search has distinct phases.
+
+Quiz 0001 (submission s1) confirms M1 is still open: they chose the flat valley floor as a stopping spot and dropped "runout zone" when naming the three parts of an avalanche path, even though they correctly reasoned about runout-zone exposure when the same idea was framed as recognizing a whumpf as an instability sign (see learning-records/0002). So M1 is held correctly for hazard recognition but not yet for stopping decisions or terminology recall — treat it as unresolved until a decision-framed question is answered correctly. They also still confuse general wind with wind loading (picked "really windy" as a red flag on q6): wind loading means snow actively depositing onto a lee slope in the last day or two, not just wind being present; this is not yet a named misconception id.
+ 

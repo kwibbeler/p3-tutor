@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one run, your assistant calls check_training_record, then books_timeslot, then writes its final answer: three model calls total. Right before the third call, what makes the model's answer able to use the training-record result from the first call?",
+      "options": [
+        {"id": "a", "text": "The model remembers that result internally from the first call"},
+        {"id": "b", "text": "The program resent the full transcript, including that result, as this call's input"},
+        {"id": "c", "text": "The training-record tool re-runs automatically before every later call"},
+        {"id": "d", "text": "The system prompt was rewritten to include a summary of that result"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student used the assistant last week to check out a drill press. This week, in a new session, they ask to use it again. The team never built anything to save facts between sessions. What does the assistant know about last week's visit?",
+      "options": [
+        {"id": "a", "text": "Everything, since it's the same assistant talking to the same student"},
+        {"id": "b", "text": "Nothing; nothing survives a session unless something wrote it to storage"},
+        {"id": "c", "text": "Only the date of the visit, stripped of any other detail"},
+        {"id": "d", "text": "Whatever fits in the model's training data from that period"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your 150-page safety manual needs to answer one yes/no question about eye protection for the drill press. Which design is both cheaper and more accurate, and why?",
+      "options": [
+        {"id": "a", "text": "Paste the whole manual into context every time; completeness is worth the cost"},
+        {"id": "b", "text": "Retrieve just the chunk about drill-press eye protection; smaller cost and less chance the answer gets buried in filler"},
+        {"id": "c", "text": "Ask the model to recall the manual from memory, since it has read manuals like it during training"},
+        {"id": "d", "text": "Summarize the whole manual into one paragraph and always include that summary"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student completes training today, and that fact should still matter the next time they visit, in a brand-new session. In one or two sentences, how does a well-built assistant make that fact available in the later session's context window?"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your manual-lookup tool can either paste a whole 60,000-token chapter into context, or retrieve a single 500-token matching excerpt. Roughly how many times more tokens does pasting the whole chapter cost, compared with retrieving the excerpt?",
+      "unit": "times"
+    }
+  ]
+}

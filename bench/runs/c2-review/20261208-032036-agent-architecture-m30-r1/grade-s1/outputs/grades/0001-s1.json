@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop — the model picks an action, it runs, the result comes back — is what makes it an agent; a longer prompt or a bigger context window just changes what one call can do, not the structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a): the calendar entries, read by the model opening the booking system itself. That is tempting because the final answer does end up mentioning the calendar, but the model never touches the booking system directly — all it outputs at this point is a structured request naming check_calendar with arguments (laser cutter, tomorrow). The program is what runs the tool and gets the real entries back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Once the agent is repeating the same failing edit, more steps or more context add nothing; a step limit is what hands the problem back to a person instead of letting the loop spin forever."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, reasoning that the model runs the three tools itself inside one call — the same belief as q2. The program runs each tool; the model is called once per input it receives: once for the question, once after each of the three tool results, then once more for the final answer. That's 3 + 1 = 4 model calls, with the three tool runs done outside the model entirely."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 'what' — the result goes back to the model — but not the 'why'. The program calls the model again with that result as part of its next input, so the model can use it to decide the next step or write the final answer. State both halves: what happens to the result, and what it lets the model do."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model picks from the tool descriptions it's given — name and what each does — matching the one that fits the request. The second half is wrong: there is no built-in memory of which tool it picked in earlier sessions; each call works from only what is in its current context. That's the same misconception as q1's option (b), automatic memory of past conversations, now applied to tool choice."
+    }
+  ],
+  "summary": "q1 and q3 show you can name what makes a system an agent and why it needs a stopping condition. What's still missing is the line between the model and the program around it — twice (q2, q4) you had the model running tools itself rather than just requesting them, and once (q6) you gave the model memory of past sessions it doesn't have. Before context and memory, re-trace one multi-tool request step by step, labeling each step 'model call' or 'program action' — that's the gap q4's wrong answer points at directly."
+}

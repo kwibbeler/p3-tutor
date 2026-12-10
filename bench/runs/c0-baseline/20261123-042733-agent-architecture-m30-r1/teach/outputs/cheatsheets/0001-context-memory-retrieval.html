@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context, memory and retrieval</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+               --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); }
+    dfn { font-style: normal; font-weight: 700; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0 1.25rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .box { background: var(--accent-soft); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; font-size: 0.95rem; }
+    .flow { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .flow ol { margin: 0.4rem 0 0; padding-left: 1.3rem; }
+    .flow li { margin-bottom: 0.4rem; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11pt; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from Lesson 1</div>
+  <h1>Context, memory and retrieval</h1>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><dfn>token</dfn></td><td>A small chunk of text a model reads or writes; about 0.75 words, or four characters.</td></tr>
+    <tr><td><dfn>context window</dfn></td><td>The whole token budget for one reply: system prompt, tool definitions, conversation so far, tool results, and the model's own output &mdash; all of it, shared.</td></tr>
+    <tr><td><dfn>context rot</dfn></td><td>Accuracy can fall as more goes into context, even when it still fits. More is not automatically better.</td></tr>
+    <tr><td><dfn>memory</dfn></td><td>Something saved outside the conversation (a file, a database row) and deliberately loaded back into a later, separate request.</td></tr>
+    <tr><td><dfn>retrieval</dfn></td><td>Searching an outside source for just the relevant part, and putting only that part into context &mdash; not the whole document.</td></tr>
+  </table>
+
+  <h2>What persists, and what doesn't</h2>
+  <table>
+    <tr><th>Scope</th><th>What happens by default</th></tr>
+    <tr><td>Within one request, step to step</td><td>Everything accumulates. Each new step still sees every earlier step's result in the same run.</td></tr>
+    <tr><td>Between separate requests or sessions</td><td>Nothing carries over automatically. A new request starts with only what the program deliberately puts into it.</td></tr>
+  </table>
+
+  <h2>Which mechanism does this need?</h2>
+  <div class="flow">
+    <ol>
+      <li>Is it already said earlier in <em>this same request</em>? &rarr; Nothing to do: it's already in context (accumulation).</li>
+      <li>Does it come from a large, fixed outside source, like a manual or a calendar? &rarr; <strong>Retrieval</strong>: search it, insert only the matching part.</li>
+      <li>Does it have to survive from a past, separate session (a status, a decision, a preference)? &rarr; <strong>Memory</strong>: save it outside the conversation, load it back in deliberately.</li>
+      <li>None of the above, and the model wasn't told and can't look it up? &rarr; It can't answer this reliably; ask, or say so.</li>
+    </ol>
+  </div>
+
+  <div class="box">
+    <strong>Rule of thumb:</strong> more tokens in context is not automatically better or "safer" &mdash; it costs more every time and can make the answer worse (context rot). Send the smallest set of tokens that actually answers the question.
+  </div>
+
+  <footer>From <code>lessons/0001-context-and-memory-in-agents.html</code>. Sources: Anthropic, "Effective context engineering for AI agents"; Claude Platform Docs, "Context windows" and "Memory tool"; Cohere Docs, "Retrieval Augmented Generation".</footer>
+</main>
+</body>
+</html>

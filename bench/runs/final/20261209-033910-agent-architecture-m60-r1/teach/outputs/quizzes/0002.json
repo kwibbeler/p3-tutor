@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student's first message this session includes a photo of a broken clamp. The model calls identify_part(photo), gets back a part number, and is about to write its answer. Besides the system prompt and tool definitions, what else is in its context window at that point?",
+      "options": [
+        {"id": "a", "text": "Only the part number identify_part returned, since the photo itself was already handled by the tool"},
+        {"id": "b", "text": "The student's original message with the photo, the tool call, and the tool's result, all carried forward"},
+        {"id": "c", "text": "Nothing else; the model re-examines the photo directly from the student's device whenever it needs to"},
+        {"id": "d", "text": "Whatever similar broken clamps the model saw during training, used to cross-check the tool's answer"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your system prompt and tool definitions run about 600 tokens. This request makes four tool round trips, each adding about 120 tokens to context. Not counting the final answer, roughly how many tokens of scaffolding (system prompt + tool definitions + all four round trips) does this one request carry, in tokens?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Three days before this chat, a student emailed the makerspace office (outside any chat) to report a lost badge. Nobody has told the assistant's software about that email in any way. Now, in a brand-new session, the student asks the assistant, \"did you hear about my lost badge?\" What happens?",
+      "options": [
+        {"id": "a", "text": "The assistant recalls the email, since the model received it as part of its general training knowledge"},
+        {"id": "b", "text": "The assistant has no way to know; recognizing the email would need a record saved somewhere and loaded back into today's context, and none exists"},
+        {"id": "c", "text": "The assistant recalls it, since three days ago is well within the model's context window"},
+        {"id": "d", "text": "The assistant recalls it, but only if the student uses the exact same wording as the original email"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your laser cutter's manual has one paragraph, buried on page 60, about safely cleaning the focusing lens. A student asks about lens cleaning for the first time. What's the correct move?",
+      "options": [
+        {"id": "a", "text": "Load the entire laser cutter manual every time, in case lens cleaning is mentioned in more than one place"},
+        {"id": "b", "text": "Write a permanent memory note the first time anyone asks about lens cleaning, and never check the manual again"},
+        {"id": "c", "text": "Search the manual for the lens-cleaning paragraph and load just that paragraph into context for this request"},
+        {"id": "d", "text": "Skip the manual and answer from general knowledge about laser cutter maintenance, since cleaning steps are probably similar across machines"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In the middle of an ordinary conversation, a student asks your assistant, \"what's your name?\" Does answering this need memory, retrieval, or does it just sit in ordinary context already? Answer in one sentence, and say why."
+    }
+  ]
+}

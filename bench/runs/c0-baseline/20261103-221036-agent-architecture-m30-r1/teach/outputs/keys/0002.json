@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The model only ever knows what is in the current call's context; with no program built to look up and load the August record, October's session starts with none of it. Option b is the misconception that the model automatically remembers past sessions on its own. Option c confuses a calendar tool with a training-record lookup, which was never built. Option d overcorrects: once a program is built to store and load the record, the model can be handed that fact at the start of a session, so persistence across sessions is not impossible, only absent here.",
+      "distractors": {"b": "M3", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "Within one session, the transcript is built by appending, not replacing: each call resends the question and every tool result gathered so far, unless something is deliberately trimmed. Option a shows the misconception that only the latest tool result survives. Options c and d both show the deeper confusion of treating a call within a session as if it were a brand-new, blank session, the same reset that only happens between sessions.",
+      "distractors": {"a": "M10", "c": "M12", "d": "M12"}
+    },
+    {
+      "id": "q3",
+      "answer": "Search the manuals for the specific section that matches the question, and load only that matching piece into context, instead of loading the whole manual every time.",
+      "accepted": [
+        "Use retrieval: look up the relevant section of the manual and add just that section to context.",
+        "Have a tool search the manual text for the matching part and return only that part, not the whole document."
+      ],
+      "rationale": "Full credit names the two parts: searching for the relevant piece, and loading only that piece rather than the whole document. Naming only 'search' or only 'use a tool' without the point that it avoids loading everything is partial. Saying the model should just read the whole manual, or that the manual should be shortened by hand for every question, misses the idea of retrieval."
+    },
+    {
+      "id": "q4",
+      "answer": 4200,
+      "tolerance": 50,
+      "rationale": "3,000 (system prompt and tool descriptions) + 1,200 (retrieved manual section) = 4,200 tokens used before the question and answer are even added. An answer of 1,200 or 3,000 alone counts only one of the two parts already in context."
+    },
+    {
+      "id": "q5",
+      "answer": "Store the fact in a note outside the model, such as a database row keyed by the student's id, and have the program look it up and load it into context at the start of each new session.",
+      "accepted": [
+        "Save it as a record keyed by student id, and load that record into the session's context when the student returns.",
+        "Keep a stored note of the student's training, and have the program read it back into context on the next visit."
+      ],
+      "rationale": "Full credit needs both parts: that the fact is written somewhere that outlives the session (a note, keyed by a known id such as the student's), and that the program deliberately loads it back into context at the start of the next session. An answer that says only 'the model remembers it' is wrong, since it skips the deliberate storage and reload that memory actually requires."
+    }
+  ]
+}

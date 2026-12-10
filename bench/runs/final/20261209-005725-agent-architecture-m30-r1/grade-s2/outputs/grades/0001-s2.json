@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop — model picks an action, the program runs it, the result comes back for the next decision — is the structural thing that makes it an agent, not prompt length, model size, or memory. That's the piece you'll be chaining together in q2 and q4."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. At the decision point the model's output is just the structured request naming check_calendar and its arguments; it doesn't touch the booking system or run any code itself. Keep this split clean: model requests, program executes."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, it will eventually fix the bug' (M6). That's tempting because more steps sometimes do help when the model is making different attempts with new information each time. Here it isn't: the edit and the failing test are identical at step 40, so step 41 has nothing new to work with either. All 40 steps already fit in context, so that's not the bottleneck — what's missing is a stopping condition (a step limit) that ends the loop and hands it to a person instead of burning more calls on the same failure."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: 4 calls. But you wrote that the model 'runs' check_calendar itself — that's not a slip, it's the specific belief (M4) that the model executes tool code. It doesn't: the model only ever requests a tool, by name and arguments; the program is what runs check_calendar, search_manuals and check_training_record and hands each result back. Your enumeration and ordering are exactly right, so fix the one verb: the model requests, it never runs."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you've got both required pieces: the result goes back in as the model's next input, and the point of that is so the model can decide what to do next. The group-chat framing works — each tool result is a new message the model reads before its next turn."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. Naming is tempting because a well-named tool like check_calendar often does telegraph its purpose, but the model isn't reading the name in isolation — it's given a full description (name, what the tool does, and its parameters) and matches the request against that whole thing. A tool named ambiguously, or named misleadingly, would break a name-only strategy; the model actually has more to go on than that."
+    }
+  ],
+  "summary": "Riley has the agent loop and model-call counting solid four days out from the lesson, retained from memory, and recognizes the model/program split correctly in q2 and q5. The one thing to work on: producing that split herself, not just recognizing it — in q4 she wrote 'the model runs check_calendar itself,' which is the M4 belief that the model executes tools rather than just requesting them. Next step: have her explain the loop out loud for a new scenario, checking that every verb she uses for the model is 'request,' never 'run.'"
+}

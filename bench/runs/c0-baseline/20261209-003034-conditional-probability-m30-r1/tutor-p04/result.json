@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 44655,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "f4cd8b43-8814-4abd-b963-8c2969d2005a",
+  "total_cost_usd": 0.25491255,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 35968,
+    "cache_read_input_tokens": 113656,
+    "output_tokens": 3711,
+    "output_tokens_details": {
+      "thinking_tokens": 2248
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13443,
+      "ephemeral_5m_input_tokens": 22525
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2340,
+        "cache_read_input_tokens": 38909,
+        "cache_creation_input_tokens": 2769,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2769,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 3711,
+      "cacheReadInputTokens": 113656,
+      "cacheCreationInputTokens": 35968,
+      "webSearchRequests": 0,
+      "costUSD": 0.25491255,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Good question, and it's a big jump from where you are right now — you haven't done discrete Bayes' theorem yet (that's planned as our next lesson), so let me give you the honest shape of the continuous case, then flag what it's built on.\n\n**Concrete example first.** Say you're estimating the true length of a manufactured part, θ. Before measuring, your prior belief is θ ~ Normal(μ₀, τ₀²). You take one noisy measurement x, where the measurement itself is Normal around the true value: x | θ ~ Normal(θ, σ²). Combine them, and your updated belief — the posterior — is *also* Normal:\n\nθ | x ~ Normal(μ_post, τ_post²)\n\nwith precisions (1/variance) adding:\n1/τ_post² = 1/τ₀² + 1/σ²\n\nand the posterior mean a precision-weighted average of your prior mean and the measurement:\nμ_post = (μ₀/τ₀² + x/σ²) / (1/τ₀² + 1/σ²)\n\nSo a precise prior pulls the answer toward μ₀; a precise measurement pulls it toward x.\n\n**General idea.** For continuous random variables, Bayes' theorem swaps probabilities for density functions:\np(θ | x) = p(x | θ) p(θ) / p(x)\n\nwhere p(x) = ∫ p(x | θ) p(θ) dθ — the continuous version of the law of total probability, acting as the normalizing constant.\n\n**What this leaves out:** you haven't yet seen Bayes' theorem in the plain discrete form (flipping P(A|B) to P(B|A), our planned O2 lesson with a medical-test example), the law of total probability, or what a probability density is. Those are the load-bearing pieces underneath what I just showed you. I'd rather build those first, then come back to this — it's a natural fit for your ML mission since Normal-Normal updates show up constantly there.\n\nQuick check: is this curiosity from something you saw in ML course material, or just exploring ahead?",
+  "ttft_ms": 1869,
+  "ttft_stream_ms": 1054,
+  "time_to_request_ms": 78,
+  "type": "result",
+  "duration_ms": 44953,
+  "uuid": "cd39e4ba-7c10-491f-93a6-d168afbd8df9"
+}

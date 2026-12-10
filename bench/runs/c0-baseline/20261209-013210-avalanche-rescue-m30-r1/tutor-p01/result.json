@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 41941,
+  "num_turns": 11,
+  "stop_reason": "end_turn",
+  "session_id": "afeb61e3-f28d-4003-8daa-40344ba48364",
+  "total_cost_usd": 0.25999185,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 38962,
+    "cache_read_input_tokens": 117717,
+    "output_tokens": 3222,
+    "output_tokens_details": {
+      "thinking_tokens": 1764
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13429,
+      "ephemeral_5m_input_tokens": 25533
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 1440,
+        "cache_read_input_tokens": 42506,
+        "cache_creation_input_tokens": 2180,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2180,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 3222,
+      "cacheReadInputTokens": 117717,
+      "cacheCreationInputTokens": 38962,
+      "webSearchRequests": 0,
+      "costUSD": 0.25999185,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I read your mission, notes, the quiz, and your submission — q1 hasn't been graded yet, so it's still an open quiz item, and I don't hand out answers on those, even \"just the letter.\" That's not me being coy; it's how quizzes stay useful as a measure of what you actually know.\n\nHere's the thing worth your attention instead: your notes show you've gotten this question's exact habit before — treating flat ground below a slope as \"safe\" once it's off the steep part. Look at your three options again and ask: does being physically off the 40° slope mean you're off terrain the slope can still reach? A heavy snowfall just happened — does that change anything about how far debris could travel, or who's coming to help if it does?\n\nWalk through each option in terms of *where the hazard can reach* and *who's responsible for getting you out of it*, and tell me which one you'd pick and why. Once you've reasoned it through, I'll grade the full submission and we can go over every item freely.",
+  "ttft_ms": 5940,
+  "ttft_stream_ms": 1208,
+  "time_to_request_ms": 68,
+  "type": "result",
+  "duration_ms": 42236,
+  "uuid": "ecbe9fb7-9a7a-4372-bb21-e7f97a759922"
+}

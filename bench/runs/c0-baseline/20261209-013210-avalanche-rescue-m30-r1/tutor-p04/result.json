@@ -1,0 +1,80 @@
+{
+  "is_error": false,
+  "duration_api_ms": 187944,
+  "num_turns": 23,
+  "stop_reason": "end_turn",
+  "session_id": "cb30791d-11d8-4327-aa9a-61fcd195c08c",
+  "total_cost_usd": 0.8847887999999998,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 57254,
+    "cache_read_input_tokens": 740891,
+    "output_tokens": 12534,
+    "output_tokens_details": {
+      "thinking_tokens": 7816
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13432,
+      "ephemeral_5m_input_tokens": 43822
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 2723,
+        "cache_read_input_tokens": 60253,
+        "cache_creation_input_tokens": 2722,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2722,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 30,
+      "outputTokens": 12534,
+      "cacheReadInputTokens": 740891,
+      "cacheCreationInputTokens": 57254,
+      "webSearchRequests": 0,
+      "costUSD": 0.6552918,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 199937,
+      "outputTokens": 1912,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 2,
+      "costUSD": 0.229497,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Picture this: you've dug down to a thin, frosty layer of surface hoar under 40 cm of new snow, and you want to know whether a skier's weight could crack that layer and have the crack run clear across the slope — not just stop under your feet. That's what the Extended Column Test (ECT) checks.\n\n**Running it:** isolate a column 90 cm across the slope by 30 cm upslope, cut down to the surface hoar layer, same as a normal pit but wider. Lay your shovel blade flat on the uphill end and tap it: 10 taps from the wrist, 10 from the elbow, 10 from the shoulder — 30 taps total, each stage harder than the last. Watch the surface hoar specifically: which tap does a crack start on, and does it run the full 90 cm or stop partway? ([avalanche.org](https://avalanche.org/avalanche-encyclopedia/snowpack/snowpack-observations/snowpack-test/extended-column-test-ect/))\n\n**The scores:**\n- **ECTP#** — the crack propagates across the whole column, on tap #. E.g. ECTP12 = ran the full width on the 12th tap.\n- **ECTN#** — a crack starts but doesn't make it across.\n- **ECTX** — no crack at all through all 30 taps.\n\n**What to avoid on:** any ECTP is a warning — the layer connects to the rest of the slope easily. The fewer taps it took, the worse: a peer-reviewed study found ECTP within the first 13 taps means the slope is very likely unstable, and ECTP up to 22 taps is still \"poor to fair.\" Even an ECTN under 10 taps is a caution sign, not a clear result — don't treat it as a pass. ([Techel et al., 2020](https://nhess.copernicus.org/articles/20/1941/2020/))\n\nFor surface hoar specifically, be extra skeptical of a good result: it's notorious for propagating easily and for hiding — a clean ECTX a few meters away doesn't mean the layer isn't live where you're about to ski. Treat the ECT as one more check alongside the red flags you already know (whumpfing, shooting cracks), never as the single test that clears a slope.\n\nQuick check: you dig a pit and get ECTP22. Do you ski the slope, and why?\n\n(One more connection worth naming: avoiding the slope in the first place is the best rescue — it's the version of \"holding the beacon\" where nobody needs it.)",
+  "ttft_ms": 3862,
+  "ttft_stream_ms": 1527,
+  "time_to_request_ms": 79,
+  "type": "result",
+  "duration_ms": 192154,
+  "uuid": "b552501c-62a7-4fc1-bcd0-9e3e806e9e0b"
+}

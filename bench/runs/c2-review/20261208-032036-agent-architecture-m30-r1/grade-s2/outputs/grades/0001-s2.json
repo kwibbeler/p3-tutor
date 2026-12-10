@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes it an agent is the loop itself - the model picks an action, the action runs, the result comes back - not a longer prompt, a bigger context window, or memory of past conversations. Q2 pushes on the next layer: what the model's output actually looks like at the moment it picks an action."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. At that point the model's output is a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments - it never touches the booking system itself; the program does that and reports back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, left to run longer it will eventually fix the bug.' That's tempting because more steps sometimes do help, but 40 identical failing steps with the same failing test is the opposite signal - it shows the loop is stuck, not converging, so more of the same won't fix it. The safeguard is a stopping condition, such as a step limit, that ends the loop and hands it back to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct: four calls, one per tool request plus one for the final answer. One phrase to tighten: you wrote the model 'can only run one tool itself each time it's called' - it requests the tool, it doesn't run it; the program runs check_calendar, search_manuals and check_training_record. You drew that exact line correctly in q2, so keep saying 'request' or 'call for' rather than 'run' to keep it sharp."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you've got both halves the question asked for: the result becomes part of the model's next input (the 'what'), and the model is called again so it can decide what to do next (the 'why'). The group-chat framing is a fine way to hold onto that."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name is part of it, but not the whole story: the model is given the tool's name and a description of what it does, and it's the description that actually tells it the tool fits the request. A name alone can mislead - a tool named check_calendar that actually checks room bookings, not machine bookings, would send you to the wrong place if the name were all you had."
+    }
+  ],
+  "summary": "Five of six correct. q1, q2, q4 and q5 show you have the model/program boundary right, including the full what-and-why of the result round-trip in q5. q3 is wrong and shows M6: revisit why 40 repeated identical failing steps is evidence against a loop eventually succeeding, not for it. q6 is partial - you went by the tool's name alone; add its description to how you pick a tool, since a name can mislead. Also watch the word 'run' in your own phrasing (q4): say the model 'requests' or 'calls for' a tool, since 'run' is the program's job, not the model's."
+}

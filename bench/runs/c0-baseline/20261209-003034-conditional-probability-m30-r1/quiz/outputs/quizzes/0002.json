@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Independence of two events",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A bag contains only red and blue marbles. You draw one marble and define events R = \"the marble is red\" and B = \"the marble is blue.\" On any single draw, R and B can never both happen. Does that fact by itself tell you whether R and B are independent? Answer yes or no, and give a one-sentence reason."
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A fair six-sided die is rolled once. Let A = \"the roll is even\" and B = \"the roll is greater than 4.\" Two events are independent exactly when P(A and B) = P(A) × P(B). Are A and B independent?",
+      "options": [
+        {"id": "a", "text": "Yes — P(A and B) = 1/6, which equals P(A) × P(B) = (1/2)(1/3) = 1/6."},
+        {"id": "b", "text": "No — P(A) and P(B) are different values (1/2 and 1/3), so the two events can't be independent."},
+        {"id": "c", "text": "No — P(A and B) = 1/6, but P(A) × P(B) = 1/2, so the two do not match."},
+        {"id": "d", "text": "No — A and B overlap in the outcome 6, so they can't be independent."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Events A and B are independent exactly when P(A and B) = P(A) × P(B). If P(A) = 0.6 and P(B) = 0.5, what must P(A and B) equal for A and B to be independent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A single card is drawn from a standard 52-card deck. Let C = \"the card is a club\" (13 cards) and BL = \"the card is black\" (26 cards: all clubs and all spades). Since every club is black, P(C and BL) = P(C) = 13/52. Are C and BL independent?",
+      "options": [
+        {"id": "a", "text": "No — P(C) × P(BL) = (1/4)(1/2) = 1/8, which does not equal P(C and BL) = 1/4."},
+        {"id": "b", "text": "Yes — knowing a card is black doesn't change anything about its suit."},
+        {"id": "c", "text": "Yes — C is a subset of BL, and whenever one event contains the other, the two are independent."},
+        {"id": "d", "text": "No — C and BL can't be independent, since a card can be both a club and black at the same time."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Suppose P(A | B) = P(A). What single word describes the relationship between events A and B?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Two cards are drawn from a standard 52-card deck, one after another, without putting the first one back. Let H1 = \"the first card is a heart\" and H2 = \"the second card is a heart.\" Are H1 and H2 independent? Answer yes or no, and give one reason."
+    }
+  ]
+}

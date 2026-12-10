@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.25rem; }
+    dfn { font-style: normal; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    .box { background: var(--accent-soft); border-radius: 6px; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.95rem; }
+    .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); padding: 0.6rem 1rem; margin: 0.75rem 0; font-size: 0.92rem; }
+    figure { margin: 1.25rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); margin-top: 0.4rem; }
+    a { color: var(--accent); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; builds on lesson 0001-context-and-memory</div>
+  <h1>Context and memory, at a glance</h1>
+
+  <h2>The core terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><dfn>context window</dfn></td><td>Everything one model call can see: system prompt + conversation so far + tool definitions + tool results. Reset to empty for a new session.</td></tr>
+    <tr><td><dfn>token</dfn></td><td>The unit the window is measured in; roughly ¾ of a word. Every token in the window is billed.</td></tr>
+    <tr><td><dfn>context rot</dfn></td><td>Accuracy and recall degrade as the window fills, even before the hard limit is hit.</td></tr>
+    <tr><td><dfn>session</dfn></td><td>One continuous run of the agent loop. Within it, the context keeps accumulating.</td></tr>
+    <tr><td><dfn>notes / memory</dfn></td><td>Small, specific facts saved to a file or record outside the window, read back in on demand.</td></tr>
+    <tr><td><dfn>chunk</dfn></td><td>One small piece (e.g. a paragraph) of a larger document, stored separately so it can be searched and loaded on its own.</td></tr>
+    <tr><td><dfn>embedding</dfn></td><td>A list of numbers representing a chunk's meaning, used to find the chunks closest to a question.</td></tr>
+    <tr><td><dfn>retrieval / RAG</dfn></td><td>Search a document's chunks for the ones closest to the question, and load only those into context.</td></tr>
+  </table>
+
+  <h2>What survives, and how</h2>
+  <figure>
+    <svg viewBox="0 0 640 170" role="img" aria-labelledby="cs-fig-title">
+      <title id="cs-fig-title">Within a session the context grows; between sessions it resets to empty unless something is loaded back in from notes or retrieval</title>
+      <g font-family="system-ui, sans-serif" font-size="13" fill="currentColor">
+        <rect x="20" y="20" width="260" height="50" rx="6" fill="var(--accent-soft)" stroke="none"/>
+        <text x="150" y="40" text-anchor="middle">Within one session</text>
+        <text x="150" y="58" text-anchor="middle" font-size="11" fill="var(--muted)">context keeps accumulating (the loop)</text>
+
+        <rect x="20" y="95" width="260" height="60" rx="6" style="stroke: var(--warn)" fill="none" stroke-width="1.5"/>
+        <text x="150" y="120" text-anchor="middle">New session</text>
+        <text x="150" y="138" text-anchor="middle" font-size="11" fill="var(--muted)">starts empty by default</text>
+
+        <rect x="360" y="60" width="260" height="60" rx="6" style="stroke: var(--ok)" fill="none" stroke-width="1.5"/>
+        <text x="490" y="85" text-anchor="middle">Notes + retrieval</text>
+        <text x="490" y="103" text-anchor="middle" font-size="11" fill="var(--muted)">loaded back in on demand</text>
+      </g>
+      <defs>
+        <marker id="cs-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+        </marker>
+      </defs>
+      <path d="M280,125 L350,100" stroke="currentColor" stroke-width="1.5" fill="none" marker-end="url(#cs-arrow)" style="stroke: var(--ok)"/>
+    </svg>
+    <figcaption>The window itself never carries anything forward. "Memory" is always a saved store, read back in.</figcaption>
+  </figure>
+
+  <h2>Which pattern to reach for</h2>
+  <table>
+    <tr><th>The fact is...</th><th>Use</th></tr>
+    <tr><td>Small, specific, already known (a student's status, a booking)</td><td>Notes / memory: save it, read the row back directly.</td></tr>
+    <tr><td>Buried somewhere in a large, mostly-static document (a manual)</td><td>Retrieval: chunk it, embed it, search, load only the matching chunk.</td></tr>
+  </table>
+
+  <div class="warn"><strong>Mix-up to avoid:</strong> a bigger context window is not more memory. It only changes how much one call can see; it says nothing about next session.</div>
+
+  <div class="box">Primary source: <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>. Mechanics: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude Docs, "Context windows"</a>. File-based memory: <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Claude Docs, "Memory tool"</a>.</div>
+</main>
+</body>
+</html>

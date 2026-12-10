@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches two designs for the part of the assistant that answers \"what's the kerf width on the laser cutter?\" from the machine manuals. Design A: the code always calls search_manuals, then always calls format_citation on whatever comes back, and returns the combined text; the model's only job is to write the final sentence from that text. Design B: the model is given search_manuals and format_citation as tools and decides for itself, step by step, whether to call either one, in what order, and when it has enough to answer. Which design is an agent, and what makes it one?",
+      "options": [
+        {"id": "a", "text": "Design B, because the model decides at each step whether to act and when to stop, instead of the code following one path fixed in advance"},
+        {"id": "b", "text": "Design B, because it is the only one of the two that actually calls a tool such as search_manuals"},
+        {"id": "c", "text": "Design A, because it follows one path every time, and following a fixed path is what defines an agent"},
+        {"id": "d", "text": "Both designs, because each one ends with the model writing the final answer in its own words"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking step works like this: look up the requested date on the calendar; if it is open, reserve it and confirm; if it is not, read back the three next open slots. Every run follows the same two branches, and the sponsor wants to keep model calls to a minimum. Should this step be a fixed workflow or an agent, and why?",
+      "options": [
+        {"id": "a", "text": "An agent, because a step that calls a language model should always be built as an agent, so it can improve the more it runs"},
+        {"id": "b", "text": "A fixed workflow, because a workflow never calls a language model, and this step does not need one"},
+        {"id": "c", "text": "A fixed workflow, because the two branches are fully known in advance, so letting the model choose the next step adds cost and new ways to fail without adding flexibility this step needs"},
+        {"id": "d", "text": "An agent, because agents get bookings right more often than workflows do, and getting a booking right matters"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"Can I run my aluminum bracket on the CNC router, and what do I need first?\" Answering well might mean checking the student's training record, searching the manual for aluminum-specific limits, and sometimes asking the student a follow-up question, in an order and number of steps that depends on what comes back each time. Which approach fits this step better, and why?",
+      "options": [
+        {"id": "a", "text": "A fixed workflow, because every question about safety should take the same fixed, carefully checked path, with no room for the model to decide anything"},
+        {"id": "b", "text": "An agent, because the right steps and how many of them are needed depend on what each check returns, so the model needs to be the one deciding what to do next"},
+        {"id": "c", "text": "An agent, because this step calls more than one tool, and calling a tool is what makes something an agent"},
+        {"id": "d", "text": "A fixed workflow, because it is cheaper, and cost is the only thing that should decide the design"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In your own words, what does it mean for the model to \"own the control flow\" of a step, as opposed to the code owning it? Answer in one or two sentences, using the booking or manual-search example if it helps."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your model budget is small, and a teammate says, \"just make every part of the assistant an agent, since it's more flexible, so it can only help us.\" What is the strongest reason to push back on that, given the budget?",
+      "options": [
+        {"id": "a", "text": "Nothing to push back on: an agent is strictly better than a workflow at every task, so flexibility is never a downside"},
+        {"id": "b", "text": "Agents cannot call tools that a workflow could call, so some of the assistant's steps would stop working"},
+        {"id": "c", "text": "Workflows are obsolete now that agents exist, so there is no real choice left to make"},
+        {"id": "d", "text": "Agentic control costs more: each step the model decides for itself is a separate model call, so giving every part that freedom raises token cost and latency even where the steps never actually vary"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The assistant has one more rule to build: always refuse a booking request placed less than one hour before the requested start time, no exceptions. Would you build this as a fixed workflow or an agent? Give the one-sentence reason that follows from who needs to own the control flow."
+    }
+  ]
+}

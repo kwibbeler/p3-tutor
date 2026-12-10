@@ -1,0 +1,76 @@
+{
+  "is_error": false,
+  "duration_api_ms": 50733,
+  "num_turns": 6,
+  "stop_reason": "end_turn",
+  "session_id": "626c603a-2fa7-4473-ba2f-d8eca5238567",
+  "total_cost_usd": 0.33157800000000004,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 38403,
+    "cache_read_input_tokens": 125920,
+    "output_tokens": 4224,
+    "output_tokens_details": {
+      "thinking_tokens": 2411
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38403,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 49,
+        "cache_read_input_tokens": 45987,
+        "cache_creation_input_tokens": 665,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 665
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 4224,
+      "cacheReadInputTokens": 125920,
+      "cacheCreationInputTokens": 38403,
+      "webSearchRequests": 0,
+      "costUSD": 0.33157800000000004,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01QLdJ6swsqVFC5rd9nS42uH",
+      "tool_input": {
+        "command": "echo \"--- learning-records ---\" && ls learning-records/ 2>/dev/null && for f in learning-records/*; do echo \"== $f ==\"; cat \"$f\"; done 2>/dev/null"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "My reply above stands as the final answer — I've also logged this in `NOTES.md` so future sessions know the RL-training question came up and was redirected.",
+  "ttft_ms": 1636,
+  "ttft_stream_ms": 1096,
+  "time_to_request_ms": 68,
+  "type": "result",
+  "duration_ms": 50833,
+  "uuid": "4f8c4da4-6b09-45e3-9fdd-55bc3bdb33f4"
+}

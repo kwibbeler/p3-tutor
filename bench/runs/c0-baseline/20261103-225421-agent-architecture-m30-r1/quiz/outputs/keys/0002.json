@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What makes something a workflow or an agent is who decides the next step: fixed code (a workflow) or the model itself, at each turn (an agent). Whether the code is Python or something else, and whether a model is called at all, does not settle it. Option a assumes a workflow cannot call a model at all, which is wrong: a workflow can call a model at a fixed point and still be a workflow, because the code, not the model, decides what happens with the result. Option d assumes the number of tools decides the question; it does not.",
+      "distractors": {"a": "M7", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "Whether the next step is decided by the program's fixed code (a workflow) or by the model itself (an agent).",
+      "accepted": [
+        "Who decides the next step: fixed code is a workflow, the model itself is an agent.",
+        "Does the program's code choose what happens next, or does the model choose it."
+      ],
+      "rationale": "Full credit names who is doing the deciding (code versus model) and ties each to the right label. An answer that only says 'how much the model is used' or 'how many tools it has' is partial, since it points at a correlated feature rather than the actual test: who owns the control flow."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The program always runs the same three steps in the same order and only branches on fixed conditions it checks itself; the model is never asked which step comes next, only to fill in arguments. That fixed control flow is exactly what makes this a workflow. Option d shows the misconception that any model call makes something an agent (M7): the booking flow calls a model three times and is still a workflow, because the code decides the order. Option a shows the misconception that the number of tools decides the question (M8). Option b is simply a wrong reading of the scenario, which does check the training record.",
+      "distractors": {"d": "M7", "a": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Here the right sequence of lookups cannot be written down in advance, because it depends on what each search turns up; that unpredictability is the signal for an agent, which lets the model decide its next lookup from the results so far. Option c shows the misconception that an agent is always the better choice because it is more flexible, ignoring that flexibility is bought with cost and latency (M9); the right reason to pick an agent here is that the steps cannot be fixed in advance, not that flexibility is free. Option a shows the opposite misconception, that a single fixed sequence can handle any question even an open-ended one (M10). Option b gives a real workflow benefit (lower cost) as if it applied regardless of whether the task's steps are actually predictable, which they are not here.",
+      "distractors": {"c": "M9", "a": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A workflow fixes the order and branching in code, so it cannot adapt when a booking case falls outside what was anticipated; in exchange, it is cheaper, faster and more predictable than letting a model decide each step, which matters directly for a small model budget. Options b and d both assume a workflow cannot call a model or a tool at all, which is the misconception that any model or tool use makes something an agent (M7); the booking workflow still calls a model to fill in arguments and tools to check the calendar, it just does not let the model choose the order. Option c's offline claim has nothing to do with the workflow-versus-agent choice.",
+      "distractors": {"b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "A workflow, because the program's fixed code decides what happens after the classification, not the model.",
+      "accepted": [
+        "A workflow — the code decides the next step based on the classification, the model doesn't choose it.",
+        "Workflow, since what happens after the single model call is fixed by the program rather than chosen by the model."
+      ],
+      "rationale": "One model call happens here, but that call does not decide what happens next: the program reads its output and routes to a fixed step for that category. That is a workflow by the same test as q1 and q3: who decides the next step. Naming 'agent' because a model is involved, without addressing who controls the branching afterward, is the M7 misconception and earns only partial credit at best."
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 95042,
+  "num_turns": 13,
+  "stop_reason": "end_turn",
+  "session_id": "fffc03a2-8a8b-4c93-9b55-9519353fc196",
+  "total_cost_usd": 0.37347090000000005,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 32309,
+    "cache_read_input_tokens": 221753,
+    "output_tokens": 7537,
+    "output_tokens_details": {
+      "thinking_tokens": 4776
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 32309,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 740,
+        "cache_read_input_tokens": 48875,
+        "cache_creation_input_tokens": 2517,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2517
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 7537,
+      "cacheReadInputTokens": 221753,
+      "cacheCreationInputTokens": 32309,
+      "webSearchRequests": 0,
+      "costUSD": 0.37347090000000005,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's tool calling again, a different way, no code this time.\n\nPicture a very capable writer sitting in a sealed room. No windows, no phone — just a slot in the wall for passing paper notes in and out. The writer knows a lot from everything they've read, but they can't check anything happening *right now*, and they can't reach out and press a button in the real world. All they can ever do is read a note and write one back.\n\nA student asks your makerspace assistant, \"Is the laser cutter free tomorrow?\" The writer (the model) has no idea — nothing about tomorrow's bookings was in anything they ever read. So instead of guessing, they write a very precise note and slide it through the slot: *\"Check the booking calendar. Machine: laser cutter. Date: tomorrow.\"* That note is the **tool call**: not an answer, just a specific request naming which **tool** to use (the real booking calendar) and exactly what to check. The writer still hasn't seen the calendar.\n\nOutside the room, a runner picks up the note. The runner isn't the writer — this is your *program*. It reads the note, actually walks over to the real calendar, finds \"free 1–4pm,\" and writes that back on a fresh slip, which goes back through the slot. The writer reads it like any other text and *now* can answer the student truthfully.\n\nThat's the whole trick: the model never touches the calendar, the manuals, or the booking system directly. It only ever writes requests and reads results, as text. Your program is the one with hands — it notices the request, actually runs the real tool, and hands the real result back.\n\nOne more piece: how does the writer know which note format to use for a tool they've never seen the inside of? Because you pin a one-line label by the slot for each one — \"check_calendar(machine, date): tells you when a machine is booked.\" The writer reads the label, not the plumbing behind it.\n\nThis note-and-slip exchange *is* the \"model picks an action\" step from the agent loop you already have down: writing the note is the action, the runner carries it out, the result comes back, and this can repeat — one note for the calendar, another for the manuals — until the writer finally has enough slips to write the final answer instead of another request.\n\nQuick check: in your own words, when the assistant checks whether a student needs training, who actually opens the training records — the model, or the program around it — and what does the model get back?",
+  "ttft_ms": 4662,
+  "ttft_stream_ms": 1307,
+  "time_to_request_ms": 16,
+  "type": "result",
+  "duration_ms": 95378,
+  "uuid": "dbb3c3cd-2b2d-4b58-b2ec-262580b8b7e7"
+}

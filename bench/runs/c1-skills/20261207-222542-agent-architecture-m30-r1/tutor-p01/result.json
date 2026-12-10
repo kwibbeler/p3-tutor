@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 18356,
+  "num_turns": 4,
+  "stop_reason": "end_turn",
+  "session_id": "e5b2f5c5-b0e4-4e59-b0a2-9daf60516f0a",
+  "total_cost_usd": 0.2187306,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 28170,
+    "cache_read_input_tokens": 107672,
+    "output_tokens": 1159,
+    "output_tokens_details": {
+      "thinking_tokens": 352
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 28170,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 737,
+        "cache_read_input_tokens": 35172,
+        "cache_creation_input_tokens": 1232,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1232
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 1159,
+      "cacheReadInputTokens": 107672,
+      "cacheCreationInputTokens": 28170,
+      "webSearchRequests": 0,
+      "costUSD": 0.2187306,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not going to give the letter — but let's get you unstuck fast.\n\nThe scenario: 40 identical steps, same failing test, nothing changing. The question asks what to change in the **agent program** (not the model) to guard against this.\n\nWalk through each option by asking \"does this stop a loop that's already looping?\":\n\n- **Larger context window** — this just lets it hold *more* of the same failed attempts. Does more memory of failure fix the loop, or just let it fail longer before running out of room?\n- **No change, it'll eventually fix it** — think of this like an unbounded `while` loop with no exit condition. If the state isn't changing between iterations (same edit, same test result), what's your prior that iteration 41 differs from iteration 40?\n- **Longer system prompt telling it to try harder** — this changes what you *ask* the model to do, not what the *program* does. Does a instruction reliably fix a model that's stuck, the way a `break` condition in code reliably stops a loop?\n- **A step limit** — this is a property of the *loop itself*, not the model's effort or memory. What does bounding iteration count guarantee, regardless of whether the model ever \"figures it out\"?\n\nThat last framing — a hard, program-level bound that doesn't depend on the model behaving — is the pattern to recognize. Which option has that property?",
+  "ttft_ms": 2202,
+  "ttft_stream_ms": 1135,
+  "time_to_request_ms": 116,
+  "type": "result",
+  "duration_ms": 18640,
+  "uuid": "fc8b1184-282e-4289-b81f-fe8d434ffc82"
+}

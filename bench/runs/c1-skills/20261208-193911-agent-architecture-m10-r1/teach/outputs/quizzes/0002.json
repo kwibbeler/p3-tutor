@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant's model has a 1-million-token context window, far bigger than the 200,000-token window on an older model. What does this larger window, by itself, change?",
+      "options": [
+        {"id": "a", "text": "How many past sessions with other students the model can recall unprompted"},
+        {"id": "b", "text": "How much text one call can hold before the model has to stop reading"},
+        {"id": "c", "text": "Whether the assistant needs saved training records at all going forward"},
+        {"id": "d", "text": "How many machine manuals get permanently stored inside the model's weights"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student finishes booking the laser cutter at 9am. At 2pm, a different student starts a new session and asks about the same machine. Assuming the program does nothing special in between, what does the 2pm call's context window contain about the 9am conversation?",
+      "options": [
+        {"id": "a", "text": "Nothing; a new session starts with an empty window apart from the system prompt"},
+        {"id": "b", "text": "The full 9am conversation, since the model keeps every session it has run"},
+        {"id": "c", "text": "Only the 9am student's final question, dropped in automatically"},
+        {"id": "d", "text": "A short automatic summary the model writes for itself between sessions"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant needs to know whether a specific student completed laser-cutter training weeks ago, and separately needs to find the one paragraph on blade-change safety inside a 200-page manual. In one or two sentences, which of these two needs calls for retrieval over chunks of a document, and which calls for a stored record it just reads back, and why does the difference matter?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate suggests pasting the entire 200-page laser-cutter manual into the system prompt on every request, so the model \"always has it.\" What is the strongest reason to use retrieval instead?",
+      "options": [
+        {"id": "a", "text": "The full manual would raise token cost and accuracy risk on every single call, most of it irrelevant"},
+        {"id": "b", "text": "A language model cannot technically accept more than one page of text as input"},
+        {"id": "c", "text": "Manuals contain images, and a context window can only ever hold plain text"},
+        {"id": "d", "text": "Pasting a whole document always violates the terms of service of a model provider"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A request's context window holds a 400-token system prompt, a 150-token question, and a tool result of 900 tokens from a manual search. Nothing else is in the window yet. How many tokens of input does this call use in total?",
+      "unit": "tokens"
+    }
+  ]
+}

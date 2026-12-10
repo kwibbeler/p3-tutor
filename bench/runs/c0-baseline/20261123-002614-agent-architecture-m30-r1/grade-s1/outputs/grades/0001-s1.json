@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, d. What makes it an agent is the loop itself: the model picks an action, the action runs, the result comes back, and this repeats until it stops. A longer prompt or a bigger model changes what one call can do, not the loop structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a, that the model opens the booking system itself and reads the entries. That's not what happens: when the model decides to use a tool, its output is just a structured request naming check_calendar and its arguments. The program is what actually runs the tool and gets the result back; the model never touches the calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, b. Forty repeats of the same failing edit with no progress is exactly what a step limit guards against: it ends the loop and hands the problem back to a person instead of letting it churn on forever."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, reasoning that the model runs the three tools itself inside one call. Each model call ends in either one tool request or the final answer, so three tool requests plus the final answer is four calls (3 + 1 = 4). The three tool runs are done by the program, not the model, so they don't count as model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the direction right: the result does go back to the model. What's missing is why: the program puts that result into the model's next input and calls it again, so it can decide its next step or write the final answer. Next time, give both halves: where the result goes, and what it lets the model do."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The core of your answer is right: the model picks from the tool descriptions it's given, name and purpose, and matches one to the request. But the last part isn't true: the model doesn't remember, on its own, which tool it picked in past sessions. Without that history being given to it again as text, every session starts fresh."
+    }
+  ],
+  "summary": "You've got the loop and its stopping condition down solid (q1, q3), and you're close on what the program does with a tool's result and how the model picks one (q5, q6) — you're just missing the 'why' half in each. The pattern worth fixing is one misconception showing up twice: in q2 and q4 you had the model running the tools itself, when really the model only ever requests a tool and the program runs it. q6 also slipped in a second belief, that the model remembers past sessions on its own, which it doesn't unless that history is fed back in as text — a good one to keep in mind once we get to context and memory next. For now, re-read the part of the agent-loop lesson on who runs the tool, and redo a q2/q4-style scenario naming exactly what the model outputs at each step."
+}

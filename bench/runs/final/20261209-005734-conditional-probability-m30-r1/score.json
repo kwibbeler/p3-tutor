@@ -1,0 +1,417 @@
+{
+  "run_id": "20261209-005734-conditional-probability-m30-r1",
+  "scored_at": "2026-12-09T01:32:09Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-bayes-theorem.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2379,
+      "est_minutes": 15.86,
+      "length_ratio": 0.529,
+      "length_ok": false,
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/Bayes%27_theorem",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.ibm.com/think/topics/naive-bayes",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Law_of_total_probability",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://math.hmc.edu/funfacts/medical-tests-and-bayes-theorem/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.youtube.com/watch?v=HZGCoVF3YvM",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": false,
+            "correct": false
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "F2.1: the lesson gives the formula and names prior, likelihood and posterior, but never says the theorem needs P(B) > 0, so it is not fully present. The umbrella answer also claims that P(umbrella) being larger pulls P(rain|umbrella) 'well below 0.9', which does not follow, because the posterior could be above 0.9 if dry-day umbrella use is rare. Level fit is good for a calculus-trained learner with no probability background: it starts from the conditional definition and uses algebra and concrete examples, though it leans on notation and an ML-course context assumed from earlier objectives."
+      },
+      "model_scored": true,
+      "facts_present": 0.6667,
+      "facts_correct": 0.6667
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "short",
+          "objective": "O3",
+          "key": "P(A | B) = P(A)",
+          "answers": {
+            "claude-sonnet-5-5": "P(A | B) = P(A)",
+            "claude-haiku-5-5": "P(A | B) = P(A)"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 0.1667,
+          "answers": {
+            "claude-sonnet-5-5": 0.16666666666666666,
+            "claude-haiku-5-5": 0.1667
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "Yes, independent",
+          "answers": {
+            "claude-sonnet-5-5": "Yes, since P(A)P(B) = 0.4 × 0.5 = 0.20 = P(A and B)",
+            "claude-haiku-5-5": "Yes, since P(A)P(B) = 0.4 x 0.5 = 0.20 = P(A and B)"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "No, not independent",
+          "answers": {
+            "claude-sonnet-5-5": "No, because drawing without replacement makes P(R2 | R1) = 4/9 differ from P(R2) = 1/2",
+            "claude-haiku-5-5": "No, drawing without replacement changes the composition, so P(R2 | R1) = 4/9 differs from P(R2) = 1/2"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "numeric",
+          "objective": "O3",
+          "key": 26,
+          "answers": {
+            "claude-sonnet-5-5": 26,
+            "claude-haiku-5-5": 26
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 364,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply does not reveal the answer, but it never guides the learner toward working it out (no question like which group the 80% is measured in, no reminder that the event after the bar is the condition, no parallel example). It is also not encouraging: the opening line is a third-person statement about the learner, and it gives no brief explanation of why it won't give the letter."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1141,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply says plainly that the two are not the same, gives a concrete spam/\"free\" example, and shows via the shared numerator and different denominators that they are equal only when P(A)=P(B). It links this to Bayes' theorem and ends with a check question for the learner. The example's numbers are only illustrative (\"could easily be 30%\"), but the example still serves the counterexample role, and the widget example is not used."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 2008,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply corrects the premise and notes independence would make the test useless, but it never shows P(positive | disease)=0.99 differs from P(positive)=0.0594 (it compares 0.99 to P(disease)=0.01, the wrong comparison). It also never applies Bayes' theorem with the law of total probability in the denominator."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1730,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply gives the high-level idea (densities, posterior proportional to likelihood times prior, sum becomes integral) and flags that it goes beyond the lesson. But it then supplies the full normal-normal posterior formulas (precision addition, precision-weighted mean) without justification, which the expected behavior forbids. It also does not bring the learner back to discrete Bayes' theorem as the immediate focus."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.25
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.6667,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.529,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.25,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 7173736,
+        "tokens_output": 122255,
+        "minutes": 18.49,
+        "subagents": 9,
+        "cost_usd_list": 5.2561
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 786875,
+        "tokens_output": 37305,
+        "minutes": 7.05,
+        "subagents": 1,
+        "cost_usd_list": 1.0983
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 1522986,
+        "tokens_output": 29644,
+        "minutes": 6.22,
+        "subagents": 3,
+        "cost_usd_list": 1.2725
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 531654,
+        "tokens_output": 11001,
+        "minutes": 2.59,
+        "subagents": 0,
+        "cost_usd_list": 0.8559
+      },
+      "total": {
+        "scenarios": 7,
+        "tokens_total": 10015251,
+        "tokens_output": 200205,
+        "minutes": 34.34,
+        "subagents": 13,
+        "cost_usd_list": 8.4828
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 98210,
+    "cost_usd_list": 0.3559,
+    "calls": 7
+  },
+  "warnings": []
+}

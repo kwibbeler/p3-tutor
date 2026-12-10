@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in your agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student tells your makerspace assistant on Monday that they prefer left-handed scissors. On Wednesday, in a brand-new chat, do they need to mention this again, and why?",
+      "options": [
+        {"id": "a", "text": "No, because the model remembers everything it has ever been told, across every student and every session"},
+        {"id": "b", "text": "No, as long as the program saved that preference somewhere outside the model on Monday and loads it into Wednesday's context"},
+        {"id": "c", "text": "Yes, because only retraining the model could make it recall preferences from a previous, separate chat"},
+        {"id": "d", "text": "No, because Wednesday's session automatically inherits Monday's entire conversation without the program doing anything"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A teammate proposes letting the CNC toolpath design agent keep all 25 of its past turns in the prompt for every future call, arguing this is strictly better than compacting the history because it gives the model \"more information to work with, with no downside.\" What's the flaw in that argument?",
+      "options": [
+        {"id": "a", "text": "There is no flaw; more information in context can only help the model, never hurt it"},
+        {"id": "b", "text": "There is no flaw, but only because token usage has no cost on any current provider's pricing"},
+        {"id": "c", "text": "It ignores that the full history is billed again on every call and that recall tends to degrade as the context fills, so more information carries a real cost and reliability tradeoff"},
+        {"id": "d", "text": "The only flaw is that 25 turns will exceed the hard context-window limit, causing the next call to fail outright"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The program behind your assistant finishes a multi-step task in one chat session, and that session ends. In one or two sentences, what has to happen for a brand-new session, started later, to know anything about what that finished task accomplished?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant needs to (a) track which students currently have a 3D-printer filament spool checked out, updated every time a spool is returned, and (b) answer a question about the exact chemical hazard rating listed for a specific resin, buried in an 80-page safety data sheet. Which pairing correctly matches each need to its better-fit memory tool?",
+      "options": [
+        {"id": "a", "text": "(a) retrieval over indexed records; (b) retrieval over chunks of the indexed safety data sheet"},
+        {"id": "b", "text": "(a) retrieval over indexed records; (b) a running summary note of the hazard ratings"},
+        {"id": "c", "text": "(a) a structured record the program writes and reloads; (b) a running summary note of the hazard ratings"},
+        {"id": "d", "text": "(a) a structured record the program writes and reloads; (b) retrieval over chunks of the indexed safety data sheet"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Suppose each turn in a conversation adds exactly 400 new tokens, and the program resends the full history on every call with nothing compacted or retrieved selectively. By the end of the 6th turn, how many total input tokens have been billed across all 6 calls combined?",
+      "unit": "tokens"
+    }
+  ]
+}

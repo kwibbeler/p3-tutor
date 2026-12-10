@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the next step",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The agent loop you already know has the model choosing, at each turn, which tool to call next, until it writes a final answer. What would your team have to change about that loop to turn it into a workflow instead of an agent for that same task?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team writes code for the manual-lookup step that always runs the same two steps, in the same order, for every request: first call search_manuals, then call check_training_record. A teammate says, \"That's still an agent, because it calls tools.\" What is the best reason your teammate is wrong?",
+      "options": [
+        {"id": "a", "text": "Calling tools doesn't decide this; the sequence was written into the code before any request arrived, instead of the model choosing it at each step"},
+        {"id": "b", "text": "It calls only two tools here, and a system only counts as an agent once it calls three or more tools"},
+        {"id": "c", "text": "A workflow like this one never calls a language model at all, so no model is making any decision"},
+        {"id": "d", "text": "Tools can only be called by an agent; a fixed workflow is not able to call a tool itself"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks your assistant: 'I want to use the CNC router — what do I still need to do?' To answer, the assistant has to read the router's manual, which lists several safety modules in free text that differs machine to machine, decide which of them this student's training record shows they've already completed, and explain in plain terms what's left. Would you build this as a workflow or an agent? Give one reason tied to who has to make that judgment."
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "The booking step in your assistant always does the same two things in the same order for every request: call check_calendar, then call book_slot if the slot is free. Besides the fact that the order never changes, and setting cost aside (that's a separate question), give one more reason a fixed workflow is the better engineering choice here than letting the model decide freely at each step."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your code calls check_calendar, then an if-statement your team wrote decides what happens next: call book_slot if the slot is free, or call suggest_alternative_times if it isn't. The model is never asked which of these two tools to call. Is this a workflow or an agent, and why?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Picture two designs for the manual-lookup part of your assistant. Design A: the model gets a search_manuals tool and decides for itself how many times to search and when it has read enough to answer. Design B: the code always searches exactly once with the student's question, then calls the model once to write an answer from what came back. A teammate argues Design A is strictly better, since it will never settle for too little information. Given your sponsor's small model budget, name one reason Design B might still be the better choice for most of your assistant's manual questions."
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.05rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); text-transform: uppercase; letter-spacing: 0.04em; color: var(--accent); }
+    p.sub { color: var(--muted); margin: 0 0 1.5rem; font-family: var(--sans); font-size: 0.9rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.5rem 0 1.25rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .term { margin: 0 0 0.9rem; }
+    .term dt { font-weight: 600; }
+    .term dd { margin: 0.15rem 0 0; color: var(--text); }
+    .decision { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 0.75rem 0; }
+    .decision p { margin: 0.3rem 0; }
+    .decision strong { color: var(--accent); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+      html { font-size: 11pt; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">Quick reference for lesson 0001 (objective O3). One page; print it or keep it open while you design the makerspace assistant.</p>
+
+  <h2>What is in one model call</h2>
+  <table>
+    <thead><tr><th>Part</th><th>What it is</th></tr></thead>
+    <tbody>
+      <tr><td>System prompt</td><td>your instructions to the assistant, sent every call</td></tr>
+      <tr><td>Tool definitions</td><td>names, purposes, and parameters of the tools it can request</td></tr>
+      <tr><td>Conversation so far</td><td>every earlier message and tool result in this run, resent in full</td></tr>
+      <tr><td>Output</td><td>the model's reply for this call: text, or a tool request</td></tr>
+    </tbody>
+  </table>
+  <p class="sub">Measured in tokens; every model has a hard cap (its context window). Bigger is not automatically better: more tokens can mean worse recall, a pattern called context rot.</p>
+
+  <h2>Three boundaries, what crosses them</h2>
+  <table>
+    <thead><tr><th>Boundary</th><th>What persists by default</th><th>How to carry something across anyway</th></tr></thead>
+    <tbody>
+      <tr><td>Within one model call</td><td>everything sent in that call's input</td><td>&mdash; (nothing to carry; it is all already there)</td></tr>
+      <tr><td>Within one run (the agent loop)</td><td>nothing automatically; the program resends the whole growing history each step</td><td>compaction: summarize older turns and continue from the summary</td></tr>
+      <tr><td>Between sessions</td><td>nothing; a new session starts from the system prompt alone</td><td>retrieval (for reference text) or notes (for specific saved facts)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Retrieval or notes? A decision guide</h2>
+  <div class="decision">
+    <p><strong>Ask: is this a large, mostly static body of reference text, found by searching its content?</strong></p>
+    <p>Yes &rarr; <strong>retrieval.</strong> Index it once; at question time, search for and inject only the relevant chunk. Example: a machine manual, a safety sheet, a policy document.</p>
+  </div>
+  <div class="decision">
+    <p><strong>Ask: is this a small, specific fact tied to one identity, that must be checked by key and needs to survive across sessions?</strong></p>
+    <p>Yes &rarr; <strong>a note.</strong> Write it to a store your program controls; read it back in by key (student ID, machine ID) exactly when needed. Example: a student's training status, equipment status.</p>
+  </div>
+  <div class="decision">
+    <p><strong>Neither?</strong> It probably just belongs in this run's ordinary context: the question itself, or a tool result from earlier in the same run.</p>
+  </div>
+
+  <h2>Key terms</h2>
+  <dl>
+    <div class="term"><dt>Context window</dt><dd>all the text a model can reference for one call, including its own output; a working memory for that call, not a long-term memory.</dd></div>
+    <div class="term"><dt>Token</dt><dd>the unit context is measured in; roughly three quarters of a word on average in English. Every model has a fixed token cap per call.</dd></div>
+    <div class="term"><dt>Stateless call</dt><dd>a model call that carries no memory of any earlier call by itself; whatever matters must be resent in this call's input.</dd></div>
+    <div class="term"><dt>Context rot</dt><dd>accuracy and recall degrading as a call's context fills with tokens, even when the window has technically not overflowed.</dd></div>
+    <div class="term"><dt>Compaction</dt><dd>summarizing a growing run's history and continuing from the summary, instead of letting the context keep growing unchecked.</dd></div>
+    <div class="term"><dt>Retrieval</dt><dd>searching an external, indexed store of reference text and injecting only the relevant piece into the current call, just in time.</dd></div>
+    <div class="term"><dt>Notes</dt><dd>small, specific facts written to a persisted store outside the context window and read back in by key; survives across sessions on purpose.</dd></div>
+  </dl>
+
+  <footer>From lesson 0001, &ldquo;Context and memory: what your agent actually sees.&rdquo; Primary source: <em>Effective context engineering for AI agents</em> (Anthropic).</footer>
+</main>
+</body>
+</html>

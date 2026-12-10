@@ -1,0 +1,3 @@
+# Review log
+
+- Quiz 0002 (O4, workflows vs. agents): 1 pass, 7 findings (0 difficulty, 0 coverage, 3 wording, 4 writing quality) — acted on 6 (reworded q2's options c/d to remove an ambiguous phrase and an unverifiable premise, varied repeated closing instructions on q1/q3/q4/q5, varied the "always"-framing across q2-q4, added a sentence to the key's q2 rationale addressing option d), overruled 1 (kept q3's "or something else" scaffolding as a deliberate first-exposure hint on O4, per the reviewer's own note that no fix was required). No second pass: the edits were wording clarifications, not content changes.

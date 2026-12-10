@@ -1,0 +1,7 @@
+# Notes
+
+The learner is comfortable with algebra, calculus, and differential equations, and knows basic probability from high school: sample spaces, P(A) as a fraction of equally likely outcomes, complements, and P(A or B). From the first session (O1), they can now read and write conditional notation, state the definition P(A | B) = P(A and B) / P(B), and compute a conditional probability when the numbers are given directly, as they did correctly on quiz 0001 q2.
+
+They have not yet seen Bayes' theorem, the law of total probability, or the definition of independence. They get stuck translating word problems: they sometimes put the condition on the wrong side of the bar (M1, quiz 0001 q1), they write the notation but leave out the value (q3), and when a conditional probability is given they apply it to the whole population instead of only the group it is conditioned on (q5). They also seem to think of "independent" as meaning "can't happen together," which will matter for O3 (M2).
+
+They asked ahead of the current sequence about Bayes' theorem for continuous random variables (normal prior + normal likelihood), motivated by the ML course this mission is for. They haven't yet had discrete Bayes' theorem, so this was answered as an above-level question: given the general idea honestly, flagged the gap, and pointed back to discrete Bayes (next) and densities as prerequisites before this is covered properly.

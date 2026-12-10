@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "A workflow's control flow is fixed by the code before it ever runs; an agent's control flow is chosen by the model at each step, from the tools and context it has in that moment. Option b reverses which side is pre-coded and which is model-directed. Option c assumes that touching a tool always means the model is in charge of the sequence, which is only true of an agent — a workflow can call the same tool at a point the code fixes, so 'a tool gets called' does not by itself tell you who is deciding; treating any system that touches a model or its tools as agentic is a recurring mix-up (M7). Option d denies the model ever directs anything, which holds for a workflow but not for an agent.",
+      "distractors": {"c": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "What makes this an agent is that the model itself is choosing, at runtime, which tool to call and when it is finished — the control flow lives in the model's choices, not in code written in advance. Calling search_manuals first (a) and tool descriptions existing in advance (b) are true of workflows too, so neither tells you which this is; a workflow can have tools and descriptions and still keep the code in charge of the order. Simply involving a language model (d) does not make something an agent either; that is the same mix-up as in q1, treating any system that touches a model as agentic (M7).",
+      "distractors": {"d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "A fixed workflow, because the task decomposes cleanly into the same three steps in the same order every time, so a predictable, pre-coded sequence is simpler, cheaper and more consistent than paying for a model to re-decide an order that never changes.",
+      "accepted": [
+        "A workflow — the steps and their order never change, so there is nothing for a model to decide at runtime.",
+        "Workflow, since it is always the same three steps in the same order; a fixed sequence is more predictable and cheaper than an agent here."
+      ],
+      "rationale": "Full credit names both the test (steps and order are fixed in advance, so the task decomposes cleanly) and the payoff (predictability, consistency, lower cost than letting a model choose a known order). An answer that picks agent, or picks workflow only because 'it's simple' without naming the fixed order, is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "When the steps and their order are already known, an agent still spends a model call at each step asking the model to choose what it would do anyway; a workflow's code already knows the next step and skips that call. This is the latency-and-cost half of the tradeoff, distinct from the predictability argument in q3. Options a and c frame the choice as being about how many models are used or how big they are, rather than about who decides the next step — treating workflow-vs-agent as a question of model capability instead of control flow (M8). Option d claims a reliability guarantee that neither architecture actually gives.",
+      "distractors": {"a": "M8", "c": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Here, whether another lookup is needed at all, and which one, depends on what the first lookup returns, so the sequence cannot be written into the code ahead of time — the model has to judge it step by step, which is exactly what an agent is for. Options a and c assume away the branching the stem describes. Option b reaches for 'use one architecture everywhere' instead of judging this particular piece on what it needs, which is the misconception that a system must be built the same way throughout rather than choosing per piece (M9).",
+      "distractors": {"b": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "Can this piece's steps, and their order, be fixed in advance because the task decomposes cleanly? If so, build it as a workflow for predictability and lower cost; if the steps or their order depend on something only known at runtime, give the model control as an agent.",
+      "accepted": [
+        "Whether the steps and their order are known and fixed ahead of time (workflow) or depend on what happens at runtime, which only the model can judge in the moment (agent).",
+        "Does this part always need the same steps in the same order? If yes, workflow; if it depends on the situation, agent."
+      ],
+      "rationale": "Full credit names what the choice actually turns on: whether the sequence can be pinned down in advance. An answer that just asserts 'workflows are simpler' or 'agents are smarter' without naming that test is partial, and an answer that says every part of the assistant should be built one way regardless of the piece shows the same misconception as q5 (M9)."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. What makes it an agent is exactly that loop: the model picks an action, the action runs, the result comes back. A longer prompt or a bigger context window only change what one call can do, not that structure."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a), as if the model opened the booking system and read the entries itself. That's the easy mental shortcut: it feels like the model 'just does the lookup.' It doesn't; the model's output is a structured request naming check_calendar and its arguments, nothing more. The program is what actually runs the tool and hands the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. 40 steps repeating the same failing edit, with all of it still in context, is exactly when a step limit earns its keep: it ends the loop and reports back instead of burning more of your model budget on repetition."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the model running all three tools itself in one call: the same belief as q2, that the model executes tools rather than just requesting them. Each model call ends in either one tool request or the final answer, so three tool requests plus the final answer is four separate calls. The three tool runs in between are done by the program, and don't count as model calls - which matters directly for your budget, since calls are usually what you're billed for."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the result does go back to the model. But you stopped at 'what' and left out 'why' - it goes into the model's next input specifically so the model can use it to decide its next step or write the final answer. Without that second half, it sounds like the result just disappears into the model with no purpose."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "First half is right: the model picks from the tool descriptions it's given - name and what each one does - nothing more. The second half isn't: the model doesn't carry memory of past sessions on its own. That's the same misconception as q1's option (b), automatic memory of earlier conversations. Any memory across sessions has to be built by the program and fed back in; the model doesn't retain it by itself."
+    }
+  ],
+  "summary": "- Solid: the loop itself and why a step limit matters (q1, q3).\n- Not solid, one idea, two misses (q2, q4): the model only requests a tool, it never runs it. The program runs it.\n- q6: same error from a different angle - the model doesn't remember past sessions on its own; that's the program's job too.\n- q5: mechanism right, reason missing. On a 'what and why' item, write both halves.\n- Next step: before context and memory (your next topic), get comfortable stating what the model does versus what the program does, for any step in the loop."
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct — d. An agent is defined by that loop: the model picks an action, the program runs it, and the result feeds back in. That structural change is what makes it an agent, not a longer prompt or a bigger context window."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct — c. The moment the model decides to use check_calendar, all it outputs is a structured request naming the tool and its arguments. The program is what actually runs it and gets the calendar data back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked c: leave it running and it will eventually fix the bug. That's tempting because more steps usually means more progress, but here all 40 steps are still in context and nothing is changing, so more of the same won't break the repetition. The real safeguard is a step limit that stops the loop and hands the problem back to a person — a bigger context window or a stronger instruction wouldn't fix a loop that's stuck, not under-resourced."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The number is right — 4 — and your count (three tool calls, then the final answer) is exactly the reasoning the key wants. One word to fix: you wrote the model 'runs' each tool itself. It doesn't — it only requests the tool; the program is what actually runs check_calendar, search_manuals and check_training_record and hands the result back for the next call. Swap 'run' for 'request' and the explanation is complete."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and the group-chat analogy is a good one. The result gets added to the model's next input, so on its next turn it has that result in front of it and can decide what to do next or write the final answer."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. The name is part of the picture, but the model actually relies on the whole description it's given for each tool — name, what it does, and its parameters — and matches that against the request. A name alone can mislead if it doesn't say what the tool does, so think of it as reading a short spec, not just a label."
+    }
+  ],
+  "summary": "You've got the loop itself solid, and you now show the two things last session's record flagged as unchecked: that the program (not the model) runs each tool, and that every step — including the final answer — is a separate model call. The one thing to tighten is language: 'runs' crept in for what should be 'requests' in q4, and in q3 you leaned on the belief that a stuck loop will fix itself given enough time, which is the real risk with open-ended agents. Next step: re-read the makerspace bug scenario in q3 and write one sentence on why a step limit is the fix, not a bigger model or a longer prompt."
+}

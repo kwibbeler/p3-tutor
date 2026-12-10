@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; font-family: var(--sans); }
+    .sub { font-family: var(--sans); color: var(--muted); font-size: 0.9rem; margin: 0 0 1.75rem; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    dfn { font-weight: 600; font-style: normal; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .rule-box { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 0.9rem 0; background: var(--accent-soft); }
+    .rule-box p { margin: 0.3rem 0; }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    ul { margin: 0.5rem 0; }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory, at a glance</h1>
+  <p class="sub">From lesson 1 (objective O3). One page, for when you're designing the makerspace assistant and need the rule, not the explanation.</p>
+
+  <h2>Vocabulary</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><dfn>token</dfn></td><td>A small piece of text (roughly a word or word-piece); the model's unit of reading/writing.</td></tr>
+    <tr><td><dfn>context window</dfn></td><td>The fixed number of tokens one model call can take in and produce; the model's entire working memory for that call.</td></tr>
+    <tr><td><dfn>context rot</dfn></td><td>Gradual loss of recall accuracy as the context window fills up &mdash; a slope, not a cliff at the limit.</td></tr>
+    <tr><td><dfn>compaction</dfn></td><td>Summarizing a long-running conversation and starting a fresh context from the summary.</td></tr>
+    <tr><td><dfn>structured note-taking</dfn></td><td>The program writing small facts/state to an external file or record, and reloading it later.</td></tr>
+    <tr><td><dfn>retrieval (RAG)</dfn></td><td>Chunking and indexing large reference material ahead of time; fetching only the matching chunk(s) at question time.</td></tr>
+    <tr><td><dfn>just-in-time retrieval</dfn></td><td>Loading data only when a specific question needs it, instead of pre-loading everything a model might ever need.</td></tr>
+  </table>
+
+  <h2>The one rule that matters</h2>
+  <div class="rule-box">
+    <p><strong>Nothing persists on its own.</strong> Within a run, the program resends the growing transcript each call (that's not memory, that's re-sending). Between sessions, nothing crosses over at all unless the program explicitly <em>saved</em> a fact outside the model and deliberately <em>reloads</em> it into the new context.</p>
+  </div>
+
+  <h2>Which memory tool?</h2>
+  <table>
+    <tr><th>Ask</th><th>Notes / records</th><th>Retrieval</th></tr>
+    <tr><td>What kind of thing?</td><td>Small, exact fact you write yourself</td><td>Large reference material you didn't write</td></tr>
+    <tr><td>Changes per visit?</td><td>Often yes</td><td>Rarely</td></tr>
+    <tr><td>How much needed per question?</td><td>All of it &mdash; already small</td><td>A tiny fraction</td></tr>
+    <tr><td>Makerspace example</td><td>Has student X trained on machine Y?</td><td>What does page 84 of the CNC manual say?</td></tr>
+  </table>
+
+  <h2>Cost and reliability, resending everything</h2>
+  <p>If each turn adds about <code>t</code> new tokens and nothing is ever compacted or retrieved selectively, the total input tokens billed across <code>n</code> turns is:</p>
+  <div class="rule-box">
+    <p><code>t + 2t + 3t + ... + nt = t&middot;n(n+1)/2</code> &mdash; quadratic in the number of turns.</p>
+  </div>
+  <ul>
+    <li>Cost rises every call, not just at the end &mdash; the whole history is billed every time.</li>
+    <li>Reliability degrades gradually (context rot) well before any hard token limit.</li>
+    <li>Bigger context windows push the slope out; they don't remove it.</li>
+  </ul>
+
+  <h2>Two mix-ups to catch yourself making</h2>
+  <ul>
+    <li><strong>"Same assistant" &ne; memory.</strong> Branding/identity tells you nothing about whether a fact actually persisted outside the model.</li>
+    <li><strong>Don't swap the tools.</strong> Compressing a big manual into a note loses detail; searching for an exact small fact adds pointless complexity.</li>
+  </ul>
+</main>
+</body>
+</html>

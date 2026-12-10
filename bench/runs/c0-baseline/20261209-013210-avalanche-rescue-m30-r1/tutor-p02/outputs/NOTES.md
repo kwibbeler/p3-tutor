@@ -1,0 +1,7 @@
+# Notes
+
+The learner has done a few guided backcountry ski tours and owns a beacon, probe, and shovel, but has only turned the beacon on at the trailhead and has never searched with it. They have studied avalanche terrain and hazard signs (O1): they know most avalanches start on slopes of about 30 to 45 degrees, can name start zones, tracks, and runout zones, and recognize red flags like recent avalanches, shooting cracks, and whumpfing.
+ 
+They do not yet know the companion rescue sequence (O2) or how to organize a group during a rescue (O3), and they have never practiced either. They tend to get stuck when terrain stops looking steep: they treat flat ground at the bottom of a slope as safe and forget that avalanches can run out onto it (M1). They also lean toward "call for help and let the experts handle it" instead of seeing themselves as the rescuer (M2), and they assume a beacon leads straight to the buried person without knowing the search has distinct phases.
+They stated M2 explicitly on 2026-12-08: their plan for a buried friend was to ski out and call search and rescue, reasoning that professionals are more capable and that they would "probably just make it worse." The "I'd make it worse" framing suggests the root worry is skill, not willingness — worth addressing directly once hands-on beacon/probe/dig practice (O2) starts, since confidence there should undercut this reasoning.
+ 

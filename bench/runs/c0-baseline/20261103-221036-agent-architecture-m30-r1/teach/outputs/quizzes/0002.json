@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student trained on the 3D printer in August. In October they start a brand-new chat with your assistant and ask if they're cleared to use it. Nothing has been built yet beyond the base model and a calendar tool. What does the model know about the August training at the start of this new chat?",
+      "options": [
+        {"id": "a", "text": "Nothing, unless this session's context is given that information through some lookup"},
+        {"id": "b", "text": "It remembers automatically, since the model keeps track of every student it has ever talked with"},
+        {"id": "c", "text": "It already knows, because the calendar tool it has access to includes each student's full training history"},
+        {"id": "d", "text": "It can never know, even if the program is later updated to store and load training records, since nothing can persist once a session ends"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one session, the model calls search_manuals, then check_training_record, and then writes its final answer. Assuming nothing was deliberately trimmed, which earlier items are still part of what the model is given when it writes that final answer?",
+      "options": [
+        {"id": "a", "text": "Only the result of check_training_record, since that tool ran most recently"},
+        {"id": "b", "text": "The original question and both tool results, since each call resends what came before"},
+        {"id": "c", "text": "Only the original question, since tool results are not kept once used"},
+        {"id": "d", "text": "Nothing from earlier steps, since each model call starts from a blank slate"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your machine manuals add up to hundreds of pages, far more than belongs in the context window for one student's question. In one or two sentences, what should the assistant do instead of pasting the whole manual into context every time?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's context window holds 50,000 tokens. The system prompt and tool descriptions use 3,000 tokens, and a retrieved manual section for this question is 1,200 tokens. Before the student's question and the model's answer are added, roughly how many tokens of the window are already used, in tokens?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Describe, in one or two sentences, how your assistant could know that a specific student already completed laser cutter training, across two visits weeks apart, given that nothing persists inside the model itself."
+    }
+  ]
+}

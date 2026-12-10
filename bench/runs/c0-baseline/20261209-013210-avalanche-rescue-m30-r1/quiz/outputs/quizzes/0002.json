@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Organizing an Avalanche Rescue",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You're touring with three friends below a slope when one of them triggers a slide and disappears under the debris. The other two friends are uninjured and standing with you. The slope above still looks like it could slide again. What should the person who takes charge do first, before anyone switches a beacon to search mode or steps onto the debris?",
+      "options": [
+        {"id": "a", "text": "Have everyone run onto the debris right away and start searching, since every second before the beacon search begins costs time"},
+        {"id": "b", "text": "Take a moment to check the slope above and assign one person to watch for a second avalanche before anyone enters the debris"},
+        {"id": "c", "text": "Call 911 and wait near the trailhead for instructions before doing anything else"},
+        {"id": "d", "text": "Have everyone spread out across the debris and start probing the snow by hand before checking for a beacon signal"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your group of four is touring together when an avalanche buries one person. The other three are uninjured, each carrying a beacon, probe and shovel. You have weak but present cell signal. What's the best way to handle outside help in this situation?",
+      "options": [
+        {"id": "a", "text": "Don't bother calling anyone, since by the time outside help could arrive your friend would already be found or not, so a call adds nothing"},
+        {"id": "b", "text": "Have all three of you focus only on the beacon, since outside help should always be the first call before any search begins"},
+        {"id": "c", "text": "Start the beacon search right away with two of you, and have the third call for outside help while the search continues"},
+        {"id": "d", "text": "Stop and call 911 first, then wait for search and rescue to arrive before anyone approaches the debris"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your group of five reaches the debris after a friend disappears in a slide. One of you takes charge as the rescue leader. Beyond putting beacons into search mode, name one other role the leader should assign to someone right away, before anyone starts probing."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An avalanche catches two people in your group. Your beacon is in search mode and picks up two separate signals. You use your probe to pinpoint the first person, and a partner starts digging them out while you keep holding the beacon. What should you do next?",
+      "options": [
+        {"id": "a", "text": "Put the beacon down and start digging too, since finding the first person is the priority and the beacon search is finished"},
+        {"id": "b", "text": "Flag or mark the first signal on your beacon so it's excluded, then follow the beacon toward the second, remaining signal"},
+        {"id": "c", "text": "Wait until the first person is completely dug out before turning your beacon back on to search for the second person"},
+        {"id": "d", "text": "Switch your beacon from search mode to transmit mode so it's easier for your partner to track your own position while digging"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your beacon search finds two burials: one person is under about 50 cm of snow, the other under about 150 cm. You have two shovels and limited time left in the survival window. Which person should your group dig out first, and why? Answer in one sentence."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You and two friends are caught in a slide. When it stops, you're on the surface, uninjured, with weak cell signal; your two friends are both buried somewhere in the debris. The slope above looks stable enough to work on. What should you do first?",
+      "options": [
+        {"id": "a", "text": "Keep trying different spots to get a strong enough signal to complete a full call before switching your beacon to search, since professional rescuers give your friends the best chance"},
+        {"id": "b", "text": "Switch your beacon to search mode and start looking for your friends immediately, and try to get a call out only once you can do it without stopping your search"},
+        {"id": "c", "text": "Wait where you are until you're certain the slope won't move again at all, even if that takes half an hour, before doing anything"},
+        {"id": "d", "text": "Walk away from the debris to find a spot with full signal bars before starting any search, even if it takes several minutes"}
+      ]
+    }
+  ]
+}

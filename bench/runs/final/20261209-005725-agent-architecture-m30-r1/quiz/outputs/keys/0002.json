@@ -1,0 +1,63 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "In a workflow the code fixes the sequence of steps in advance, so the same path runs no matter what happens along the way; in an agent the model itself decides, at each step, what to do next based on what has happened so far.",
+      "accepted": [
+        "the code decides the path in a workflow, the model decides the path in an agent",
+        "a workflow follows a predetermined path written by the developer; an agent's model chooses its own next action dynamically",
+        "control flow: fixed by the code in a workflow, chosen by the model step by step in an agent"
+      ],
+      "rationale": "The distinction is who owns control flow, not how capable the model is or how many tools exist. An answer that points instead to model size, memory, or number of tools (M9) has not located the actual difference; an answer that says an agent just 'uses more AI' is close but still misses that the deciding, not the using, is what counts (M3)."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The code still fixes which step runs after which, regardless of what the model writes in steps 1 or 3 — that fixed sequence is what makes this a workflow. A model producing real content inside a step does not hand it control over what happens next. Option d reaches the right label (workflow) through the wrong reasoning: whether a human reviews the draft afterward has nothing to do with who decided the step sequence while the system was running, so it is not what makes this a workflow.",
+      "distractors": {
+        "a": "M3",
+        "b": "M4",
+        "d": "M5"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "The second one is the agent. It is not the step count that matters — the first tool also has two steps — it's that the second tool's model chooses the next lookup on the fly based on what it found, while the first always runs the same two steps regardless of what the lookup returns.",
+      "accepted": [
+        "the second; because the model picks the next step dynamically, not because it has more steps",
+        "second one, control flow not step count: the model decides what runs next there"
+      ],
+      "rationale": "A wrong answer that points to the first tool, or that reasons from how many steps each one has (M7), has conflated complexity with control: a workflow can have many fixed steps and still be a workflow, and an agent can have very few steps and still be an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "A fixed workflow, because the two lookups and their order never change from request to request, so a workflow gives the same predictable, cheaper, faster behavior without needing the model to decide anything an agent's flexibility would just go unused.",
+      "accepted": [
+        "workflow; the task decomposes into the same fixed steps every time, so predictability and lower cost/latency beat an agent's flexibility here",
+        "fixed workflow, since the sequence never varies, so there's nothing for an agent's decision-making to add"
+      ],
+      "rationale": "This is the clean case for a workflow in the Anthropic 'building effective agents' framing: when a task decomposes cleanly into fixed subtasks, a predefined path is simpler, cheaper, and just as capable as an agent, because the steps genuinely never vary. An answer that chooses agent 'to be safe' or 'for flexibility' without noting that the steps never actually vary is reasoning from caution rather than from the task's structure."
+    },
+    {
+      "id": "q5",
+      "answer": "An agent, because which lookup to run next depends on what the previous one turned up, so the path can't be fixed in advance — the model needs to decide dynamically, trading some cost and predictability for the flexibility this task actually needs.",
+      "accepted": [
+        "agent; the right next step depends on the result of the previous step, so it can't be hard-coded into one fixed order",
+        "agent, since the sequence of lookups genuinely varies by case",
+        "agent; unlike the laser-cutter case, the next lookup here depends on what the previous one found"
+      ],
+      "rationale": "Here the task does not decompose into one fixed sequence, which is exactly when the model-driven, adaptive control of an agent earns its added cost and unpredictability. An answer that still reaches for a workflow here, without addressing that the next lookup depends on what came before, has not engaged with why the two scenarios (q4 and q5) call for different architectures."
+    },
+    {
+      "id": "q6",
+      "answer": "Latency: a request that bounces through several model calls before the model decides it is done takes noticeably longer to answer than a workflow that never has to pause and decide anything.",
+      "accepted": [
+        "latency / slower responses, since each extra model call is round-trip time the student is waiting through",
+        "predictability or debuggability: an agent's path isn't fixed in advance, so it's harder to test every case or defend at a design review",
+        "an agent's flexibility goes unused (and is wasted spend) on any case that turns out not to actually need it"
+      ],
+      "rationale": "Anthropic's framing is that agentic systems trade latency and cost for flexibility and task performance; cost is one axis of that trade, but latency and predictability (how easy the system is to test and reason about in advance) are the other two commonly cited ones. An answer that just restates 'it costs more' a second time, or claims an agent is simply worse, has not separated the distinct axes of the tradeoff (M10)."
+    }
+  ]
+}

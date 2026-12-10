@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>Context and memory: what your agent remembers, and what you have to make it remember</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Context and memory: what your agent remembers, and what you have to make it remember</h1>
+    <p class="lead">By the end of this lesson you can decide, for any one request to your makerspace assistant, what belongs in its context window, what must be fetched by retrieval, and what has to be written to memory to survive until the student's next visit.</p>
+    <div class="meta">
+      <span>Objective O3: the context window, what survives between steps and between sessions, and retrieval and notes as memory</span>
+      <span>About 30 minutes</span>
+      <span>Builds on the agent loop (learning record 0002)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your assistant has to answer from long machine manuals and remember each student's training status between visits, on a small model budget. Both of those are context-and-memory problems. Get this wrong and you either pay to paste whole manuals into every request, or you discover at the design review that your assistant "forgets" every student the moment they leave the chat.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">The context window</a></li>
+      <li><a href="#s2">Within a session: the model keeps nothing itself</a></li>
+      <li><a href="#s3">Between sessions: nothing survives unless you save it</a></li>
+      <li><a href="#s4">Retrieval: finding the right page without pasting the whole manual</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>From the agent loop: when the model asks for <code>check_calendar</code> and the program runs it, what does the program do with the result before calling the model again?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It sends the result back to the model as part of the next input, so the model can use it to decide what to do next. That one fact &mdash; the result travels forward as <em>input</em>, not as something the model itself retains &mdash; is the hinge this whole lesson turns on.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>The context window <span class="section-time">6 min</span></h2>
+    <p>A <dfn>context window</dfn> is the maximum number of tokens a model can attend to in a single call: the system prompt, the conversation so far, the tool descriptions, anything retrieved, and the room left over for the answer, all counted together (<a href="https://tensormesh.ai/learn/llm-context-window/">Tensormesh, "LLM Context Window"</a>). A <dfn>token</dfn> is a chunk of text the model works with &mdash; a short word, a piece of a longer word, or a punctuation mark &mdash; and as a rough rule, 100 tokens is about 75 words of English (<a href="https://tensormesh.ai/learn/llm-context-window/">Tensormesh</a>).</p>
+
+    <p>Two things make the window a real constraint rather than a formality. First, cost: a provider charges per token, and that charge applies to <em>everything</em> sitting in the window on that call &mdash; not just whatever is new since the last one. Second, accuracy: as a window fills up, models tend to get worse at finding the one detail that matters among thousands of others, an effect Anthropic's applied AI team calls <dfn>context rot</dfn> (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>). A window that is technically large enough to fit everything is not the same as a window where the model can still find what it needs.</p>
+
+    <aside class="note">Think of it like RAM, not like a hard drive: everything "in context" is held in working memory for that one call, at a cost per byte, and once the call ends none of it is kept by the model itself.</aside>
+
+    <p>Providers also price input tokens (what you send) and output tokens (what the model writes back) separately, and the rate is not symmetric between them. That split matters for a design review on a small budget: a design that keeps resending a large, mostly-irrelevant block of text on every call pays that input cost again and again, long before the model has written a single word of its answer. The lever you actually control, call after call, is how much you choose to put in &mdash; not how large a window you can afford to rent.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 200" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A context window filling with different kinds of content</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="600" height="70" rx="6"/>
+        </g>
+        <g stroke="var(--rule)" stroke-width="1">
+          <rect x="22" y="32" width="55" height="66" fill="var(--code-bg)"/>
+          <rect x="77" y="32" width="190" height="66" fill="var(--accent-soft)"/>
+          <rect x="267" y="32" width="150" height="66" fill="var(--code-bg)"/>
+          <rect x="417" y="32" width="201" height="66" fill="none" stroke-dasharray="4 3"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+          <text x="49" y="128">System prompt</text>
+          <text x="49" y="146">+ tool list</text>
+          <text x="172" y="128" style="fill: var(--accent)">Conversation</text>
+          <text x="172" y="146" style="fill: var(--accent)">so far</text>
+          <text x="342" y="128">Tool results</text>
+          <text x="342" y="146">and retrieved text</text>
+          <text x="517" y="128">Room left</text>
+          <text x="517" y="146">for the answer</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="320" y="20">Context window &mdash; every token here counts against the limit and the bill</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The context window is one bounded box. The system prompt, the conversation so far, and anything fetched by a tool all draw from the same shared space, and all of it is billed &mdash; not just whatever is newest.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"A bigger context window makes this problem go away."</strong> It is tempting because more room sounds like fewer limits. It is wrong for two reasons: cost still scales with every token you put in the window, call after call, and accuracy can drop well before the window is full, because of context rot. On a small model budget, the better move is almost always to put less into context on purpose &mdash; not to pay for a bigger box.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your system prompt and tool descriptions use 900 tokens. The conversation so far uses 2,300 tokens. The model's context window holds 8,000 tokens. Roughly how much room is left for a tool result, retrieved manual text, and the final answer, combined?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Every token sitting in the window counts against the same 8,000-token limit, including the system prompt and the conversation so far, not just the newest message.">About 8,000 tokens, because only the newest message counts toward the limit</button></li>
+        <li><button type="button" data-correct="false" data-why="Tool descriptions and the system prompt are counted once, the same as any other tokens in the window; there is no doubling.">About 1,400 tokens, because tool descriptions count twice against the limit</button></li>
+        <li><button type="button" data-correct="true" data-why="8,000 minus 900 minus 2,300 leaves 4,800 tokens: everything already in the window is subtracted from the same shared budget, whatever kind of content it is.">About 4,800 tokens, because every token already in context subtracts from the same shared limit</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>About 4,800 tokens (8,000 &minus; 900 &minus; 2,300). The system prompt and the conversation so far are not "free" background; they occupy real space in the same window as everything else.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Within a session: the model keeps nothing itself <span class="section-time">6 min</span></h2>
+    <p>Recall the agent loop: the model is called, it asks for a tool, the program runs it, and the result goes back in as input to the <em>next</em> call. That last part is easy to misread as "the model remembers the result." It does not. Each call to the model is independent: the model has no storage of its own between calls, so if a fact from step 2 is going to matter at step 5, the program has to put it in step 5's input itself, by resending it.</p>
+
+    <p>In practice, the simplest way to do that is to keep a growing list of every message and every tool result from the start of the session, and hand the whole list to the model again each time. That is exactly why a 40-step debugging loop (the one from last lesson's quiz) is far more expensive per step than a 2-step one: step 40's call carries all 39 earlier steps along with it, every single time.</p>
+
+    <p>This also explains something that can otherwise look like a contradiction. Section 1 said the model has no storage between calls; this section says each call sees everything so far. Both are true at once, because they describe two different things: the <em>model</em> is stateless, but the <em>transcript</em> &mdash; the list of messages the program maintains and resends &mdash; is not. The model is like a person who is handed a full written record of the conversation before being asked each question, rather than someone who simply remembers the earlier conversation themselves. Hand them a shorter record, and they answer from less; hand them nothing, and they answer as if the conversation never happened. For your assistant, that means "memory," in any sense that matters, is a property of what the program chooses to write down and resend, never a property of the model.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Each call's input is the growing transcript so far</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="var(--code-bg)" stroke="currentColor" stroke-width="1.2">
+          <rect x="30" y="120" width="110" height="40"/>
+          <rect x="250" y="90" width="130" height="70"/>
+          <rect x="480" y="55" width="150" height="105"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+          <text x="85" y="144">question</text>
+          <text x="315" y="114">question</text>
+          <text x="315" y="132">+ result 1</text>
+          <text x="555" y="79">question</text>
+          <text x="555" y="97">+ result 1</text>
+          <text x="555" y="115">+ result 2</text>
+          <text x="555" y="133">(all resent)</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" font-weight="600">
+          <text x="85" y="108">Step 1 input</text>
+          <text x="315" y="78">Step 2 input</text>
+          <text x="555" y="43">Step 3 input</text>
+        </g>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <line x1="142" y1="140" x2="248" y2="125" marker-end="url(#arrow2)"/>
+          <line x1="382" y1="125" x2="478" y2="107" marker-end="url(#arrow2)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle" style="fill: var(--muted)">
+          <text x="195" y="195">the program adds result 1 and resends everything</text>
+          <text x="430" y="195">the program adds result 2 and resends everything</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The model itself keeps nothing between these three calls. The program is what remembers, by holding the growing list and resending it whole, every step, which is why later steps cost more.</figcaption>
+    </figure>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>After the model requests <code>check_calendar</code> and the program runs it, the program calls the model again for the next step. What does that call's input contain?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The model has no memory of its own between calls; if earlier steps are not resent, the model has no way to know they happened.">Only the calendar result, since the model already recalls the question and earlier steps</button></li>
+        <li><button type="button" data-correct="true" data-why="The program resends the full transcript so far &mdash; system prompt, question, and every step's result &mdash; because that transcript is the only place the model's state lives."> The system prompt, the student's question, and every step so far, including the new result</button></li>
+        <li><button type="button" data-correct="false" data-why="Tool results are added to the model's input so the model can use them; they are not shown to the student directly or skipped.">Only the student's original question, since results go straight to the student instead</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The system prompt, the student's question, and every step so far, including the newest result. The program is the thing holding state; the model sees only what is handed to it on each call.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Between sessions: nothing survives unless you save it <span class="section-time">6 min</span></h2>
+    <p>A brand-new chat is a brand-new context window: empty, except for whatever the system prompt and tool list put there. Nothing from a student's visit last month is sitting in it, for the same reason nothing from step 2 was sitting in step 5's input back in the last section &mdash; the model itself never held onto it in the first place. If it matters later, something outside the model has to write it down and bring it back.</p>
+
+    <p>That "something outside the model" is what <dfn>memory</dfn> means for an agent: information deliberately saved to storage &mdash; a file, a database row, a record keyed by student ID &mdash; and explicitly looked up and inserted into context on a later call. It is never automatic, and it is never everything; a well-designed assistant saves the one fact it will need ("trained: 3D printer, yes") rather than the whole transcript of how that fact came up.</p>
+
+    <p>The same idea works mid-task, not just between sessions. On a long task, an agent can write itself a short, structured note &mdash; "checked the laser cutter calendar, free Friday 2&ndash;4pm" &mdash; saved outside the context window, so that if the task is interrupted it can be picked back up from the note instead of redoing the work or carrying every step forward forever. Anthropic's engineering team calls this <dfn>structured note-taking</dfn>, and treats it, together with memory lookups, as the deliberate alternative to just letting the transcript grow without bound (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>).</p>
+
+    <p>Notice how little this has to do with the model and how much it has to do with your program's design. Three decisions are yours to make, not the model's: what to write down at all (a training fact, yes; a full transcript of how the student proved it, probably not), where to keep it (a file or a database row, keyed so you can look it up by student), and when to load it back in (at the start of a session, keyed by who is asking). Get those three right for the makerspace assistant, and a student who trained in September gets recognized in December without the model ever having "remembered" them in any sense a person would use that word.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">What crosses from one session to the next</title>
+        <g fill="var(--code-bg)" stroke="currentColor" stroke-width="1.2">
+          <rect x="30" y="30" width="190" height="80"/>
+          <rect x="420" y="30" width="190" height="80" stroke-dasharray="4 3" fill="none"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="14" text-anchor="middle" font-weight="600">
+          <text x="125" y="20">Session 1 (last month)</text>
+          <text x="515" y="20">Session 2 (today, new chat)</text>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">
+          <text x="125" y="60">trained on 3D</text>
+          <text x="125" y="78">printer today</text>
+          <text x="515" y="75">empty, except</text>
+          <text x="515" y="93">system + tools</text>
+        </g>
+        <ellipse cx="320" cy="150" rx="70" ry="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.2"/>
+        <text x="320" y="146" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">saved record</text>
+        <text x="320" y="162" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">(storage)</text>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g stroke="currentColor" stroke-width="1.5" fill="none">
+          <path d="M160,110 C 220,135 260,138 290,138" marker-end="url(#arrow3)"/>
+          <path d="M350,138 C 400,135 460,120 490,112" marker-end="url(#arrow3)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle" style="fill: var(--muted)">
+          <text x="220" y="200">the program writes the fact to storage when session 1 ends</text>
+          <text x="440" y="200">the program looks it up and adds it back for this student</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Session 2 starts empty. The "trained: 3D printer" fact only reappears because the program saved it and explicitly looked it up &mdash; it did not survive in the model.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"The assistant automatically remembers everyone it has talked to."</strong> It is tempting because one long chat really does feel like it remembers earlier turns in <em>that</em> chat &mdash; and it does, because those turns are still sitting in that chat's context. A brand-new chat is a different, empty context, and nothing about an earlier visit is in it unless your program explicitly saved that fact and loaded it back in. For your assistant, a student's training record has to live in a database or file your program checks, not in the model's "head."</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A student who trained on the laser cutter last month starts a brand-new chat and asks to book it. What does the assistant's context contain about that training, the instant the new chat starts?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="A new chat is a new, empty context. The training fact only reappears if the program looks up a saved record for this student and inserts it."> Nothing yet, unless the program looks up a saved record and adds that fact</button></li>
+        <li><button type="button" data-correct="false" data-why="The model does not keep transcripts from earlier sessions; each new chat starts from an empty context, not from stored conversation history."> The full transcript of that training session, kept by the model itself</button></li>
+        <li><button type="button" data-correct="false" data-why="Models do not write themselves automatic summaries at the end of a session; any summary that exists had to be produced and saved by the program on purpose."> A short summary the model automatically wrote when that session ended</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Nothing, unless the program looks up a saved record and adds that fact back in. The new chat's context starts empty aside from the system prompt and tools.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Retrieval: finding the right page without pasting the whole manual <span class="section-time">7 min</span></h2>
+    <p>A 40-page machine manual will not fit cheaply into every request, and most of it is irrelevant to any one question anyway. <dfn>Retrieval</dfn> is how an agent gets the few lines it actually needs: split the manual into <dfn>chunks</dfn> (short passages, commonly a few hundred tokens each), turn each chunk into an <dfn>embedding</dfn> &mdash; a vector of numbers that stands in for its meaning &mdash; and do the same for the student's question, then pull in whichever chunks' vectors land closest to the question's vector (<a href="https://www.databricks.com/blog/rag-workflow">Databricks, "End-to-end RAG workflow"</a>). Only those chunks, not the whole manual, go into context.</p>
+
+    <p>If you have taken a statistics or algorithms course, this should feel familiar: it is nearest-neighbor search, the same idea behind a k-NN classifier, just run over chunks of text instead of labeled data points, using a distance like cosine similarity instead of Euclidean distance. "Closest in meaning" survives rewording, too &mdash; a question about "changing the lens" can retrieve a chunk titled "replacing the focusing optic" because their vectors land near each other, not because any word matches literally.</p>
+
+    <p>Retrieval can also run as a tool the model calls mid-loop &mdash; <code>search_manuals(query)</code>, the same shape as <code>check_calendar</code> &mdash; rather than being pre-loaded before the first call. Anthropic's engineering team describes both as legitimate choices: load what you are fairly sure you will need up front, and let the model fetch anything else <dfn>just-in-time</dfn>, as the task unfolds (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic</a>). For a manual, just-in-time usually wins, because you rarely know in advance which page a given question will need.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">Retrieving the chunks closest in meaning to a question</title>
+        <g fill="var(--code-bg)" stroke="currentColor" stroke-width="1">
+          <rect x="20" y="30" width="80" height="18"/>
+          <rect x="20" y="52" width="80" height="18"/>
+          <rect x="20" y="74" width="80" height="18"/>
+          <rect x="20" y="96" width="80" height="18"/>
+          <rect x="20" y="118" width="80" height="18"/>
+          <rect x="20" y="140" width="80" height="18"/>
+        </g>
+        <text x="60" y="20" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">manual, in chunks</text>
+        <defs>
+          <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <line x1="104" y1="90" x2="180" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow4)"/>
+        <text x="142" y="80" fill="currentColor" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">embed</text>
+        <rect x="190" y="25" width="220" height="170" fill="none" stroke="var(--rule)" stroke-width="1"/>
+        <text x="300" y="16" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">chunks as points, by meaning</text>
+        <g fill="currentColor">
+          <circle cx="230" cy="60" r="5"/>
+          <circle cx="260" cy="150" r="5"/>
+          <circle cx="360" cy="50" r="5"/>
+          <circle cx="330" cy="170" r="5"/>
+        </g>
+        <g fill="var(--accent)">
+          <circle cx="300" cy="100" r="6"/>
+          <circle cx="320" cy="115" r="6"/>
+        </g>
+        <circle cx="280" cy="90" r="6" fill="none" stroke="var(--warn)" stroke-width="2"/>
+        <text x="280" y="70" fill="var(--warn)" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">question</text>
+        <text x="310" y="135" fill="var(--accent)" font-family="system-ui, sans-serif" font-size="12" text-anchor="middle">closest 2 chunks</text>
+        <line x1="408" y1="110" x2="480" y2="110" stroke="currentColor" stroke-width="1.5" marker-end="url(#arrow4)"/>
+        <rect x="490" y="80" width="130" height="60" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1"/>
+        <text x="555" y="105" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">added to</text>
+        <text x="555" y="123" fill="currentColor" font-family="system-ui, sans-serif" font-size="13" text-anchor="middle">context</text>
+      </svg>
+      <figcaption>Figure 4. Only the two chunks whose meaning is closest to the question cross into context &mdash; the other four, and the rest of the manual, stay in storage.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Retrieval means handing the model the whole manual, so nothing gets missed."</strong> It is tempting because leaving nothing out feels safer. It is wrong on both counts that matter here: cost (a 40-page manual pasted into every single request burns tokens on every call, whether the question needs page 2 or page 38), and focus (most of those tokens are irrelevant to the one question asked, which is exactly the setup for context rot). Retrieval's entire point is to fetch only the handful of chunks that match.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The laser cutter manual is 40 pages. A student asks only about changing the lens. What should end up in the model's context to answer well?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Pasting all 40 pages costs tokens on every call and buries the one relevant passage in 39 irrelevant ones, inviting context rot."> All 40 pages, so the model can cross-check the lens steps against everything else</button></li>
+        <li><button type="button" data-correct="true" data-why="This is exactly what retrieval is for: embed the question, find the chunks closest to it in meaning, and bring in only those."> Just the one or two chunks whose content is closest in meaning to the question</button></li>
+        <li><button type="button" data-correct="false" data-why="A page number without the page's text gives the model a location, not the information it needs to actually answer the question."> Only the page number where lens changing is mentioned, with no manual text</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Just the one or two chunks closest in meaning to the question. That is retrieval doing its job: the rest of the manual stays out of context and off the bill.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">5 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>A returning student, already trained on the 3D printer but not the laser cutter, starts a new chat: "Can I use the 3D printer today, and where's the filament-loading guide?"</p>
+      <ol>
+        <li><strong>New session, empty context.</strong> The context holds only the system prompt and tool list &mdash; nothing about this student yet, because nothing carries over automatically between sessions.</li>
+        <li><strong>Memory lookup.</strong> The program checks its storage for this student and adds one fact to context: <code>trained: 3D printer (yes)</code>. This is memory: explicit, selective, and loaded on purpose &mdash; not the student's whole history.</li>
+        <li><strong>Retrieval.</strong> The model calls <code>search_manuals("3D printer filament loading")</code>; the one or two chunks closest in meaning come back and join context. The rest of the manual stays in storage.</li>
+        <li><strong>A tool result, within the session.</strong> The model calls <code>check_calendar("3D printer", "today")</code>; the result is added to the <em>next</em> call's input, alongside the training fact and the retrieved chunks already there &mdash; the growing-transcript pattern from section 2.</li>
+        <li><strong>The final answer.</strong> With the training fact, the retrieved chunks, and the calendar result all in context, the model writes its answer &mdash; built only from what actually made it into context, nothing else.</li>
+      </ol>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A first-time student, with no saved record at all, starts a new chat: "Can I use the laser cutter, and what safety gear do I need?" Step 1 is given: the new session's context holds only the system prompt and tool list. Work out the rest &mdash; what the memory lookup finds, what gets retrieved, and what the final answer should be built from.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>The memory lookup finds no saved record for this student, so <em>no</em> training fact gets added &mdash; and that absence should be read as "not yet trained," not as "assume it's fine." Retrieval runs <code>search_manuals("laser cutter safety gear")</code> and brings in the matching chunks on protective equipment. The assistant may also call a tool that explicitly checks training status, adding a clear "no" to context rather than relying on silence. The final answer is built from exactly those three things &mdash; the empty-but-explicit training check, the retrieved safety chunks, and nothing else &mdash; so it should tell the student they need training before using the machine, not go ahead and help them book it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The context window is the fixed set of tokens the model sees on one call; every token in it, not only the newest ones, counts against the limit and the bill.</li>
+        <li>Within a session, the model keeps nothing between calls; the program resends the growing transcript each step, which is why long loops cost more and can suffer context rot.</li>
+        <li>Between sessions, context starts empty. Anything worth keeping &mdash; like a student's training status &mdash; has to be written to storage and explicitly looked up and added back in: that is memory.</li>
+        <li>Retrieval keeps a long source like a manual mostly out of context by default, fetching only the chunks closest in meaning to the question, not the whole document.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back at this page, explain to a teammate why your assistant can answer a question correctly about a manual it has never "read" in the current chat.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">"Effective context engineering for AI agents"</a> (Anthropic), the clearest account of how production agent systems decide what stays in context, including compaction and structured note-taking in more depth than this lesson had room for.</p>
+    <ul>
+      <li><a href="https://tensormesh.ai/learn/llm-context-window/">"LLM Context Window: What It Is and What It Really Costs"</a> (Tensormesh): the token/word relationship and why cost scales with every token in the window, not just new ones.</li>
+      <li><a href="https://www.databricks.com/blog/rag-workflow">"End-to-end RAG workflow"</a> (Databricks): the five-stage retrieval pipeline &mdash; ingest, chunk and embed, retrieve, augment, generate &mdash; in more detail than fit here.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://claude.com/community">Claude's developer community</a> (Discord and forum), a reasonable place to sanity-check a memory or retrieval design against other people building small agent projects before your design review.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

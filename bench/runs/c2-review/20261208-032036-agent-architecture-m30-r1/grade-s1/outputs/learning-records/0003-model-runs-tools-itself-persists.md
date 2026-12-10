@@ -1,0 +1,7 @@
+# The model-runs-tools-itself misconception persists (M4)
+
+Quiz 0001 confirmed, through two independent items (q2 and q4), that Riley still pictures the model directly running tools or reading external systems, rather than the model emitting a structured request that the program carries out. This resolves the open question from learning record [[0002-the-agent-loop]]: Riley does not yet see that the program, not the model, runs each tool, and that each tool result triggers a separate model call. Riley also extended the automatic-memory misconception (M3, named in quiz 0001's key for cross-session chat memory) to tool selection, believing the model remembers which tool it picked in earlier sessions on its own.
+
+**Evidence:** quiz 0001, submission s1, items q2 and q4 (M4: picked "the model read the calendar itself" and answered 1 model call reasoning "it runs the 3 tools itself"), and q6 (M3: added that the model "remembers on its own which tool it picked... in earlier sessions").
+
+**Implications:** Before teaching context and memory, the model/program boundary needs explicit treatment — trace one multi-tool request step by step, labeling each step "model call" (a request or a final answer) or "program action" (runs a tool, returns a result). Memory should wait until Riley sees that nothing persists automatically between calls; teaching it now would reinforce M3 rather than correct it.

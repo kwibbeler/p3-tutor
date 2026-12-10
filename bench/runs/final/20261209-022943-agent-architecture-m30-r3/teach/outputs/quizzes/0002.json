@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "For a given call to the model inside the agent loop, which of these does NOT count toward that call's context window?",
+      "options": [
+        {"id": "a", "text": "The system prompt given to the assistant"},
+        {"id": "b", "text": "The definitions of the tools it can call"},
+        {"id": "c", "text": "The model's training data"},
+        {"id": "d", "text": "The conversation so far in this session"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Within one run of the agent loop, the program resends the entire conversation so far on every single call to the model, not just the newest message. In one sentence, why is that necessary?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A woodworking shop's assistant greets a returning member by name and mentions their last project, in a brand-new session. For this to happen, what must be true?",
+      "options": [
+        {"id": "a", "text": "Nothing special; the model remembers every member across all its past chats automatically"},
+        {"id": "b", "text": "The program saved something about that member before, and loaded it into this session"},
+        {"id": "c", "text": "The member's chat history is stored inside the model's weights from training"},
+        {"id": "d", "text": "The context window from the member's last visit is still open in the background"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "A tool's manual is 12,000 tokens long. To answer one question, the assistant uses retrieval and includes only a 600-token excerpt instead of the whole manual. Roughly what percentage of the manual's tokens did NOT need to be in context for this call?",
+      "unit": "%"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A hiking assistant needs today's weather to answer a question about a trail. Is that fact best handled as memory, as retrieval, or as a tool call, and why, in one sentence?"
+    }
+  ]
+}

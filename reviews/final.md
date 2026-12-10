@@ -130,9 +130,9 @@ The tutor did a good job explaining the overall goal of the lesson and what each
 
 ## Test topics
 
-### TODO: your first test topic's id
+### avalanche-rescue
 
-TODO
+The final configs extra machinery (reviewers, the split skills) didn't show the gains on the shared topic, and in a couple of places it did worse while costing more. The results are c0-baseline 0.67 vs final 0.33.
 
 ### TODO: your second test topic's id
 

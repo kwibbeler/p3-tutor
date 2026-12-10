@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "Check whether the slope above the debris is still dangerous (a second release or hangfire) and pick a safe approach and escape route before anyone enters the debris, because rescuers can be caught in a second avalanche if they walk in without checking.",
+      "accepted": [
+        "check for ongoing or secondary avalanche danger above the debris before entering",
+        "scene safety: make sure the slope above isn't still going to slide",
+        "look for hangfire or further release risk and plan an escape route first"
+      ],
+      "rationale": "Entering debris that still sits below unstable snow can turn rescuers into victims, so checking for a second release or hangfire above the debris always comes before the search itself. An answer that only mentions counting the group or confirming who is missing, with no mention of checking the slope above for further danger, answers a different question than the one asked."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Survival drops sharply within the first 15 to 20 minutes, so the search starts immediately; a call for help is useful but must not delay it, and ideally one person makes the call while the rest keep searching.",
+      "distractors": {
+        "a": "M2",
+        "b": "M2",
+        "c": "M2"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": "A leader who takes charge and keeps count of the group, and a lookout who watches the slope above for further avalanche danger.",
+      "accepted": [
+        "leader/organizer and lookout for secondary hazard",
+        "someone to lead and assign jobs, and someone watching for another slide",
+        "probe operator and shovelers getting ready, plus someone watching the slope"
+      ],
+      "rationale": "With only four people and one beacon searcher, the group still needs someone directing the rescue and counting who is accounted for, and someone watching the slope above so digging can stop if the hazard grows. An answer naming only digging-related jobs (probe, shovel) without a leader or lookout misses the organizing half of the objective."
+    },
+    {
+      "id": "q4",
+      "answer": "Split into two teams, one per burial, each with its own searcher, prober and shoveler, while one person still watches the slope above for further hazard; do not have all four work one burial before starting the other.",
+      "accepted": [
+        "divide the group into two search-and-dig teams, one for each signal, plus a lookout",
+        "pair off: two people handle one burial, two handle the other, instead of everyone on one at a time"
+      ],
+      "rationale": "With two confirmed, separate burials, working them one after another costs the second victim all the time the first dig takes, so the group splits into two teams and works both at once; it still needs someone watching the slope, not just four pairs of hands digging. An answer that has the whole group finish one burial before starting the second, or that forgets the lookout, shows the group has not yet connected role-splitting to a multiple-burial situation."
+    },
+    {
+      "id": "q5",
+      "answer": "Use the beacon's mark (flag) function to suppress the signal of the person already found, then keep searching for the remaining signal; without that function, finish locating and marking the closer signal completely before searching for the second.",
+      "accepted": [
+        "mark/flag the first signal so the beacon ignores it, then search for the second",
+        "fully resolve one burial at a time, closest signal first, before starting the next"
+      ],
+      "rationale": "Multiple overlapping signals confuse a standard search unless the found victim's signal is marked out or the searcher deliberately finishes one burial before starting the next. An answer that just says 'search faster' or 'split up and search both at once' shows the learner does not yet know the mark/one-at-a-time strategy multiple burials require."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The stem specifies minor sloughing, not a second slab release, so digging continues with someone watching the slope and an escape route ready, pulling back only if the hazard actually grows; the buried partner's survival odds are already falling every minute, and a full retreat over a hazard this small costs them time the situation does not call for giving up. A full stop-and-retreat (option d) would be the right call if the slope showed signs of another slab forming, but is an overreaction to loose sloughing, and still leaves the group with no plan for when it would be safe to go back in.",
+      "distractors": {
+        "a": "M3",
+        "d": "M2"
+      }
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant runs as one long chat with the front-desk staff all day, then at midnight that chat closes and a new one opens for the next day. A staff member opens the new day's chat and asks whether yesterday's 3D printer jam ever got fixed. What does the new chat's context contain about yesterday's jam, by default?",
+      "options": [
+        {"id": "a", "text": "The full transcript of yesterday's chat about the jam, since the model keeps every chat it has had"},
+        {"id": "b", "text": "A short summary of the jam that the model wrote for itself when yesterday's chat closed"},
+        {"id": "c", "text": "Nothing at all, unless the program looked up and added something it had saved about the jam"},
+        {"id": "d", "text": "Only the last message from yesterday's chat about the jam, carried over automatically"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool descriptions use 500 tokens. By step 6 of a tool-calling loop, the accumulated conversation and tool results add 3,100 more tokens on top of that. The model's context window holds 4,000 tokens total. How many tokens of room are left for the next tool result and the final answer, combined?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A 50-step tool-calling loop costs noticeably more per step by step 50 than it did at step 2, even though each step is asking the model to do a similarly small amount of work. In one sentence, why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks \"how do I load thin vinyl\" and your retrieval system matches this to a manual chunk titled \"loading narrow adhesive film,\" even though none of the question's words appear in that title. What let retrieval make that match?",
+      "options": [
+        {"id": "a", "text": "It compares chunks and questions by the vector each one embeds to, so close meaning matches even without shared words"},
+        {"id": "b", "text": "It silently rewrites the question first, replacing each word with the exact term the manual happens to use"},
+        {"id": "c", "text": "It searches faster than keyword matching, so it can afford to check every chunk in the manual for a match"},
+        {"id": "d", "text": "It skips the chunking step entirely and searches the full, unsplit manual text for related ideas"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant needs to recognize, weeks apart, which machines a given student is already trained on. In one or two sentences, where should that fact live between visits, and when does it enter the model's context?"
+    }
+  ]
+}

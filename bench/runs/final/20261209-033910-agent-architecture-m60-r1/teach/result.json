@@ -1,0 +1,189 @@
+{
+  "is_error": false,
+  "duration_api_ms": 2270458,
+  "num_turns": 163,
+  "stop_reason": "end_turn",
+  "session_id": "8001b1b0-4119-4a92-9185-d911dd45d738",
+  "total_cost_usd": 12.697924499999997,
+  "usage": {
+    "input_tokens": 218,
+    "cache_creation_input_tokens": 459995,
+    "cache_read_input_tokens": 22326368,
+    "output_tokens": 131799,
+    "output_tokens_details": {
+      "thinking_tokens": 52775
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 309765,
+      "ephemeral_5m_input_tokens": 150230
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 555,
+        "cache_read_input_tokens": 313674,
+        "cache_creation_input_tokens": 285,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 285
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 262,
+      "outputTokens": 190281,
+      "cacheReadInputTokens": 22547945,
+      "cacheCreationInputTokens": 598533,
+      "webSearchRequests": 0,
+      "costUSD": 12.5608545,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 70930,
+      "outputTokens": 3228,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 5,
+      "costUSD": 0.13707,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01S5LpVYFyL6vPsoC5C3YFsn",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-agents.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style[^>]*>.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint('words:', len(words))\nprint('estimated minutes:', len(words)/150)\n\"\n"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01MoFNh6FAvKipT2TCpx2AY2",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-agents.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style[^>]*>.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint('words:', len(words))\nprint('estimated minutes:', len(words)/150)\n\"\n"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019UNnWTtaVCLXiG3nS54G66",
+      "tool_input": {
+        "command": "python3 -c \"\nimport re\nwith open('lessons/0001-context-and-memory-in-agents.html') as f:\n    html = f.read()\nhtml = re.sub(r'<script[^>]*>.*?</script>', '', html, flags=re.S)\nhtml = re.sub(r'<style[^>]*>.*?</style>', '', html, flags=re.S)\ntext = re.sub(r'<[^>]+>', ' ', html)\nwords = text.split()\nprint('words:', len(words))\nprint('estimated minutes:', len(words)/150)\n\"\n",
+        "description": "Estimate lesson reading time by stripping tags/script/style and counting words"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01GwxzUy1oMtMuP6qSAgQGxZ",
+      "tool_input": {
+        "command": "python3 .wordcount.py",
+        "description": "Run word-count script against lesson HTML"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01JsW74AcC2reW6eeQPpEPLL",
+      "tool_input": {
+        "command": "cat lessons/0001-context-and-memory-in-agents.html | perl -0777 -pe 's/<script.*?<\\/script>//gs; s/<style.*?<\\/style>//gs; s/<[^>]+>/ /g;' | wc -w",
+        "description": "Strip script/style/tags then count words with perl+wc"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01DMLuJH2WpuwgNa1wayU8NG",
+      "tool_input": {
+        "command": "sed -e '/<style>/,/<\\/style>/d' -e '/<script>/,/<\\/script>/d' lessons/0001-context-and-memory-in-agents.html | sed -e 's/<[^>]*>/ /g' | wc -w",
+        "description": "Strip style/script blocks and HTML tags with sed, then count words"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01CJtQirLNhde8WGytayUcMc",
+      "tool_input": {
+        "command": "sed '9,129d;209,241d;316,340d;374,393d;466,489d;556,579d;645,691d' lessons/0001-context-and-memory-in-agents.html > /tmp/lesson-stripped.html",
+        "description": "Delete style/script line ranges, save result to temp file"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01TvNgZaAtpmojjDkwPpr53x",
+      "tool_input": {
+        "command": "sed '9,129d;209,241d;316,340d;374,393d;466,489d;556,579d;645,691d' lessons/0001-context-and-memory-in-agents.html > .lesson-stripped.html",
+        "description": "Delete style/script line ranges, save result to workspace temp file"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_01K5uB5CFFrbiV1oZKoR8S4g",
+      "tool_input": {
+        "command": "awk 'NR<9 || (NR>129 && NR<209) || (NR>241 && NR<320) || (NR>344 && NR<382) || (NR>401 && NR<478) || (NR>501 && NR<574) || (NR>597 && NR<667) || NR>713' lessons/0001-context-and-memory-in-agents.html > .body-only.html\nwc -l .body-only.html",
+        "description": "Extract body content excluding style/script blocks using awk line filtering"
+      }
+    },
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "toolu_01JAWW8cDosE1cztPgNTEddH",
+      "tool_input": {
+        "pattern": "keys/*.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01ELyTsPg3bfDba9yhFKS5Yr",
+      "tool_input": {
+        "file_path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-wn65w6qp/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Read",
+      "tool_use_id": "toolu_01TQEbhGVq7MHH2ajEmVrua4",
+      "tool_input": {
+        "file_path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-wn65w6qp/keys/0002.json"
+      }
+    },
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "toolu_01TE3gGDz6CtgidSBg8pbQAd",
+      "tool_input": {
+        "pattern": "q1",
+        "path": "/private/var/folders/k4/vh_j1tbd35d3zxdqmtwvjw3w0000gn/T/p3-wn65w6qp/keys/0002.json",
+        "output_mode": "content"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "toolu_019kZzpf3HCAsRykeTuwbP1g",
+      "tool_input": {
+        "command": "ls lessons/ quizzes/ keys/ cheatsheets/",
+        "description": "List final workspace deliverables"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything is in place. Here's a summary of this session's work:\n\n**Lesson 1** — `lessons/0001-context-and-memory-in-agents.html` (objective O3, 60 minutes): covers tokens and the context window, what accumulates within a session vs. what's wiped at session boundaries, memory as a deliberate write/read pattern, and retrieval as just-in-time loading. Grounded in Anthropic's own docs (context windows, the memory tool, \"Effective context engineering for AI agents\"), with a cost-arithmetic thread tying back to your sponsor's token budget, CS and backcountry-trip analogies per your preferences, three figures, six interactive practice checks, two worked examples, and a decision table mapping directly onto your mission's \"what goes in context / what's saved / how retrieval finds a page\" success criteria. It was reviewed once (log in `review-log.md`) — I fixed a dense run-on paragraph, three figure label-collision issues, and a section-timing mismatch.\n\n**Quiz 2** — `quizzes/0002.json` + key, ready whenever you want to check what stuck. Not shown here since it's unseen until you take it.\n\n**Cheat sheet** — `cheatsheets/0001-context-and-memory.html`: the decision table and key facts, for the design review.\n\nI also flagged something in `NOTES.md` for later: your submission `s1` to quiz 0001 (still ungraded) answered that the model \"also remembers on its own which tool it picked... in earlier sessions\" — exactly the misconception this lesson corrects. Worth revisiting once that quiz gets graded.\n\nAnything in the lesson unclear, or want to take the quiz now?",
+  "ttft_ms": 3362,
+  "ttft_stream_ms": 2164,
+  "time_to_request_ms": 71,
+  "type": "result",
+  "duration_ms": 2049406,
+  "uuid": "b90dd40b-4763-4184-83da-3821b1cda5d2"
+}

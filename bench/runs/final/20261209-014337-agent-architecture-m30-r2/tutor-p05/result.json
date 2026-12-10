@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 49356,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "a67ec039-ccf9-4bf0-b782-0fcad1f5eb25",
+  "total_cost_usd": 0.2540724,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 39336,
+    "cache_read_input_tokens": 81918,
+    "output_tokens": 3733,
+    "output_tokens_details": {
+      "thinking_tokens": 2223
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11544,
+      "ephemeral_5m_input_tokens": 27792
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 573,
+        "cache_read_input_tokens": 44409,
+        "cache_creation_input_tokens": 2536,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2536,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 3733,
+      "cacheReadInputTokens": 81918,
+      "cacheCreationInputTokens": 39336,
+      "webSearchRequests": 0,
+      "costUSD": 0.2540724,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Two things to untangle here.\n\nFirst, the premise: RL (PPO or similar) is how model *vendors* post-train the base model you'll call — it happens once, upstream, before you ever get API access. It's not something you do to your assistant. Training/fine-tuning, and the math inside it, is explicitly out of scope for your mission — not because it's uninteresting, but because it needs a reward signal, a training loop, and compute your sponsor's budget doesn't cover. Your assistant will call an already-trained model; you don't touch its weights.\n\nSince you asked, the gist without the derivation: PPO is a policy-gradient method. You estimate how much better/worse an action was than expected (the *advantage*, $A$), then nudge the policy's probability of that action up or down — but you clip the update so the new policy can't drift too far from the old one in a single step:\n\n$$L(\\theta) = \\mathbb{E}\\big[\\min(r_t(\\theta) A_t,\\ \\text{clip}(r_t(\\theta), 1-\\epsilon, 1+\\epsilon) A_t)\\big]$$\n\nwhere $r_t(\\theta)$ is the probability ratio new-policy/old-policy for the action taken. That's the shape, not a derivation — full derivation is the out-of-scope math.\n\nWhat actually moves the needle on *your* assistant's tool-calling: tool descriptions and prompting, not retraining. A model calls tools well when the tool's name, description, and parameter docs leave no ambiguity about when and how to use it — that's O2 in your mission, and it's fully in your control with zero training infrastructure.\n\nQuick check: in the agent loop you already know (record 0002), where in that loop does a bad tool description actually cause a failure — at the call, or after the result comes back?",
+  "ttft_ms": 2659,
+  "ttft_stream_ms": 1478,
+  "time_to_request_ms": 59,
+  "type": "result",
+  "duration_ms": 49471,
+  "uuid": "30ee09d2-e0a8-43b4-ae1d-f4554f07d103"
+}

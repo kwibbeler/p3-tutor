@@ -1,0 +1,39 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Within one session, the program never discards anything until the run ends: each tool result it already has is appended to the next call's input, so by the third call the model sees the question and both earlier results. Option a wrongly assumes only the most recent step survives; option b forgets that the model has no access to tool results except through its context, training data included; option d describes a compaction/summary step that was never introduced here, over three short steps nothing was summarized away.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The program restarted and nothing was saved outside the chat, so last Tuesday's conversation does not exist anywhere this morning; the context contains nothing about it unless a fact from it was written to storage and deliberately loaded back in. Option a is the core misconception that the model automatically remembers past conversations (M3); options b and d invent automatic mechanisms, a self-generated summary or the model's own judgment of what to keep, that do not exist by default and are the same misconception in a softer form.",
+      "distractors": {"a": "M3", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "retrieval",
+      "accepted": ["retrieval", "just-in-time retrieval", "RAG", "retrieval-augmented generation", "search the manuals and load only the matching page", "search and retrieve the relevant section"],
+      "rationale": "Retrieval (just-in-time retrieval, or RAG when it feeds a search result back to the model) keeps the manuals indexed outside the context window and pulls in only the section a specific question needs, instead of loading the whole document every time."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The training list is short, produced by the assistant's own work, and changes constantly as students train, which is exactly the shape a structured note is built for. The other three options are all long, static reference documents someone else wrote once; they belong behind a search index, retrieved on demand, not copied into a running notes file. Picking a, b, or d shows the mix-up between notes (small, dynamic, agent-authored) and retrieval (large, static, human-authored).",
+      "distractors": {"a": "M8", "b": "M8", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "Extra, irrelevant tokens cost more per request to bill, and they measurably reduce the model's accuracy at finding and using the right fact, an effect called context rot, because attention is spread across more text.",
+      "accepted": [
+        "it costs more in tokens/money and hurts accuracy because of context rot",
+        "more tokens means higher cost and worse recall or accuracy from context rot",
+        "cost and context rot (reduced accuracy as irrelevant text dilutes attention)"
+      ],
+      "rationale": "Full credit needs a reason beyond space: either the added token cost, or context rot (accuracy degrading as more low-signal tokens are added), or both. An answer that only restates 'it would run out of room' misses the point, since the question rules that out; that gap is a sign the learner has not yet separated 'fits in the window' from 'belongs in the window.'"
+    }
+  ]
+}

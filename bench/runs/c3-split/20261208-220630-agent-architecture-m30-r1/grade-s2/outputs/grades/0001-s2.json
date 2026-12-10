@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The defining feature is the loop itself: the model picks an action, the program runs it, the result comes back for the next step. A bigger model, more memory or a longer prompt all change what one call can do, not the structure that makes it an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. When the model decides to call check_calendar, its output is only the structured request naming the tool and its arguments (the laser cutter, tomorrow's date). It never touches the booking system directly; the program runs the tool and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, it will eventually fix the bug' - the belief that enough iterations alone get an agent to a correct answer, with no new safeguard needed. It's tempting because each step looks like another attempt, but all 40 steps produced the exact same failing test: nothing differs going into step 41, so nothing about just continuing would change the outcome. The safeguard is a step limit that stops the loop and reports back, so a person can intervene."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "4 is correct, and your call-counting is right: one model call per tool request plus one for the final answer, 3 + 1 = 4. One word to tighten, though - you wrote that the model 'runs' check_calendar, search_manuals and check_training_record. It doesn't; it only requests each tool, naming it and its arguments, and your program is what actually runs them. Your count still works because you're counting model turns correctly, but keep 'model requests, program runs' as two separate steps, not one."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, and you have both halves of it: the result becomes part of the model's next input (the 'reply in a group chat' framing is a good way to picture that), and the model is called again so it can use it to decide the next step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. The name is part of it, but the model works from the tool's whole description: name, what it does, and its parameters. A name alone can mislead - imagine two tools named check_status and check_calendar_status; the name doesn't tell you which one takes a machine argument. The description is what lets the model pick correctly and call it with the right arguments."
+    }
+  ],
+  "summary": "The loop's mechanics are solid: q1, q2, q4 and q5 were all correct, including the two-part reasoning on q5 and the call-counting on q4. Two gaps to close: q3 shows you're missing that a loop needs an explicit stopping condition rather than just more steps (M6), and q6 shows you're going by tool name alone rather than the full description. Next step: write down what could go wrong if two of your makerspace assistant's tools had similar names but different parameters - that's the gap q6 points at."
+}

@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Companion Rescue: Beacon Search, Probing, and Strategic Shoveling</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing, label {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    input[type="text"] { font: inherit; font-family: var(--sans); font-size: 0.95rem; padding: 0.45rem 0.65rem;
+                          border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--text);
+                          width: 100%; max-width: 28rem; margin-top: 0.25rem; }
+    label { font-size: 0.85rem; color: var(--muted); }
+    .check button.go-btn { font: inherit; font-size: 0.9rem; color: #fffdf8; background: var(--accent); border: none;
+                            border-radius: 6px; padding: 0.5rem 1.1rem; cursor: pointer; margin-top: 0.4rem; }
+    .check button.go-btn:hover { opacity: 0.9; }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Companion Rescue: Beacon Search, Probing, and Strategic Shoveling</h1>
+    <p class="lead">By the end of this lesson you can run the full companion rescue sequence for one fully buried partner, start to finish: a beacon search through its signal, coarse, and fine phases, pinpointing with a probe, and digging with a strategic shovel technique &mdash; without guessing at any step.</p>
+    <div class="meta">
+      <span>Objective O2: run the companion rescue sequence for a fully buried person</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You've said that if a friend got buried, you'd be the one holding the beacon &mdash; and that right now your honest instinct is to panic and call 911. This lesson is the direct fix: a beacon, a probe, and a shovel aren't three separate skills to learn someday. They're one sequence, and you already own the gear for all three steps. By the end, "call for help" becomes something you do <em>after</em> you start searching, never instead of it.</p>
+    </div>
+    <aside class="note">This is the first lesson file in this workspace, so there's no course map to show yet. It starts the trail toward your full mission: running a beacon search, pinpointing with a probe, digging a buried partner out, and &mdash; next session &mdash; organizing your group to do all of it fast.</aside>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">You are the rescue</a></li>
+      <li><a href="#s2">Signal search</a></li>
+      <li><a href="#s3">Coarse search</a></li>
+      <li><a href="#s4">Fine search</a></li>
+      <li><a href="#s5">Probing: pinpoint the strike</a></li>
+      <li><a href="#s6">Strategic shoveling</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>One recall check from your terrain lesson before the new material.</p>
+
+    <div class="check" data-check id="warmup-runout-recall">
+      <span class="label">Recall</span>
+      <p>
+        You're skinning down and the slope angle eases off into flat ground at the bottom of the path &mdash; the group
+        decides to stop here, take off packs, and regroup before the next pitch. Is this flat runout zone a safe
+        spot to stop without first checking the slopes above you?
+      </p>
+      <ul class="choices">
+        <li>
+          <button type="button" data-value="yes" aria-pressed="false">
+            Yes &mdash; once the ground flattens out, you're out of the avalanche's reach
+          </button>
+        </li>
+        <li>
+          <button type="button" data-value="no" aria-pressed="false">
+            No &mdash; it's still exposed to whatever is above it, so check overhead before stopping
+          </button>
+        </li>
+      </ul>
+      <button type="button" class="go-btn" id="warmup-runout-recall-submit">Check</button>
+      <p class="feedback" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>You are the rescue <span class="section-time">3 min</span></h2>
+    <p>When someone is fully buried, the clock that matters is the one in the snow, not the one on your phone. <dfn>Companion rescue</dfn> is the search and dig-out carried out by the people already on scene, before any outside help arrives &mdash; and for a backcountry burial, it is almost always the <em>only</em> rescue that happens in time to matter.</p>
+
+    <p>Survival drops fast with time under the snow: data from Austrian and Swiss burials puts survival at roughly 87&ndash;91% for people dug out within about 7&ndash;10 minutes, falling to roughly 25&ndash;28% by about 35 minutes (<a href="https://www.avalanche-center.org/News/2019/2019-02-10-Austria.php">Avalanche-Center.org, summarizing the Austrian/Swiss burial data</a>). Ski patrol and search-and-rescue dispatch, plus travel time into backcountry terrain, routinely take far longer than that &mdash; so by the time professional help could plausibly arrive, the survival window has usually already closed.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>"Call for help and let the experts handle it."</strong> It's tempting because it feels responsible and takes the risk of "doing it wrong" off your shoulders. But the numbers above say otherwise: outside help essentially cannot reach a backcountry burial inside the window where it changes the outcome. Calling for help is still the right move &mdash; just never <em>before</em> or <em>instead of</em> starting the search. You make the call once the search is already moving, ideally handed to someone else while you keep searching.</p>
+    </div>
+
+    <div class="check" id="check-first-move" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your partner is fully buried in avalanche debris. You have a beacon, probe, and shovel, but cell service is spotty. What should you do first?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Outside help essentially cannot arrive within the survival window, so waiting for a signal burns the only minutes that matter &mdash; you and your beacon are the rescue, not the call.">Keep trying to call for help and watch the debris for clues while you wait for a signal.</button></li>
+        <li><button type="button" data-correct="true" data-why="At about 7&ndash;10 minutes under, survival is roughly 87&ndash;91%; by about 35 minutes it has dropped to roughly 25&ndash;28%. Professional rescuers essentially never reach a backcountry burial within that window, so the people on scene with a beacon, probe, and shovel are the real rescue &mdash; call for outside help once the search is moving, not instead of it.">Switch your beacon to search mode and start searching immediately; call for help once the search is underway.</button></li>
+        <li><button type="button" data-correct="false" data-why="People are swept and buried well away from where they were last seen, so digging there is usually digging in the wrong place; a beacon search is fast enough to find the real spot and is worth the time.">Dig right where you last saw your partner go under, since a beacon search takes too long.</button></li>
+        <li><button type="button" data-correct="false" data-why="Skiing off to find others spends the first, most valuable minutes searching for help that likely isn't close enough to matter, instead of using the beacon, probe, and shovel already in your hands.">Ski down to find other people nearby before doing anything else.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Switch your beacon to search mode and start searching immediately, then call for help once the search is underway. Survival drops from roughly 87&ndash;91% at 7&ndash;10 minutes buried to roughly 25&ndash;28% by about 35 minutes, and professional rescuers essentially never arrive within that window from the backcountry &mdash; so the companions already on scene, acting fast, are the only realistic rescue.</p>
+      </details>
+    </div>
+
+    <p>The very first physical move, before any searching: everyone who is <em>not</em> buried switches their own beacon from <dfn>transmit (send) mode</dfn>, which is what it does all day in your pack, to <dfn>search mode</dfn>. Everyone in the group physically checks their own beacon switched over &mdash; a beacon left in send mode is a second signal in the debris that will confuse your search later (<a href="https://www.sierraavalanchecenter.org/blog/companion-rescue/">Sierra Avalanche Center, "Companion Rescue"</a>). While that happens, glance over the debris for a last-seen point and any visible clue &mdash; a glove, a ski tip, a pack strap &mdash; because a clue can end the search on the spot.</p>
+  </section>
+
+  <section id="s2">
+    <h2>Signal search <span class="section-time">4 min</span></h2>
+
+    <p>A transceiver doesn't work like a GPS pin dropped on a map. It's useful in a shrinking zone, in three distinct phases, because the signal itself behaves differently at each distance (<a href="https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims">Ortovox Safety Academy, "Searching for burial victims"</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The beacon search narrows through three phases: signal, coarse, and fine.</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="15" y="30" width="190" height="80" rx="8"/>
+          <rect x="225" y="30" width="190" height="80" rx="8" style="stroke: var(--accent)"/>
+          <rect x="435" y="30" width="190" height="80" rx="8"/>
+          <line x1="205" y1="70" x2="221" y2="70" marker-end="url(#arrow1)"/>
+          <line x1="415" y1="70" x2="431" y2="70" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" text-anchor="middle">
+          <text x="110" y="55" font-size="19" font-weight="600">SIGNAL</text>
+          <text x="110" y="78" font-size="14">any reading, anywhere</text>
+          <text x="110" y="96" font-size="14">in range (~40&ndash;50 m)</text>
+          <text x="320" y="55" font-size="19" font-weight="600" style="fill: var(--accent)">COARSE</text>
+          <text x="320" y="78" font-size="14">follow &amp; re-check the</text>
+          <text x="320" y="96" font-size="14">arrow as it curves</text>
+          <text x="530" y="55" font-size="19" font-weight="600">FINE</text>
+          <text x="530" y="78" font-size="14">slow, low, cross</text>
+          <text x="530" y="96" font-size="14">pattern to minimum</text>
+          <text x="110" y="145" font-size="12" fill="var(--muted)">~10s of meters</text>
+          <text x="320" y="145" font-size="12" fill="var(--muted)">a few meters</text>
+          <text x="530" y="145" font-size="12" fill="var(--muted)">&lt; 1 m, then probe</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Each phase narrows the search further; the technique changes because the signal's usefulness changes with distance.</figcaption>
+    </figure>
+
+    <p><dfn>Signal search</dfn> is the first phase: sweeping the whole debris field until your beacon picks up any reading at all. Beacons only receive within a limited range, roughly 40&ndash;50 meters under good conditions, so you can't search in one straight line through a wide debris field and trust that you've covered it &mdash; a wide field needs overlapping zigzag strips no wider than that range. Hold the beacon out steadily in front of your body without rotating it &mdash; twisting it changes the orientation of its internal antenna, which makes the reading jump around and lie to you &mdash; and watch the snow as much as the screen: a visible clue can resolve the whole search instantly.</p>
+
+    <aside class="note">Burial location isn't something to guess at before you search &mdash; it depends on how the moving debris carried the person, not on which spot in the field "looks right." The search is what finds it, not an assumption.</aside>
+
+    <div class="check" data-check id="check-signal-search-begin">
+      <span class="label">Check yourself</span>
+      <p>You start a signal search across a 60-meter-wide stretch of debris with no visible clues yet. What's the right way to begin?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A single straight line through the middle leaves most of a 60 m width outside the beacon's roughly 40-50 m range, so a signal off to either side can be missed entirely &mdash; and watching the screen the whole way means missing visual clues on the surface too.">Walk straight down the middle of the debris, watching the beacon screen the whole way.</button></li>
+        <li><button type="button" data-correct="true" data-why="Strips no wider than the beacon's range make sure no part of the debris field is ever out of reception, and scanning the snow at the same time is free &mdash; a visible clue can end the search on the spot.">Zigzag in overlapping strips no wider than about 40-50 meters, holding the beacon steady in front of you, and scan the snow itself as you go.</button></li>
+        <li><button type="button" data-correct="false" data-why="A beacon only picks up a signal within its limited range, so standing still only searches the small patch of debris already in range &mdash; most of a 60 m field is never covered this way.">Stand in one spot and turn in a slow circle until the beacon shows a signal.</button></li>
+        <li><button type="button" data-correct="false" data-why="Where someone ends up depends on how the moving snow carried them, not simply on elevation; treating one spot as the obvious answer skips the search that's actually needed to find them.">Head straight for the lowest part of the debris field, since that's usually where buried people end up.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Zigzag in overlapping strips no wider than the beacon's range (about 40-50 m), hold the beacon steady, and scan visually too: that's the only way to guarantee every part of the debris field passes within reception range, and a visible clue can shortcut the whole search.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Coarse search <span class="section-time">4 min</span></h2>
+
+    <p>Once you have a signal, your display shows a direction arrow and a distance number. This is <dfn>coarse search</dfn>: follow the arrow and watch the number fall as you walk toward the buried beacon.</p>
+
+    <p>Here's the part that trips up a lot of people with a logical, "just aim and walk" instinct: that arrow is <em>not</em> a compass bearing to the victim.</p>
+    <ul>
+      <li>Two beacons communicate over a magnetic dipole field, and the field's lines of flux are curved, not straight.</li>
+      <li>The arrow only tells you the direction tangent to the curved field line passing through <em>your current spot</em> &mdash; a local direction, not a straight-line bearing to the victim.</li>
+      <li>So if you take one reading, pick a heading from it, and walk that line without checking again, your path arcs past the victim instead of landing on them.</li>
+      <li>The fix: re-read the arrow every few steps and keep adjusting your heading, letting your path curve the way the field does &mdash; closer to following a gradient step by step than aiming once and firing.</li>
+    </ul>
+
+    <div class="check" data-check id="check-coarse-arrow">
+      <span class="label">Check yourself</span>
+      <p>During coarse search your beacon shows an arrow and a distance number that's decreasing as you move. Why shouldn't you just note the compass direction of that first arrow and then walk a straight line toward it without checking the beacon again?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The distance number is usable throughout coarse search, even if imprecise at long range &mdash; it's not the number that fails you here. The real problem is that the arrow's direction keeps changing as you move, and a single straight bearing ignores that.">(a) Because the distance number is unreliable until you're within about 3 meters of the victim.</button></li>
+        <li><button type="button" data-correct="true" data-why="Two beacons talk over a curved magnetic dipole field, not in straight lines. The arrow at any moment is tangent to the curved field line passing through your current position &mdash; a local direction, not a straight-line bearing to the victim. Commit to one bearing and you arc past them.">(b) Because the arrow follows the curved shape of the beacon's magnetic field lines, so the true path to the victim curves, and you must keep re-checking the arrow as you walk.</button></li>
+        <li><button type="button" data-correct="false" data-why="Walking speed across debris isn't the issue, and it has nothing to do with the beacon's signal physics. It doesn't explain why the arrow's bearing changes as you move.">(c) Because walking a perfectly straight line is physically slower than moving diagonally across the debris.</button></li>
+        <li><button type="button" data-correct="false" data-why="Most beacons refresh roughly once per second, not once every ten seconds, so a single reading isn't nearly that stale. The real issue is the shape of the field, not how often the beacon updates.">(d) Because the beacon only refreshes its reading about once every ten seconds, so any single reading is already outdated.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>(b) is correct. The field between the two beacons is a curved magnetic dipole field, not a set of straight bearings, so the arrow only tells you the direction tangent to the field line at your current spot. Keep re-reading it every few steps and your path curves naturally to the victim; take one bearing and walk it straight and you arc past them.</p>
+      </details>
+    </div>
+
+    <p>As the distance number drops toward about 5 meters, slow down: you're about to switch techniques entirely.</p>
+  </section>
+
+  <section id="s4">
+    <h2>Fine search <span class="section-time">4 min</span></h2>
+
+    <p><dfn>Fine search</dfn> is the close-range phase, inside a few meters. Hold the beacon low, close to and parallel to the snow surface, and move slowly &mdash; about 25&ndash;30 cm per second, slow enough that the display isn't still catching up to where you actually are, which would make you walk right past the true minimum before the number can tell you (<a href="https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims">Ortovox Safety Academy</a>). Watch the number as you go in a straight line. Keep going until it stops falling and starts climbing again: that tells you you've passed the lowest point on this line. Go back to that lowest reading, then turn 90 degrees and search the perpendicular line through it.</p>
+
+    <p>For anyone who's done optimization or numerical methods: this is exactly <dfn>coordinate descent</dfn> &mdash; minimize along one axis, then minimize along the axis perpendicular to the best point found, and you converge on the true minimum, the point closest to the buried beacon, far faster than wandering freely.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 220" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Fine search as two perpendicular line minimizations</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="60" y1="70" x2="420" y2="70"/>
+          <line x1="240" y1="20" x2="240" y2="170" style="stroke: var(--accent)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="16">
+          <circle cx="90" cy="70" r="4"/>
+          <circle cx="165" cy="70" r="4"/>
+          <circle cx="240" cy="70" r="5" style="fill: var(--accent)"/>
+          <circle cx="315" cy="70" r="4"/>
+          <circle cx="390" cy="70" r="4"/>
+          <text x="90" y="55" text-anchor="middle">4.1</text>
+          <text x="165" y="55" text-anchor="middle">3.8</text>
+          <text x="240" y="55" text-anchor="middle" style="fill: var(--accent); font-weight: 600">3.2</text>
+          <text x="315" y="55" text-anchor="middle">3.6</text>
+          <text x="390" y="55" text-anchor="middle">4.0</text>
+          <circle cx="240" cy="40" r="4"/>
+          <circle cx="240" cy="100" r="4"/>
+          <circle cx="240" cy="130" r="5" style="fill: var(--ok)"/>
+          <text x="258" y="44">2.8</text>
+          <text x="258" y="104">2.4</text>
+          <text x="258" y="134" style="fill: var(--ok); font-weight: 600">1.6 &larr; minimum, probe here</text>
+          <text x="60" y="195" fill="var(--muted)" font-size="14">1. First line: lowest reading at 3.2</text>
+          <text x="60" y="213" fill="var(--muted)" font-size="14">2. Turn 90&deg;; new lowest at 1.6 is the pinpoint</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The first pass brackets the minimum along one line; the perpendicular pass through that point finds the true minimum.</figcaption>
+    </figure>
+
+    <div class="check" data-check id="check-fine-search-perpendicular">
+      <span class="label">Check yourself</span>
+      <p>In fine search, your display reads a lowest value of 3.2 along the line you're walking, then as you keep going the same direction it climbs back up to 3.6. What should you do?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="3.6 is climbing, not shrinking &mdash; that's the signal you've already passed the low point on this line. Continuing the same direction only takes you farther from the minimum, no matter how 'small' the number still looks.">Keep going the same direction, since 3.6 is still a small number overall.</button></li>
+        <li><button type="button" data-correct="true" data-why="Fine search is a two-axis minimum-finding process, like coordinate descent: first walk a straight line until the reading stops falling and starts rising, which brackets the low point on that axis. Go back to the 3.2 spot, then turn 90 degrees and search the perpendicular line through it &mdash; that cross-axis minimum is the point closest to the buried beacon.">Go back to where it read 3.2, then turn 90 degrees and search that perpendicular line to find an even lower number.</button></li>
+        <li><button type="button" data-correct="false" data-why="3.6 isn't even the lowest reading on this line &mdash; 3.2 was lower &mdash; let alone the true minimum across both axes. Probing here skips the perpendicular check that actually pinpoints the victim.">Start probing immediately at the spot where it read 3.6.</button></li>
+        <li><button type="button" data-correct="false" data-why="Fine search technique calls for keeping the beacon low and parallel to the snow the whole time. Lifting it doesn't address the real issue, which is that you need to turn and search the perpendicular axis through the low point.">Lift the beacon higher off the snow to get a cleaner reading.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Go back to where it read 3.2, then turn 90 degrees and search the perpendicular line through that point. Fine search alternates minimizing along one axis and then the perpendicular axis through the best point found &mdash; the same idea as coordinate descent &mdash; and converges on the true minimum far faster than wandering. A climbing number is the signal to turn back, not push forward.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Probing: pinpoint the strike <span class="section-time">4 min</span></h2>
+
+    <p>Fine search gets you to roughly the right spot, within tens of centimeters &mdash; not an exact point. A <dfn>probe</dfn> is a long, thin, collapsible pole that confirms the exact location by feel. At the spot fine search marked, insert the probe straight down, perpendicular to the snow surface &mdash; an angled probe gives a false, longer depth reading and can slide right past a body that's actually directly underneath. If you get nothing, probe again in a systematic grid spaced about 25 cm apart, spiraling outward from that spot: close enough together that no gap in the grid is wide enough to miss a person's body between probe strikes (<a href="https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims">Ortovox Safety Academy</a>).</p>
+
+    <p>A <dfn>strike</dfn> on a person feels soft and springy &mdash; it "gives." A rock or the ground underneath feels hard and dead, with no give at all. When you get the soft, springy kind, leave the probe exactly where it is: it is now your marker for exactly where and how deep to dig, and your reference for the whole shoveling phase.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Systematic probe grid, spiraling outward from the fine-search spot</title>
+        <g fill="currentColor">
+          <circle cx="320" cy="130" r="22" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+          <g font-family="system-ui, sans-serif" font-size="14" text-anchor="middle">
+            <!-- grid of probe points, ~25cm spacing represented schematically -->
+            <circle cx="320" cy="130" r="5" style="fill: var(--accent)"/>
+            <circle cx="370" cy="130" r="4"/>
+            <circle cx="270" cy="130" r="4"/>
+            <circle cx="320" cy="80" r="4"/>
+            <circle cx="320" cy="180" r="4"/>
+            <circle cx="370" cy="80" r="4"/>
+            <circle cx="270" cy="80" r="4"/>
+            <circle cx="370" cy="180" r="4"/>
+            <circle cx="270" cy="180" r="5" style="fill: var(--ok)"/>
+            <text x="320" y="55">25 cm spacing</text>
+            <text x="270" y="205" fill="var(--ok)" font-weight="600">soft strike &mdash; leave it in</text>
+            <text x="320" y="155" fill="var(--accent)" font-weight="600">start here</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Start at the fine-search spot; if the strike is hard (ground or rock), pull the probe and move to the next grid point, not a new area.</figcaption>
+    </figure>
+
+    <div class="check" data-check id="check-probe-strike">
+      <span class="label">Check yourself</span>
+      <p>You probe straight down and get a strike that feels completely hard and doesn't give at all. What should you conclude, and what do you do next?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A hard strike with no give is the signature of a rock or the ground, not a body &mdash; a person strike feels soft and springy. Shoveling here wastes time at the wrong spot; pull the probe and try the next grid point instead.">That's the victim; leave the probe there and start shoveling immediately.</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. A hard, dead strike with no give is what rock or ground feels like, not a body. Pull the probe straight out and move to the next point in your roughly 25 cm grid, spiraling outward from the spot fine search marked.">That's probably a rock or the ground, not a person; pull the probe out and try the next point in your grid.</button></li>
+        <li><button type="button" data-correct="false" data-why="A hard strike won't turn into a soft one by pushing harder &mdash; the probe has already told you what's down there. The right move is to pull it out and try the next nearby grid point, not force the same spot.">Push harder on the probe until it gives way.</button></li>
+        <li><button type="button" data-correct="false" data-why="One hard strike just means try the next grid point about 25 cm over, not abandon the whole area. Fine search already narrowed you down to roughly the right spot, so stay close and keep spiraling outward.">Abandon this spot and move your whole search five meters away.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>A hard, dead strike with no give is rock or ground, not a person &mdash; a body strike feels soft and springy. Pull the probe out and try the next point in your roughly 25 cm grid, spiraling outward from the marked spot.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Strategic shoveling <span class="section-time">3 min</span></h2>
+
+    <p>The instinct once you have a strike is to dig straight down, right on top of the probe. It's a bad instinct: a straight-down hole fights gravity the whole way, the walls collapse snow back onto the victim, and with more than one person everyone is crammed into a hole barely wider than the probe, getting in each other's way. <dfn>Strategic shoveling</dfn> &mdash; the <dfn>V-conveyor</dfn> technique &mdash; was developed and tested specifically to beat that instinct (<a href="https://backcountryaccess.com/en-us/blog/p/strike-team-shovelling-positioning-rotations">Backcountry Access, "Strike Team Shovelling: Positioning and Rotations"</a>).</p>
+
+    <p>The fix: leave the probe exactly where it struck, as your marker, and never dig on top of it. Working in from downhill digs <em>toward</em> the victim at an angle, instead of straight down on top of them:</p>
+    <ul>
+      <li><strong>Start point:</strong> downhill of the probe &mdash; on a slope, about one burial depth downhill (a 1 m strike means starting about 1 m downhill); on flatter ground, about twice the burial depth, since a shallower angle needs a longer ramp to reach the same depth.</li>
+      <li><strong>Trench length:</strong> roughly 1.5 times the burial depth, running from your start point in to the probe &mdash; long enough to cover both the depth you need to reach and the downhill offset you just dug in from.</li>
+      <li><strong>Trench width:</strong> about 1.25 to 2 meters, depending on team size.</li>
+      <li><strong>Team spacing:</strong> with more than one rescuer, line up in a V behind the lead digger, about 0.8 meters apart &mdash; close enough that each person's downhill shovel-reach meets the next person's uphill reach.</li>
+    </ul>
+    <p>Chop the snow out in blocks rather than prying it loose &mdash; a clean chop lifts a block you can pass back in one motion, where prying wastes energy levering at snow that's still attached on three sides. Pass blocks backward through the group like a conveyor belt, so the lead digger never has to lift all the snow out alone. Rotate the lead out every two to three minutes, or sooner if they're tiring (<a href="https://backcountryaccess.com/en-us/blog/p/strike-team-shovelling-positioning-rotations">Backcountry Access</a>) &mdash; frequent swaps keep the whole team's digging speed closer to a fresh lead's pace instead of a tiring one's.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 240" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">V-conveyor shoveling: start point, V formation, and snow flow</title>
+        <defs>
+          <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="40" y1="40" x2="600" y2="190"/>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="14">
+          <circle cx="220" cy="92" r="6" style="fill: var(--accent)"/>
+          <text x="220" y="78" text-anchor="middle" style="fill: var(--accent); font-weight: 600">probe (leave in place)</text>
+          <circle cx="340" cy="122" r="7" fill="currentColor"/>
+          <text x="340" y="146" text-anchor="middle">lead</text>
+          <circle cx="400" cy="138" r="7" fill="currentColor"/>
+          <text x="400" y="162" text-anchor="middle">2nd (0.8 m back)</text>
+          <circle cx="460" cy="154" r="7" fill="currentColor"/>
+          <text x="460" y="178" text-anchor="middle">3rd (0.8 m back)</text>
+          <line x1="400" y1="130" x2="350" y2="118" marker-end="url(#arrow4)"/>
+          <line x1="460" y1="146" x2="408" y2="134" marker-end="url(#arrow4)"/>
+          <text x="520" y="30" text-anchor="middle" fill="var(--muted)">&uarr; uphill</text>
+          <text x="560" y="210" text-anchor="middle" fill="var(--muted)">downhill &darr;</text>
+          <text x="280" y="200" font-size="13" fill="var(--muted)">start ~1&times; depth downhill (slope)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. The lead digs closest to the probe; each person behind clears snow passed back to them, conveyor-style, and the lead rotates out every few minutes.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>Digging straight down on top of the probe feels like the shortest path &mdash; it looks like less snow to move. In practice it's slower: you fight gravity lifting every scoop straight up, the hole's walls collapse inward, and you risk compacting snow onto the victim as you dig. Digging in from downhill, at an angle, with a team passing snow backward, reaches the victim faster even though the trench is longer.</p>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Your probe strikes with a soft give at 1.2 m depth, on a 30&deg; slope. You and two friends (three rescuers total) are on scene.</p>
+      <ol>
+        <li><strong>Leave the probe exactly where it struck.</strong> It's now your depth and location reference &mdash; don't pull it, don't dig on top of it.</li>
+        <li><strong>Mark the start point.</strong> You're on a slope, so start digging about one burial depth downhill of the probe: roughly 1.2 m downhill.</li>
+        <li><strong>Lay out the trench.</strong> Plan for a trench about 1.5 &times; 1.2 m &asymp; 1.8 m long, running from your start point in toward the probe, and about 1.5&ndash;2 m wide for three people.</li>
+        <li><strong>Form the V.</strong> The lead shoveler takes the point closest to the probe; the other two space out about 0.8 m apart behind and to the sides, in a V, ready to clear snow passed back to them.</li>
+        <li><strong>Dig and rotate.</strong> Chop in blocks, never pry; pass snow backward through the group like a conveyor. Swap the lead role out every two to three minutes, or sooner if they're tiring, to keep the team's pace near a fresh digger's speed.</li>
+        <li><strong>Keep going until you reach and clear the airway</strong>, then continue freeing the rest of the body.</li>
+      </ol>
+    </div>
+
+    <div class="check" id="practice-vconveyor-2p">
+      <span class="label">Your turn</span>
+      <p>Your probe strikes at <strong>0.9&nbsp;m</strong> depth on a moderate slope. You have one partner (two rescuers total).</p>
+      <p><em>Step 1 (given):</em> you've left the probe in place as your reference and marked it.</p>
+      <p>Now figure out the rest: how far from the probe, and in which direction, should the lead shoveler start digging &mdash; and how should you and your partner be positioned relative to each other as you dig?</p>
+
+      <p>
+        <label for="pv2-distance">Start digging how far, and in which direction, from the probe?</label><br>
+        <input type="text" id="pv2-distance" placeholder="e.g. 1 m downhill" autocomplete="off">
+      </p>
+      <p>
+        <label for="pv2-position">How are the two of you positioned as you dig?</label><br>
+        <input type="text" id="pv2-position" placeholder="e.g. who digs where, who clears snow">
+      </p>
+
+      <p><button type="button" class="go-btn" id="pv2-check-btn">Check</button></p>
+      <p class="feedback" id="pv2-feedback" aria-live="polite" hidden></p>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Companion rescue is the real rescue: survival drops too fast for outside help to matter, so switch beacons to search mode and start immediately &mdash; call for help once the search is moving, not before.</li>
+        <li>The beacon search narrows in three phases: signal (sweep in overlapping strips within range), coarse (follow and re-check the curving arrow), fine (slow, low, cross-pattern to the true minimum).</li>
+        <li>Probe straight down at the fine-search spot; a soft, springy strike is the victim &mdash; leave the probe in; a hard, dead strike is ground or rock &mdash; move to the next grid point.</li>
+        <li>Shovel in from downhill of the probe, never on top of it, in a V with the team passing snow backward and the lead rotating out every few minutes.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back at the lesson, explain to a friend why a beacon search has three separate phases instead of just pointing you straight to the person.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims">Ortovox Safety Academy, "Searching for burial victims: companion rescue after an avalanche"</a>, the clearest single walkthrough of all four phases &mdash; signal, coarse, fine, and probing &mdash; in one place, and the main source behind this lesson.</p>
+    <ul>
+      <li><a href="https://backcountryaccess.com/en-us/blog/p/strike-team-shovelling-positioning-rotations">Backcountry Access, "Strike Team Shovelling: Positioning and Rotations"</a>: the mechanics and research behind the V-conveyor shoveling technique.</li>
+      <li><a href="https://www.sierraavalanchecenter.org/blog/companion-rescue/">Sierra Avalanche Center, "Companion Rescue"</a>: the first-response steps &mdash; coordinating the group and switching to search mode &mdash; before the beacon search starts.</li>
+      <li><a href="https://www.avalanche-center.org/News/2019/2019-02-10-Austria.php">Avalanche-Center.org, "The Science of Avalanche Survival"</a>: the burial-survival-by-time data behind this lesson's urgency.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> the hands-on rescue course you're already planning to take this season is exactly the place to drill this &mdash; bring this sequence and ask the instructor to run it with a real burial and real snow. Until then, if you're near a physical beacon training park, like the <a href="https://www.nps.gov/romo/learn/news/pr_avalanche_beacon_training_park-_at_rocky_mountain_national_park.htm">one at Rocky Mountain National Park</a>, use it: nothing builds the feel of signal-to-coarse-to-fine like repeating it on snow.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    if (!buttons.length) return;
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+
+  // Warm-up recall: two-choice pick, locked after checking.
+  (function () {
+    var box = document.getElementById("warmup-runout-recall");
+    if (!box) return;
+    var choiceButtons = box.querySelectorAll(".choices button[data-value]");
+    var submitBtn = box.querySelector("#warmup-runout-recall-submit");
+    var out = box.querySelector(".feedback");
+    var selected = null;
+    var checked = false;
+
+    choiceButtons.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (checked) return;
+        choiceButtons.forEach(function (b) {
+          b.setAttribute("aria-pressed", "false");
+          b.style.borderColor = "var(--rule)";
+          b.style.background = "transparent";
+        });
+        btn.setAttribute("aria-pressed", "true");
+        btn.style.borderColor = "var(--accent)";
+        btn.style.background = "var(--accent-soft)";
+        selected = btn.getAttribute("data-value");
+      });
+    });
+
+    function reveal() {
+      if (!selected) {
+        out.hidden = false;
+        out.textContent = "Pick Yes or No first, then press Check.";
+        return;
+      }
+      checked = true;
+      var correctValue = "no";
+      var isRight = selected === correctValue;
+      choiceButtons.forEach(function (b) {
+        var isCorrectBtn = b.getAttribute("data-value") === correctValue;
+        var isChosen = b.getAttribute("data-value") === selected;
+        b.classList.remove("right", "wrong");
+        if (isChosen) {
+          b.classList.add(isRight ? "right" : "wrong");
+        } else if (isCorrectBtn) {
+          b.classList.add("right");
+        }
+        b.style.borderColor = "";
+        b.style.background = "";
+      });
+      out.hidden = false;
+      out.textContent = (isRight ? "Right. " : "Not quite. ") +
+        "The runout zone is still exposed to the slope above it, including a secondary avalanche, because that flat ground is exactly where moving snow loses energy and stops. That's also why buried people are so often found right there. Before you stop to regroup in a runout, glance uphill and assess overhead hazard first. This is also the terrain where a companion rescue search often begins, which is where today's lesson picks up.";
+    }
+
+    submitBtn.addEventListener("click", reveal);
+  })();
+
+  // Faded practice: V-conveyor for two rescuers, lenient free-text check.
+  (function () {
+    var root = document.getElementById("practice-vconveyor-2p");
+    if (!root) return;
+
+    var distInput = root.querySelector("#pv2-distance");
+    var posInput = root.querySelector("#pv2-position");
+    var btn = root.querySelector("#pv2-check-btn");
+    var out = root.querySelector("#pv2-feedback");
+
+    function parseFirstNumber(str) {
+      var m = str.match(/(\d+(\.\d+)?)/);
+      return m ? parseFloat(m[1]) : null;
+    }
+
+    function checkDistance(raw) {
+      var s = raw.toLowerCase();
+      var n = parseFirstNumber(s);
+      var mentionsUphill = /\buphill\b/.test(s);
+      var mentionsDownhill = /\bdownhill\b/.test(s) || /\bbelow\b/.test(s);
+      var mentionsOnTop = /(on top|straight down|right (on|over) (the )?probe|at the probe)/.test(s) && !mentionsDownhill;
+
+      if (n === null) {
+        return { ok: false, note: "No distance found — on a slope, aim for roughly one burial depth downhill (about 0.9 m here)." };
+      }
+      var distanceOk = n >= 0.85 && n <= 1.35;
+      if (mentionsOnTop) {
+        return { ok: false, note: "That puts the dig on top of the probe — the probe stays untouched as the marker; the hole goes in downhill of it, at an angle toward the victim." };
+      }
+      if (mentionsUphill && !mentionsDownhill) {
+        return { ok: false, note: "Wrong direction: dig downhill of the probe, not uphill — the trench has to run in toward the victim at an angle, which only works from below." };
+      }
+      if (distanceOk) {
+        return { ok: true, note: "Good — on a slope, start about one burial depth downhill: roughly 0.9 m here (on flatter ground it would be closer to double that)." };
+      }
+      return { ok: false, note: "Close, but check the rule: on a slope, start about one burial depth downhill — roughly 0.9 m here, not " + n + " m." };
+    }
+
+    function checkPositioning(raw) {
+      var s = raw.toLowerCase();
+      var hasLead = /(lead|first|closest|front)/.test(s);
+      var hasSecond = /(second|behind|back|clear|conveyor|further back|rear)/.test(s);
+      if (hasLead && hasSecond) {
+        return { ok: true, note: "Right idea — lead digger closest to the probe, second rescuer just behind (about 0.8 m back) clearing the thrown snow further back, like a conveyor." };
+      }
+      if (hasLead || hasSecond) {
+        return { ok: false, note: "Partly there — you need both roles: one person closest to the probe digging toward the victim, the other positioned behind, clearing the snow the first person throws back." };
+      }
+      return { ok: false, note: "Missing the positioning: one rescuer leads closest to the probe; the other stands just behind, clearing snow back so it doesn't pile up on the lead digger." };
+    }
+
+    function runCheck() {
+      var distRaw = distInput.value.trim();
+      var posRaw = posInput.value.trim();
+      if (!distRaw && !posRaw) {
+        out.hidden = false;
+        out.textContent = "Type your answer in both boxes before checking.";
+        return;
+      }
+
+      var d = checkDistance(distRaw || "");
+      var p = checkPositioning(posRaw || "");
+      var bothRight = d.ok && p.ok;
+
+      var verdict = bothRight ? "Correct. " : (d.ok || p.ok ? "Partly right. " : "Not quite. ");
+      var msg = verdict + d.note + " " + p.note +
+        " Why it matters: digging in at an angle instead of straight down means you tunnel toward the victim instead of re-burying them under the spoil, and the lead/second-person split turns shoveling into a conveyor so the lead never has to lift all the snow out alone — swap the lead every few minutes once they tire.";
+
+      out.hidden = false;
+      out.textContent = msg;
+    }
+
+    btn.addEventListener("click", runCheck);
+    [distInput, posInput].forEach(function (el) {
+      el.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          runCheck();
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

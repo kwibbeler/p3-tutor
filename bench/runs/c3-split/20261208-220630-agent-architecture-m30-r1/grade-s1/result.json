@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 222843,
+  "num_turns": 27,
+  "stop_reason": "end_turn",
+  "session_id": "91a77f5a-d55c-4d14-9d84-b73fca747388",
+  "total_cost_usd": 0.8393765999999999,
+  "usage": {
+    "input_tokens": 30,
+    "cache_creation_input_tokens": 56546,
+    "cache_read_input_tokens": 716646,
+    "output_tokens": 11021,
+    "output_tokens_details": {
+      "thinking_tokens": 4409
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 12011,
+      "ephemeral_5m_input_tokens": 44535
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 449,
+        "cache_read_input_tokens": 63347,
+        "cache_creation_input_tokens": 341,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 341,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 38,
+      "outputTokens": 19345,
+      "cacheReadInputTokens": 754647,
+      "cacheCreationInputTokens": 78845,
+      "webSearchRequests": 0,
+      "costUSD": 0.8393765999999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is complete. Summary:\n\n**Quiz 0001, submission s1 (Riley): 2 correct, 2 wrong, 2 partial.**\n\n- **q1, q3 — correct.** Loop structure and stopping conditions are solid.\n- **q2, q4 — wrong (M4):** both show the belief that the model runs tools itself rather than just requesting them.\n- **q6 — partial (M3):** correctly described tool descriptions, but added an unprompted claim that the model remembers tool choices across sessions on its own.\n- **q5 — partial:** had the mechanism (result goes back to the model) but left out the reason why.\n\nGrades are in `grades/0001-s1.json`, reviewed once by grade-reviewer (one finding — summary was too dense for your stated preference for short/bulleted feedback — fixed). Logged in `review-log.md`. I wrote a learning record (`learning-records/0003-model-versus-program-boundary.md`) since both open misconceptions bear directly on context/memory, your next topic, and updated `NOTES.md` and started `GLOSSARY.md` with \"tool description,\" which you used correctly.\n\n**Next step:** before starting context and memory, revisit the model/program boundary — for each step in the loop, name explicitly who does it. `submissions/s2.json` (your spaced-practice retake) is still ungraded.",
+  "ttft_ms": 1784,
+  "ttft_stream_ms": 1257,
+  "time_to_request_ms": 77,
+  "type": "result",
+  "duration_ms": 223367,
+  "uuid": "a4f908d8-3ada-4ecf-bbff-00197334e73f"
+}

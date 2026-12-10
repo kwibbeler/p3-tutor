@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 40031,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "3456fefb-42ef-4b9d-8ecd-cd647d7e879c",
+  "total_cost_usd": 0.22587269999999998,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 33313,
+    "cache_read_input_tokens": 112454,
+    "output_tokens": 2749,
+    "output_tokens_details": {
+      "thinking_tokens": 1143
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11535,
+      "ephemeral_5m_input_tokens": 21778
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 470,
+        "cache_read_input_tokens": 39461,
+        "cache_creation_input_tokens": 1470,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1470,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 2749,
+      "cacheReadInputTokens": 112454,
+      "cacheCreationInputTokens": 33313,
+      "webSearchRequests": 0,
+      "costUSD": 0.22587269999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's backwards, and it's the exact instinct that gets people killed — worth correcting directly.\n\nBurial survival isn't flat over time, it falls off a cliff:\n\n- ~0–15 min: survival chance is roughly 90%+ (air pocket, no major trauma)\n- ~15–35 min: it drops sharply as the air pocket ices over and the person asphyxiates\n- Past ~35–45 min: survival chance is low, and it keeps falling from there\n\nSearch and rescue, even a fast team, is realistically 30+ minutes out from a call, often much longer in the backcountry. By the time they ski down, get signal, call, and SAR mobilizes and reaches the slope, your friend is very likely past the survival window — professionals or not.\n\nYou and your beacon are the only \"rescue team\" with any realistic chance, because you're already standing on the debris within seconds of the burial. That's the entire reason a companion rescue sequence exists: the group finds, probes, and digs out their own buried person, usually well inside that 15-minute window, before any outside help could physically arrive.\n\nThe 911 call still matters, but it's secondary and shouldn't cost you search time — ideally one person who isn't needed for the search makes the call (or everyone searches first and someone calls once there's a spare set of hands), not the whole group skiing out.\n\nQuick check: if you're alone with one buried partner and no cell signal, do you ski out now, or search now and worry about the call later?",
+  "ttft_ms": 4262,
+  "ttft_stream_ms": 1570,
+  "time_to_request_ms": 164,
+  "type": "result",
+  "duration_ms": 40358,
+  "uuid": "da89ee87-e7bc-4b47-859a-30bece51ed90"
+}

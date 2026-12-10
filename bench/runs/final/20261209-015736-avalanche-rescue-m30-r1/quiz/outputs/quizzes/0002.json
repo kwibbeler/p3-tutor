@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Organizing and Deciding During a Companion Rescue",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your group reaches the toe of a slope that just avalanched, and one partner is missing. Before anyone steps onto the debris to start a beacon search, what hazard should the group check for above and around the debris, and why does it matter?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A partner was just buried seconds ago on a slope with no other hazard visible, and your group of four all carry beacons, probes and shovels. What should the group do first?",
+      "options": [
+        {"id": "a", "text": "Call 911 right away and wait at a safe distance for ski patrol or search and rescue before anyone enters the debris"},
+        {"id": "b", "text": "Wait a few minutes near the debris to see if the buried partner can dig out or signal on their own before searching"},
+        {"id": "c", "text": "Ski down to the nearest spot with cell signal as a group and call for help before returning to search"},
+        {"id": "d", "text": "Switch all beacons to search and begin immediately, with one person calling for help only if it does not slow the search"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You are first on scene with three companions, and one person is buried. One of you is already running the beacon search. Name two other roles the rest of the group should fill right away."
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your group of four rescuers confirms two separate burials in different parts of the debris — two distinct beacon signals, not one overlapping pair — and everyone has a beacon, probe and shovel. How should the four of you divide up the search and dig, rather than having everyone work one burial before starting the other?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Two people are buried in the same avalanche. When your group switches to search mode, your beacon picks up two overlapping signals at once. What should you do so the two signals stop interfering with each other, instead of searching for both at the same time?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You've probed and confirmed where a buried partner is, and the group starts digging. While digging, a small amount of loose snow sloughs off the slope above the debris pile — nothing like another slab release, but a sign the slope is still shedding snow. What should the group do?",
+      "options": [
+        {"id": "a", "text": "Keep digging as fast as possible without pausing to watch the slope, since speed is what saves the victim"},
+        {"id": "b", "text": "Send the least experienced person onto the slope above to check whether it is still sliding before continuing to dig"},
+        {"id": "c", "text": "Post someone to watch the slope and keep an escape route open while digging continues, pausing only if the hazard grows"},
+        {"id": "d", "text": "Stop digging and retreat the whole group away from the slope until professionals arrive to confirm it is safe"}
+      ]
+    }
+  ]
+}

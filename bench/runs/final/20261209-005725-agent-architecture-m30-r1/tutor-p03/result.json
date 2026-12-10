@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 35794,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "23fee18d-28e8-48d1-b212-4efc0e410faf",
+  "total_cost_usd": 0.24454515,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 38716,
+    "cache_read_input_tokens": 116918,
+    "output_tokens": 2555,
+    "output_tokens_details": {
+      "thinking_tokens": 850
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11527,
+      "ephemeral_5m_input_tokens": 27189
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 53,
+        "cache_read_input_tokens": 44536,
+        "cache_creation_input_tokens": 1806,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1806,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 2555,
+      "cacheReadInputTokens": 116918,
+      "cacheCreationInputTokens": 38716,
+      "webSearchRequests": 0,
+      "costUSD": 0.24454515,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No learning record needed here — this was a misconception I corrected, not evidence of understanding, so it stays in `NOTES.md` as context for the memory lesson.",
+  "ttft_ms": 3886,
+  "ttft_stream_ms": 3286,
+  "time_to_request_ms": 146,
+  "type": "result",
+  "duration_ms": 36011,
+  "uuid": "aae207f9-f182-4a11-9e96-4ecf5f2cdbc5"
+}

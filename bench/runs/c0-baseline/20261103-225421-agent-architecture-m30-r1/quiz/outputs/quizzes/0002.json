@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows vs. agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your teammate says, \"This part is a workflow, not an agent, since we wrote it in plain Python instead of letting a model run it.\" What is the real difference between a workflow and an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow never calls a language model; an agent calls one at every single step"},
+        {"id": "b", "text": "In a workflow, the program's code decides the next step; in an agent, the model decides its own next step"},
+        {"id": "c", "text": "A workflow runs on a timer; an agent only runs when a student sends a new message"},
+        {"id": "d", "text": "A workflow uses one tool at most; an agent is defined by using several tools together"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what is the one question you ask to tell a workflow apart from an agent?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For every booking request, your assistant always runs the same three steps in the same order: call check_training_record, then call check_calendar only if the student is trained, then call book_slot only if the slot is free. At each step, the model only fills in the arguments; it never decides which step comes next. What is this part of the assistant?",
+      "options": [
+        {"id": "a", "text": "An agent, because it uses three different tools instead of just one"},
+        {"id": "b", "text": "A workflow, because it never calls check_training_record for return students"},
+        {"id": "c", "text": "A workflow, because the order and branching are fixed by the program, not chosen by the model"},
+        {"id": "d", "text": "An agent, because a language model is called at each of the three steps"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A student asks, \"Can I cut plywood on the laser cutter, and what settings and safety steps apply?\" Answering well means searching across several long manuals, where which section to check next, and how many searches are needed, depends on what the earlier searches turn up. Which architecture fits this part of the assistant, and why?",
+      "options": [
+        {"id": "a", "text": "A workflow, because one fixed sequence of searches can cover any question about any manual"},
+        {"id": "b", "text": "A workflow, because questions about manuals should always be answered as cheaply and quickly as possible"},
+        {"id": "c", "text": "An agent, because every student question deserves the most flexible architecture available, regardless of cost"},
+        {"id": "d", "text": "An agent, because the number and order of lookups cannot be fixed in advance and should depend on what each search finds"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. For the booking steps (check training, check calendar, book the slot), you could code it as a strict workflow or build it as an agent that decides each step itself. Choosing the workflow here mainly trades away what, in exchange for what?",
+      "options": [
+        {"id": "a", "text": "It trades away flexibility for unpredictable cases, in exchange for lower cost, lower latency and more predictable behavior"},
+        {"id": "b", "text": "It trades away the ability to call tools at all, in exchange for a shorter prompt"},
+        {"id": "c", "text": "It trades away correctness, in exchange for letting the assistant run without any internet connection"},
+        {"id": "d", "text": "It trades away the need for a language model entirely, in exchange for using a larger one later"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Every request to your assistant starts the same way: the program calls the model once to classify the question as a booking request, a manual question, or something else, then always hands off to the matching fixed step for that category — the model is never asked to decide what happens after the classification. In one sentence, is this classification step part of a workflow or an agent, and why?"
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "Decide the order of steps in the code ahead of time, instead of letting the model choose which tool to call at each turn.",
+      "accepted": [
+        "Write the sequence of tool calls into the code in advance, instead of letting the model pick the next action each turn.",
+        "Fix the steps and their order in the program, so the model just does the work at each step rather than deciding what step comes next."
+      ],
+      "rationale": "The core change is who owns control flow: a workflow has the steps and their order fixed in code ahead of time; an agent has the model deciding, turn by turn, what happens next and when to stop. The model can still do useful work inside a workflow step, such as writing a search query or a final answer, it just is not choosing the path. An answer that only says the loop would 'need fewer steps' or 'need a bigger model' misses that the change is about who decides, not how much work is done."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "What makes this a workflow is that the order of steps was decided in the code before the request ever arrived, not whether it calls tools; a workflow can call any number of tools, and often still calls the model to do each step's work, just along a sequence the model does not choose.",
+      "distractors": {"b": "M8", "c": "M9", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "Agent, because interpreting the manual's free text and matching it against this student's record is a judgment call that cannot be reduced to a fixed set of checks written in code in advance; the model has to read and interpret the content itself at the time, rather than the developer enumerating every case ahead of time.",
+      "accepted": [
+        "Agent, since no fixed set of if/else branches can capture what the manual's wording means for this student, so the model has to make that call itself each time, not the developer in advance."
+      ],
+      "rationale": "This is a genuine case for an agent, and the distinguishing feature is not merely that the right step depends on a result — a workflow's if/else branches also depend on a result, such as whether a calendar slot is free. What forces an agent here is that no fixed set of branches could be written in advance to capture what free-text manual wording means for a given student; that judgment has to be made by the model at the time, not enumerated by the developer beforehand. Answering 'workflow', or giving a reason that does not explain why this particular judgment resists being hand-coded, misses the actual distinction."
+    },
+    {
+      "id": "q4",
+      "answer": "Because the steps and their order never vary, the team can test every path this part of the code can take ahead of time; letting the model decide freely adds a risk of skipping a check or calling the tools in an untested order, for no benefit since the task never needed that flexibility.",
+      "accepted": [
+        "It's easier to test and predict, since there's only one possible path through a fixed workflow, versus an agent whose path can vary and so needs to be checked case by case.",
+        "A workflow is more predictable and debuggable here because the sequence can't vary, so you can verify it once instead of testing every path the model might take."
+      ],
+      "rationale": "Full credit names a concrete benefit of fixing the path: it can be fully tested, and its behavior is predictable, in a case where the model's flexibility buys nothing because the steps never actually need to vary. An answer that only repeats 'the order is fixed' without saying why that is good restates the premise instead of giving a new reason."
+    },
+    {
+      "id": "q5",
+      "answer": "Workflow, because both branches and the condition that picks between them were written into the code in advance; the model never chooses which tool runs, so the code still owns control flow even though the outcome varies by request.",
+      "accepted": [
+        "Workflow, since the branching was decided by the developer ahead of time, not by the model noticing the slot is full and deciding for itself what to do next."
+      ],
+      "rationale": "Varying behavior alone does not make something an agent: this if-statement is still a fixed, fully-specified path the developer wrote, it just has two branches instead of one. Calling this an agent because the outcome changes with the input shows the same confusion as thinking any conditional logic requires a model's judgment call (M10); the test is still who chose the branch, not whether the behavior varies."
+    },
+    {
+      "id": "q6",
+      "answer": "Design B's cost per request is fixed and low, since it always does exactly one search and one model call, while Design A's cost is unpredictable and can grow on exactly the requests that did not need more than one search anyway.",
+      "accepted": [
+        "Because Design B's cost per request is fixed and low, while Design A could loop and call the model many times on a hard question, and most questions don't need that, so you'd be paying for flexibility you rarely use.",
+        "Design B keeps cost and latency predictable since it always does exactly one search and one model call, whereas Design A's cost varies and could run up the budget on requests that didn't need more than one search anyway."
+      ],
+      "rationale": "The decisive reason is cost and predictability under a small budget: Design B's cost per request is fixed, while Design A's is not and can grow on exactly the requests that did not need it to. A good answer weighs this against Design A's real benefit, catching the rarer question that needs more than one search, rather than just restating that Design A is more flexible."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Checking whether two events are independent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O3",
+      "stem": "If knowing that event B happened does not change how likely event A is, what must be true about P(A | B) compared to P(A)? Write it as an equation (assume P(B) > 0)."
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "You flip a fair coin and separately roll a fair six-sided die; the outcome of the coin has no bearing on the outcome of the die. What is the probability that the coin shows heads AND the die shows a number greater than 4? Give your answer as a decimal.",
+      "unit": "probability (decimal from 0 to 1)"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Events A and B satisfy P(A) = 0.4, P(B) = 0.5, and P(A and B) = 0.20. Are A and B independent? Show the calculation that supports your answer."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You draw one card from a standard deck. Let H = 'the card is a heart' and S = 'the card is a spade'. A single card cannot be both, so P(H and S) = 0. Are H and S independent?",
+      "options": [
+        {"id": "a", "text": "Yes, because mutually exclusive events are always independent"},
+        {"id": "b", "text": "No, because P(H) times P(S) is not zero"},
+        {"id": "c", "text": "Yes, because P(H) and P(S) are equal numbers"},
+        {"id": "d", "text": "No, because spades and hearts are different suits"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A bag contains 5 red and 5 blue marbles. You draw one marble and do not put it back, then draw a second marble. Let R1 = 'the first marble is red' and R2 = 'the second marble is red'. Are R1 and R2 independent? Explain why or why not in one sentence."
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In a survey of 100 people, 65 like hiking and 40 like skiing. If liking hiking and liking skiing were independent, how many of the 100 people would you expect to like both?",
+      "unit": "people"
+    }
+  ]
+}

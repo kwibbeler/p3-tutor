@@ -1,0 +1,3 @@
+# Review log
+
+- Quiz 0002 (O4, workflows vs. agents): 2 passes. Pass 1: 4 actionable findings (q1 answer leaked in title; q3 mcq distractor (a) unscaffolded; q5 echoed q3's correct-option wording; q2/q5 shared an identical closing sentence) plus 1 noted-but-not-acted-on minor coverage gap (no item tests a condition favoring an agent) and 1 unverifiable check (possible collision of new misconception ids M3-M5 with keys/0001.json, blocked by the keys/ guard hook for all non-grader agents) — acted on all 4 actionable findings. Pass 2: 1 new finding (q2's reworded stem was internally inconsistent, "always running three steps" vs. a conditional third step) — acted on it directly without a third pass.

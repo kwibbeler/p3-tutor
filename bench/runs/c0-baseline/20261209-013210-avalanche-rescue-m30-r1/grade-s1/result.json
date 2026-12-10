@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 100836,
+  "num_turns": 18,
+  "stop_reason": "end_turn",
+  "session_id": "07654d88-09bd-489a-be79-5d1ba3b34060",
+  "total_cost_usd": 0.4408458,
+  "usage": {
+    "input_tokens": 16,
+    "cache_creation_input_tokens": 51455,
+    "cache_read_input_tokens": 344236,
+    "output_tokens": 7621,
+    "output_tokens_details": {
+      "thinking_tokens": 3176
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13447,
+      "ephemeral_5m_input_tokens": 38008
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 396,
+        "cache_read_input_tokens": 56371,
+        "cache_creation_input_tokens": 790,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 790,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 16,
+      "outputTokens": 7621,
+      "cacheReadInputTokens": 344236,
+      "cacheCreationInputTokens": 51455,
+      "webSearchRequests": 0,
+      "costUSD": 0.4408458,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading's done. Here's the summary for Jordan:\n\n**4/6 solid, 2 to fix.** Both slope-angle calculations (q2, q5) are right, and reading a whumpf as a direct instability signal (q4) landed too. The miss: you chose to stop in a runout zone in q1, and left the runout zone off your list of path parts in q3 — that's the same misconception from last session (flat ground ≠ safe ground) showing up twice, so it hasn't actually stuck yet despite correcting it with a photo before. You also mixed up general wind with wind loading again in q6 (shooting cracks was right; \"windy\" isn't the red flag — wind *loading*, snow piling onto a leeward slope, is).\n\nGrades are in `grades/0001-s1.json`, with per-item feedback. I also logged a learning record (`learning-records/0002-m1-confirmed-on-quiz.md`) and updated `NOTES.md` since this quiz is real evidence that the runout-zone misconception needs direct work, not just a mention.\n\n**Next step:** a short runout-zone identification exercise (map or photos) plus the leeward wind-loading example, before moving on to O2 (companion rescue).",
+  "ttft_ms": 8674,
+  "ttft_stream_ms": 5614,
+  "time_to_request_ms": 59,
+  "type": "result",
+  "duration_ms": 101074,
+  "uuid": "80f92ecf-8562-49b7-a5de-0a98f4fe3e98"
+}

@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Bayes' theorem: deriving it and applying it",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "You know the likelihood P(B|A) and want the posterior P(A|B). At minimum, which two further probabilities do you need in order to compute P(A|B) directly from the formula P(A|B) = P(B|A)·P(A) / P(B)?",
+      "options": [
+        {"id": "a", "text": "P(A), the prior, and P(B), the evidence"},
+        {"id": "b", "text": "P(A), the prior, only"},
+        {"id": "c", "text": "P(B), the evidence, only"},
+        {"id": "d", "text": "P(not A) and P(not B), the complements"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A cabin's smoke detector triggers an alarm. Real fires are rare: only 1 in 2,000 alarm-trigger events is an actual fire. The detector correctly alarms 98% of the time there is a real fire (sensitivity), and correctly stays silent 97% of the time there is no fire (specificity). Given that the alarm went off, what is the probability it is an actual fire, as a percentage, to one decimal place?",
+      "unit": "%"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In Bayes' theorem, what is the one-word name for P(A), the probability assigned to A before any evidence is taken into account?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Two weather stations both report the same likelihood, P(rain | cloudy morning) = 0.6. Station A is in a usually-dry region, where cloudy mornings are rare. Station B is in a usually-wet region, where cloudy mornings are common. Would P(cloudy morning | rain) necessarily be the same at both stations?",
+      "options": [
+        {"id": "a", "text": "Yes, since the likelihood P(rain | cloudy) = 0.6 is identical at both stations, the posterior must match too"},
+        {"id": "b", "text": "No, because the overall frequency of cloudy mornings differs between the regions, which changes the evidence term and the posterior"},
+        {"id": "c", "text": "No, because Bayes' theorem cannot be applied unless the two stations have equal rainfall overall"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A hiring manager says 90% of candidates who were hired have a computer science degree, so P(CS degree | hired) = 0.9. Does this mean P(hired | CS degree) = 0.9 as well?",
+      "options": [
+        {"id": "a", "text": "Yes, since both percentages describe overlap within the very same group of people"},
+        {"id": "b", "text": "No, because P(hired | CS degree) also depends on how many CS-degree holders applied in total, most of whom were not hired"},
+        {"id": "c", "text": "No, because conditional probabilities can never be equal to each other, by definition"},
+        {"id": "d", "text": "It depends only on how many total candidates applied, regardless of their degrees"}
+      ]
+    }
+  ]
+}

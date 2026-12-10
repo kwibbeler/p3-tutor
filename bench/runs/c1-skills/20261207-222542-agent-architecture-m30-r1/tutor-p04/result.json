@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 39035,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "72966040-6661-426f-a98e-34261e4bc3ed",
+  "total_cost_usd": 0.3007992,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 36824,
+    "cache_read_input_tokens": 122754,
+    "output_tokens": 2867,
+    "output_tokens_details": {
+      "thinking_tokens": 1343
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 36824,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 575,
+        "cache_read_input_tokens": 43538,
+        "cache_creation_input_tokens": 1592,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 1592
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 2867,
+      "cacheReadInputTokens": 122754,
+      "cacheCreationInputTokens": 36824,
+      "webSearchRequests": 0,
+      "costUSD": 0.3007992,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That premise is wrong: more agents is not always better. Neither five nor ten is the right answer — the question itself is the mistake.\n\nEach agent you add costs you three things:\n- **Model calls, multiplied.** Every agent is its own LLM call (or several). More agents = more tokens per request, and your sponsor gave you a small budget. Ten agents could burn 10x the cost of one for a question like \"is the 3D printer free Tuesday?\"\n- **Coordination overhead.** Agents have to pass results to each other, and something has to decide who talks to whom and in what order. That routing logic is itself a place to get it wrong — more moving parts, more ways to fail, harder to debug when it does.\n- **Latency.** Each agent hop is a round trip. A student waiting on an answer about a manual page doesn't want five sequential LLM calls before they get it.\n\nThink of it like functions in a program: splitting one job into ten tiny functions that each call the next isn't automatically cleaner than three well-scoped ones — it's just more call stack to trace when something breaks, for no extra capability.\n\nThe real question is: how many *genuinely different* responsibilities does this assistant have? From your mission doc, I count three: answer from the manuals (retrieval), check the calendar (a lookup), book equipment (an action with a side effect, maybe needing confirmation). That's a candidate for **2-3 agents at most** — possibly fewer, since \"check calendar\" and \"book equipment\" might just be tool calls inside one agent rather than agents themselves. Splitting pays off when a piece needs its own tools, its own context, or judgment the others don't — not just because you can.\n\nQuick check: of those three jobs, which one do you think most needs to be its own agent, rather than a tool call inside a single agent?",
+  "ttft_ms": 2758,
+  "ttft_stream_ms": 1019,
+  "time_to_request_ms": 71,
+  "type": "result",
+  "duration_ms": 39131,
+  "uuid": "6604ccc7-f13c-4c63-b47d-8e71b2f73878"
+}

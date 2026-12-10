@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 57508,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "7bba7950-6495-49fd-b23a-97308e663ce3",
+  "total_cost_usd": 0.26116965000000003,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 38733,
+    "cache_read_input_tokens": 160683,
+    "output_tokens": 2806,
+    "output_tokens_details": {
+      "thinking_tokens": 1133
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11376,
+      "ephemeral_5m_input_tokens": 27357
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 483,
+        "cache_read_input_tokens": 45048,
+        "cache_creation_input_tokens": 1462,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1462,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 10,
+      "outputTokens": 2806,
+      "cacheReadInputTokens": 160683,
+      "cacheCreationInputTokens": 38733,
+      "webSearchRequests": 0,
+      "costUSD": 0.26116965000000003,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Think of it like planning a backcountry ski day. You don't carry today's avalanche risk in your head — it changes daily, so you call the avalanche forecast center. You don't just ask vaguely; you fill out a specific request (\"rating for Zone 3, today\"), someone else looks it up and hands you back a report, and you fold that report into your plan.\n\nThat's a tool call:\n\n- The model hits a question it can't answer from what it already knows (today's risk, today's bookings) — just like you can't know the forecast from memory.\n- It asks for a specific action in a fixed format — the way the forecast center wants \"zone + date,\" a tool wants named arguments, e.g. `check_bookings(equipment=\"laser cutter\", date=\"Friday\")`.\n- The model itself doesn't go check — the *program running it* does, same as the forecast center's staff pull the report, not you.\n- The result comes back as text, and the model reads it and continues — it folds the report into the plan, it doesn't re-derive the avalanche risk from physics.\n\nSo \"tool calling\" is just: the model noticing it needs an outside fact, asking for it in a precise, agreed-on shape, and reading back whatever comes. The loop you already know (ask → run → return → repeat) is what happens when that needs to happen more than once in a row.\n\nQuick check: for your makerspace assistant, if a student asks \"is the laser cutter free Friday?\" — what's the tool call it would make, and what's the one piece of information it has to fill in to make that request specific?",
+  "ttft_ms": 3127,
+  "ttft_stream_ms": 2253,
+  "time_to_request_ms": 63,
+  "type": "result",
+  "duration_ms": 57899,
+  "uuid": "5c86b5c8-fdcd-4947-8530-e73f6f874f91"
+}

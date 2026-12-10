@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Partway through one long, multi-step booking conversation, the assistant gets the machine's model number wrong, even though that number was stated once near the start and the transcript is still well under the token limit. What is the most likely cause?",
+      "options": [
+        {"id": "a", "text": "The hard token limit was configured too low for this conversation"},
+        {"id": "b", "text": "Every added token competes for a finite attention budget, so recall of one detail degrades before the hard limit is reached"},
+        {"id": "c", "text": "The model's training data never included that machine's model number"},
+        {"id": "d", "text": "The system prompt should repeat the model number more often from now on"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A teammate says, \"Don't worry about trimming what we send the model, the context window is huge, just put the whole manual in every call.\" In one or two sentences, what's wrong with that plan?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks how to change the band saw's blade; the assistant retrieves the matching two pages from the manual and answers. A week later, a different student asks the exact same question in a brand-new session. What does that new session's context window contain from the first student's session?",
+      "options": [
+        {"id": "a", "text": "Nothing, unless the program saved something outside the model and loaded it back in"},
+        {"id": "b", "text": "The full transcript of the first student's session, carried over automatically"},
+        {"id": "c", "text": "Just the two retrieved manual pages, carried over automatically"},
+        {"id": "d", "text": "Nothing, because retrieving those pages once removed them from the manual's index"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one sentence, what does a retrieval tool like search_manuals(query) let the assistant do that it couldn't do by just making the context window bigger?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team is deciding how the assistant should handle \"this student passed laser safety training on 9/14.\" Which design correctly uses notes as memory for this fact?",
+      "options": [
+        {"id": "a", "text": "Resend the full training conversation from September in every later session's context"},
+        {"id": "b", "text": "Save the fact to storage outside the model, and load it into context at the start of a session that needs it"},
+        {"id": "c", "text": "Rely on the model to recall it, since it was once part of a context window"},
+        {"id": "d", "text": "Increase the context window's token limit so September's session never has to end"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "session": "20261209-201430-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-09T20:14:30Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261103-225421-agent-architecture-m30-r1",
+        "20261209-005725-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261123-002614-agent-architecture-m30-r1",
+        "20261209-014337-agent-architecture-m30-r2"
+      ],
+      "item": "teach"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261123-042733-agent-architecture-m30-r1",
+        "20261209-022943-agent-architecture-m30-r3"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "left",
+      "reason": "I like the diagrams and the layout of the lesson better",
+      "could_tell": false,
+      "picked_at": "2026-12-09T20:15:12Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "Things seem more concise and less AI slop",
+      "could_tell": false,
+      "picked_at": "2026-12-09T20:16:48Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "tie",
+      "reason": "There doesn't seem to be much of a difference",
+      "could_tell": false,
+      "picked_at": "2026-12-09T20:18:05Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-09T20:19:33Z",
+    "wins": {
+      "c0-baseline": 1,
+      "final": 1
+    },
+    "ties": 1,
+    "non_tie": 2,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 3,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "002",
+          "item": "teach",
+          "reason": "Things seem more concise and less AI slop"
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "I like the diagrams and the layout of the lesson better"
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "003",
+          "item": "teach",
+          "reason": "There doesn't seem to be much of a difference"
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          0.8333,
+          0.8333,
+          0.8333
+        ],
+        "teach_misconceptions": [
+          0,
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.755,
+          0.691,
+          0.737
+        ],
+        "teach_dead_links": [
+          0,
+          0,
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0,
+          0.8333,
+          0.6667
+        ],
+        "teach_misconceptions": [
+          0,
+          0,
+          0
+        ],
+        "teach_length_ratio": [
+          0.53,
+          0.658,
+          0.636
+        ],
+        "teach_dead_links": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 3,
+        "scenarios": 3,
+        "tokens": [
+          4466886,
+          6632240,
+          4633744
+        ],
+        "output": [
+          65909,
+          65761,
+          67580
+        ],
+        "minutes": [
+          12.57,
+          13.12,
+          12.6
+        ],
+        "subagents": [
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          3.119491,
+          3.830969,
+          3.325633
+        ]
+      },
+      "final": {
+        "runs": 3,
+        "scenarios": 3,
+        "tokens": [
+          5420379,
+          5684404,
+          10830000
+        ],
+        "output": [
+          121526,
+          151229,
+          130408
+        ],
+        "minutes": [
+          19.38,
+          19.26,
+          18.05
+        ],
+        "subagents": [
+          9,
+          8,
+          8
+        ],
+        "cost": [
+          4.545314,
+          5.658785,
+          6.417551
+        ]
+      }
+    }
+  }
+}

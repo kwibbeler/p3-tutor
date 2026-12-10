@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session starts with a near-empty context window (system prompt and tool descriptions only); last month's conversation is not in it and nothing recalls it from anywhere by default. The assistant 'knows' the preference only if it was written to storage during that earlier session and a tool reads it back today. Option (a) shows the misconception that conversations are remembered automatically (M3). Option (d) shows a different misconception: that overnight retraining, not saved-and-retrieved data, is how deployed assistants pick up new facts.",
+      "distractors": {"a": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Every token in context costs money on every call, and transformer attention is a limited budget: more irrelevant text does not just cost more, it measurably degrades the model's ability to find the relevant part (context rot). Option (b) is the misconception that more context is always free or strictly better (M7). Pasting the whole handbook in is a problem from the very first call, not just after some size threshold (ruling out c), and a short system prompt does not offset a bloated retrieved-text section (ruling out d).",
+      "distractors": {"b": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "It is cheaper, because fewer tokens are processed on every call; and it keeps the model's attention on the relevant text instead of letting irrelevant pages crowd it out (context rot), which also makes the answer more accurate.",
+      "accepted": [
+        "Lower token cost, and better accuracy/attention because the model isn't distracted by irrelevant pages.",
+        "It costs less and avoids context rot from stuffing in text the question doesn't need."
+      ],
+      "rationale": "Full credit needs both a cost reason (fewer tokens per call, which matters directly for a small model budget) and an accuracy/attention reason (avoiding context rot by not crowding the window with irrelevant text). Giving only one of the two is partial. An answer that only says 'it's faster' or 'it's simpler' without naming cost or accuracy specifically is not a complete answer."
+    },
+    {
+      "id": "q4",
+      "answer": 2350,
+      "tolerance": 0,
+      "rationale": "Each call's full input size is given: call 1 = 550, call 2 = 750, call 3 = 1,050. Summed across all three calls: 550 + 750 + 1,050 = 2,350 tokens. This is the total the model actually processes for one request, which is why a growing history costs more than its last addition alone suggests: every earlier token is re-processed on every later call. Answering 1,050 (just the last call) shows the misconception that only the final call's size matters for cost."
+    },
+    {
+      "id": "q5",
+      "answer": "A tool in that later session has to read the cancellation back from the database into the new context window, since the earlier session's context (and the fact of the cancellation as the model directly experienced it) no longer exists.",
+      "accepted": [
+        "A tool call has to retrieve/fetch the logged cancellation from storage so it's back in context for this new session.",
+        "The assistant must call a tool (like check_booking) that looks up the booking's status in the database, since nothing from last session carries over automatically."
+      ],
+      "rationale": "Full credit names a tool call that reads the stored fact back into the new session's context. Saying only 'it checks the database' without any notion of a tool call reading it into context, or saying 'it remembers from before' with no retrieval step, shows the misconception that memory between sessions is automatic (M3)."
+    }
+  ]
+}

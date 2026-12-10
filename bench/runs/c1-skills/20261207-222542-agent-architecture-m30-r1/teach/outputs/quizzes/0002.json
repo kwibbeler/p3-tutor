@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In one visit to the makerspace assistant, the model calls check_calendar, then search_manuals, then writes its final answer. When the model is called the third time, to write that final answer, which of these is in its context?",
+      "options": [
+        {"id": "a", "text": "Only the search_manuals result; the calendar result is already forgotten by then"},
+        {"id": "b", "text": "Neither tool result; the model recalls both from its training data instead"},
+        {"id": "c", "text": "The original question plus both tool results, since the program kept appending them"},
+        {"id": "d", "text": "A short summary the program wrote of both tool calls, not the full results"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student used the assistant last Tuesday and, in that conversation, mentioned finishing laser-cutter training. The shop's program is restarted every night, and that fact was never written anywhere outside the chat. Today the student returns and asks to book the laser cutter. What does this morning's context contain about last Tuesday's conversation?",
+      "options": [
+        {"id": "a", "text": "All of it, because the model remembers every past conversation it has had"},
+        {"id": "b", "text": "A short automatic summary of last Tuesday, generated when that session closed"},
+        {"id": "c", "text": "Nothing about last Tuesday, unless that fact was saved somewhere and is loaded in now"},
+        {"id": "d", "text": "Only the parts the model itself judged important enough to remember"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The shop's machine manuals are far too long to fit in context on every question, and you also learned a reason not to load them all in even if they fit. In a few words, name the technique that lets the assistant pull in just the one relevant page when a question needs it."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these is the better fit for the assistant's own structured notes, rather than a document to retrieve from a manual store?",
+      "options": [
+        {"id": "a", "text": "The fire-safety regulations PDF the shop must post for inspectors"},
+        {"id": "b", "text": "The full text of the 3D printer's official operating manual"},
+        {"id": "c", "text": "The list of who has finished which safety trainings, updated as students train"},
+        {"id": "d", "text": "The laser cutter manufacturer's maintenance and warranty handbook"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Suppose the context window is large enough to fit every manual in the shop at once. Give one reason, other than running out of room, that you should still only load in the relevant page rather than all of them on every request."
+    }
+  ]
+}

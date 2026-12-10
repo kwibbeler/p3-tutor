@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a;
+               --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    .sub { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); margin: 0 0 1.5rem; }
+    h2 { font-family: var(--sans); font-size: 0.85rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); margin: 2rem 0 0.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1.5rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .rule { list-style: none; padding: 0; margin: 0; }
+    .rule li { padding: 0.5rem 0.75rem; margin-bottom: 0.5rem; border-radius: 6px; border: 1px solid var(--rule); }
+    .rule strong { color: var(--accent); }
+    .warn { background: var(--warn-soft); border-color: var(--warn); }
+    .warn strong { color: var(--warn); }
+    dfn { font-style: normal; font-weight: 600; }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Context and memory in an agent</h1>
+  <p class="sub">One page. From lesson <a href="../lessons/0001-context-window-and-memory.html">0001</a>, objective O3.</p>
+
+  <h2>Three scopes, what persists in each</h2>
+  <table>
+    <thead><tr><th>Scope</th><th>What's kept</th><th>Automatic?</th></tr></thead>
+    <tbody>
+      <tr><td>One step (one model call)</td><td>System prompt + tool defs + conversation so far + latest tool result, up to the token limit</td><td>Yes &mdash; that's the context window</td></tr>
+      <tr><td>One session (one run)</td><td>Every earlier step of this same run, while it still fits</td><td>Yes, within the session</td></tr>
+      <tr><td>Across sessions</td><td>Nothing, unless written to a store outside the context window and read back in</td><td>No &mdash; must be engineered</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Two fixes, and which gap they close</h2>
+  <ul class="rule">
+    <li><strong>Retrieval</strong> &mdash; keep a pointer (index, search tool, file path), fetch only the relevant piece into context when it's needed. Closes the "too much to fit" gap: avoids token cost and context rot from loading everything.</li>
+    <li><strong>Notes / agentic memory</strong> &mdash; write key facts to a persistent store (file, database row) outside the context window; a later session reads them back in. Closes the "nothing survives the session boundary" gap.</li>
+  </ul>
+
+  <h2>Before you design, check for these</h2>
+  <ul class="rule">
+    <li class="warn"><strong>Mistake:</strong> "Paste the whole manual in, to be safe." <strong>Fix:</strong> retrieve the relevant page only &mdash; size is a budget, not a safety margin.</li>
+    <li class="warn"><strong>Mistake:</strong> "The assistant will just remember this student next time." <strong>Fix:</strong> nothing crosses a session boundary unless something explicitly wrote it to storage and the next session reads it back.</li>
+  </ul>
+
+  <h2>Key terms</h2>
+  <ul class="rule">
+    <li><dfn>Context window</dfn> &mdash; everything the model reads as input for one call, bounded by a hard token limit.</li>
+    <li><dfn>Context rot</dfn> &mdash; recall gets less reliable as the context window fills, even before the token limit is hit.</li>
+    <li><dfn>Session</dfn> &mdash; one agent run, start to finish; context grows within it but is discarded at the end.</li>
+    <li><dfn>Retrieval</dfn> &mdash; fetching only the relevant piece of a larger source into context, on demand.</li>
+    <li><dfn>Notes / agentic memory</dfn> &mdash; facts written outside the context window so a later session can read them back in.</li>
+  </ul>
+
+  <p class="sub">Source: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>.</p>
+</main>
+</body>
+</html>

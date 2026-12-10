@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "By default, nothing about one conversation carries over into a separate later one: a new request starts with whatever the program deliberately puts into it, which is nothing about Monday unless something was saved and reloaded. The context window (a) and (c) is the budget for one reply, not a cross-session record, and the model is not retrained between ordinary requests (d).",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2000,
+      "tolerance": 100,
+      "rationale": "At about 0.75 words per token, 1,500 words is 1,500 / 0.75 = 2,000 tokens. An answer of about 1,125 shows the ratio flipped (multiplying by 0.75 instead of dividing)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A larger or fuller context window is not automatically better: cost scales with tokens sent, and irrelevant text can crowd out the useful part and degrade the answer (context rot), so retrieving just the matching page is the better fit for a small budget. Option (a) assumes more context can only help; option (c) and (d) both assume something persists automatically across requests or training that does not.",
+      "distractors": {"a": "M7", "c": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "The design must save her training result somewhere outside any single conversation (for example in a database) after September, and load that record into context when she asks to book in November.",
+      "accepted": [
+        "Save her training status to a persistent store in September and retrieve/load it into context when she asks in November.",
+        "Write her training record to memory outside the conversation in September, then read it back in during the later request."
+      ],
+      "rationale": "Full credit needs both parts: something saved outside the conversation when she trained, and a step that loads it back into the later request's context. Naming only one half, such as 'it has to remember her' with no mention of saving or loading, is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Within a single request, context only accumulates: every step's result, including check_training_record's, stays visible to every later step in that same request, including the one that writes the final answer. Options (a) and (c) both show the mix-up that each step wipes or limits context; option (d) gives a right answer for an irrelevant reason, since accumulation does not depend on the question being repeated.",
+      "distractors": {"a": "M8", "c": "M8"}
+    }
+  ]
+}

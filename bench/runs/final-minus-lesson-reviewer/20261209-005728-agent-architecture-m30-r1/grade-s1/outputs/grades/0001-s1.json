@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop — model picks an action, the program runs it, the result feeds back — is the structural thing that makes it an agent, not prompt length or model size. Keep this in mind for q5: that feedback step is exactly what goes back into the next model call."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a): the calendar entries, read by the model itself. That assumes the model can open the booking system and fetch data on its own — it can't. The model's output is a structured request naming check_calendar plus the laser cutter and tomorrow's date; the program runs it and hands the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. 40 identical failing steps means more steps add nothing; a step limit that stops the loop and reports back is the safeguard, not a bigger context window or a sterner prompt."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the reasoning that the model runs the three tools itself inside one call. Same belief as q2 (M4): the model can't execute tools, only request them one at a time. Each call ends in exactly one output — a tool request or the final answer — so 3 tool requests + 1 final answer = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "\"It sends it back to the model\" is the what, but not the why. The key needs both: the result goes into the model's next input, and the point of that is so the model can use it to decide its next step or write the final answer. You're missing that second half."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The tool-choice part is right: it picks from the name and description it's given. But \"it remembers on its own which tool it picked in earlier sessions\" is the same mistaken belief as option b in q1 (automatic memory across conversations) — the belief you correctly ruled out there. It's resurfacing here in your own words: models don't carry memory across calls or sessions on their own; each call starts fresh with only what the program feeds it that time."
+    }
+  ],
+  "summary": "You've got the loop structure down (q1) and know when a stopping condition is needed (q3). The thing to fix is M4 — the belief that the model executes tools itself — which cost you q2 and q4 outright, plus a related belief in q6 that the model remembers things across sessions on its own (M3). Before the context/memory lesson, re-read the agent-loop lesson's section on what the model's output actually is (a tool request, never an action), then redo q2 and q4."
+}

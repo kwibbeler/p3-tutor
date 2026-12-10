@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --ok: #2f6b3a; --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.3rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.5rem 0 1.5rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .flow { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; font-size: 0.95rem; }
+    .flow ol { padding-left: 1.3rem; margin: 0.4rem 0; }
+    .flow li { margin-bottom: 0.5rem; }
+    .tag { display: inline-block; font-family: var(--sans); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+           color: var(--accent); background: var(--accent-soft); border-radius: 4px; padding: 0.1em 0.5em; margin-right: 0.4em; }
+    .ok { color: var(--ok); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; --ok: #000; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from Lesson 1</div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td><code>token</code></td><td>A chunk of text, roughly 4 characters or &frac34; of a word in English. ~1,000 tokens &asymp; 750 words.</td></tr>
+    <tr><td><code>context window</code></td><td>The full text one model call can take as input, measured in tokens. Finite, and billed per token.</td></tr>
+    <tr><td><code>session</code></td><td>One continuous run of the agent loop, from the first question to the final answer, however many tool calls happen in between.</td></tr>
+    <tr><td><code>within-session context</code></td><td>By default, the transcript only grows: each call resends the question plus every tool result so far, unless something is deliberately trimmed.</td></tr>
+    <tr><td><code>between-session memory</code></td><td>By default, nothing: a new session starts with only what the program deliberately loads into it. Nothing carries over on its own.</td></tr>
+    <tr><td><code>retrieval</code></td><td>A search step that finds the matching piece of a larger document (one the model was not given directly) and loads just that piece into context.</td></tr>
+    <tr><td><code>note / structured memory</code></td><td>A small fact, deliberately written somewhere outside the model (a file, a database row), looked up later by a known key and loaded into context on purpose.</td></tr>
+    <tr><td><code>context rot</code></td><td>Model performance can quietly degrade as context grows, even before the token limit is hit &mdash; a reason to keep context small and high-signal, not just a reason to keep it under the limit.</td></tr>
+  </table>
+
+  <h2>Note vs. retrieval: which one?</h2>
+  <div class="flow">
+    <ol>
+      <li>Is it a small fact tied to a known key (a student id, a machine name) that you decided in advance was worth keeping? <span class="ok">&rarr; note.</span> Look it up by that key and load it in.</li>
+      <li>Is it buried somewhere inside a larger document you did not write turn by turn, and you can't know in advance which part you'll need? <span class="ok">&rarr; retrieval.</span> Search for it, load only the match.</li>
+      <li>Is it only needed for this one question, already in hand from a tool call this session? <span class="ok">&rarr; neither.</span> It's already in context; no storage needed.</li>
+    </ol>
+  </div>
+
+  <h2>Rough token math</h2>
+  <div class="flow">
+    <p>Tokens used so far = system prompt + tool descriptions + everything appended this session (questions, tool calls, tool results).</p>
+    <p>If that approaches the context window's limit, the fix is not a bigger window by itself &mdash; it's trimming old steps, summarizing, or switching a pre-loaded document to a retrieval tool.</p>
+  </div>
+
+  <footer>
+    From <code>lessons/0001-context-and-memory-in-agents.html</code>. Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Anthropic, "Effective context engineering for AI agents"</a>; <a href="https://www.geeksforgeeks.org/artificial-intelligence/tokens-and-context-windows-in-llms/">GeeksforGeeks, "Tokens and Context Windows in LLMs"</a>.
+  </footer>
+</main>
+</body>
+</html>

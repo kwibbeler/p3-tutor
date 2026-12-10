@@ -1,0 +1,55 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "No — R and B are dependent, because knowing one happened tells you for certain the other did not, which is the opposite of independence (knowing one should leave the other's probability unchanged).",
+      "accepted": [
+        "No, they are dependent",
+        "No - mutually exclusive is not the same as independent",
+        "dependent"
+      ],
+      "rationale": "Being unable to happen together (mutually exclusive) is a different property from independence. In fact two events that are mutually exclusive, and have positive probability, are always dependent: once you know R happened, P(B) drops to 0, so knowing R changed the probability of B. An answer of 'yes' shows M2, treating 'can't happen together' as the same idea as 'independent'."
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "P(A) = 3/6 = 1/2, P(B) = 2/6 = 1/3, and P(A and B) = P(roll is 6) = 1/6, which equals P(A) x P(B) = 1/6, so A and B are independent.",
+      "distractors": {
+        "b": "M3",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q3",
+      "answer": 0.3,
+      "tolerance": 0.01,
+      "rationale": "Independence requires P(A and B) = P(A) x P(B) = 0.6 x 0.5 = 0.3. An answer of 0.5 or 1.1 shows adding instead of multiplying."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "P(C) = 13/52 = 1/4 and P(BL) = 26/52 = 1/2, so P(C) x P(BL) = 1/8, but the actual P(C and BL) = 1/4 (every club is black). Since 1/4 does not equal 1/8, knowing a card is black does change the probability it's a club, so C and BL are dependent.",
+      "distractors": {
+        "c": "M4",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "independent",
+      "accepted": ["they are independent", "independence", "A and B are independent"],
+      "rationale": "P(A | B) = P(A) is exactly the statement that learning B happened does not change the probability of A, which is the definition of independent events."
+    },
+    {
+      "id": "q6",
+      "answer": "No, dependent, because removing the first card without replacement changes the number of cards (and hearts) left for the second draw, so P(H2 | H1) does not equal P(H2).",
+      "accepted": [
+        "No, dependent",
+        "dependent - the composition of the deck changes after the first card is removed",
+        "No, because drawing the first heart leaves fewer hearts for the second draw"
+      ],
+      "rationale": "If H1 happens, only 12 hearts remain among 51 cards, so P(H2 | H1) = 12/51, while unconditionally P(H2) = 13/52. These differ, so H1 and H2 are dependent. An answer of 'yes, independent' shows the learner is checking only whether the events could happen together, not whether one changes the other's probability."
+    }
+  ]
+}

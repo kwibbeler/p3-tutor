@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model has no built-in memory between separate sessions; a new chat starts with an empty context window. The preference only survives to Wednesday if the program explicitly wrote it somewhere outside the model on Monday and deliberately loaded that record back into Wednesday's context. Option a and d both assume the model or a new session automatically inherits prior sessions, which it never does on its own; option c confuses a context window reset with retraining the model, which is a different and much heavier process that nothing in the scenario calls for.",
+      "distractors": {"a": "M1", "c": "M1", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The teammate's argument treats more context as a pure upside. It isn't: every call resends the full history, so cost climbs with each turn kept (ruling out a and b, which both assume no cost), and recall tends to degrade gradually as the context fills (context rot), not hold steady until a sudden failure at the hard limit (ruling out d). The flaw is specifically that the argument ignores both the cost and the reliability tradeoff, which option c names directly.",
+      "distractors": {"a": "M2", "d": "M5"}
+    },
+    {
+      "id": "q3",
+      "answer": "The program must have saved relevant facts about the finished task somewhere outside the model (a file, database, or note) before or as the session ended, and the new session's program must explicitly load that saved information back into its own context; the model itself retains nothing from the earlier session on its own.",
+      "accepted": [
+        "the program has to save it to a file or database and reload it into the new session's context",
+        "something outside the model has to persist the result and the new session has to read it back in",
+        "it has to be written to storage and loaded back into context, since the model keeps nothing on its own"
+      ],
+      "rationale": "This is the core cross-session rule from the lesson: nothing crosses a session boundary unless the surrounding program both saves it externally and reloads it. An answer that only mentions saving, or only mentions loading, is partial; an answer that assumes the model remembers on its own shows M1."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Filament-spool checkout status is a small, exact, frequently-changing fact: the right tool is a structured record the program writes and reloads, not a search problem. The hazard rating is one specific detail buried in an 80-page document, far too large to keep as a running note without losing the exact number needed: the right tool is retrieval over indexed chunks, pulled in just-in-time. Option a treats the exact checkout fact as something to search over; option b swaps both tools; option c correctly treats (a) as a record but wrongly tries to compress the safety data sheet into a note.",
+      "distractors": {"a": "M3", "b": "M3", "c": "M3"}
+    },
+    {
+      "id": "q5",
+      "answer": 8400,
+      "rationale": "With nothing compacted, turn k's call bills 400*k input tokens for the history alone, so the total billed across 6 calls is 400 + 800 + 1200 + 1600 + 2000 + 2400 = 400*(1+2+3+4+5+6) = 400*21 = 8400. An answer of 2400 (6*400) shows the misconception that only the newest turn's tokens are billed each call, rather than the whole resent history."
+    }
+  ]
+}

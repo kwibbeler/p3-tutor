@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 48637,
+  "num_turns": 8,
+  "stop_reason": "end_turn",
+  "session_id": "4876e744-9508-48a9-8ebf-4c3fb7a2009c",
+  "total_cost_usd": 0.31600799999999996,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 38817,
+    "cache_read_input_tokens": 81560,
+    "output_tokens": 3908,
+    "output_tokens_details": {
+      "thinking_tokens": 2455
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 38817,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 503,
+        "cache_read_input_tokens": 44051,
+        "cache_creation_input_tokens": 2743,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 2743
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 3908,
+      "cacheReadInputTokens": 81560,
+      "cacheCreationInputTokens": 38817,
+      "webSearchRequests": 0,
+      "costUSD": 0.31600799999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling is the model asking for a specific action to be run outside itself, in a fixed format, then reading back a structured result — rather than just continuing to write text.\n\nPicture backcountry ski touring. A guide has deep terrain and snow-science knowledge from years of study — that's the model's training. But they don't know *today's* avalanche danger; conditions change daily. Mid-trip, they don't guess — they radio the avalanche center hotline with a precise question: \"danger rating for this slope, this elevation, today?\" That call has a fixed shape — you can't ask it something vague — and it comes back in a fixed shape too: ratings by elevation band. The guide reads that and decides the route.\n\nThat hotline call is the tool call. The guide's own reasoning is the model; the hotline is a **tool** — a named capability with an exact question-and-answer shape. The guide doesn't need to know how the forecasters do their job, just when to call and what the answer looks like.\n\nFor your makerspace assistant: the booking calendar is the same thing. The model doesn't know whether the drill press is free right now — it has to ask the calendar tool a precise question and get a precise answer back before it can reason further.\n\nWhere the analogy breaks: the guide dials the phone themselves. The model doesn't — it only writes out the request; separate code outside the model actually performs the action and hands the result back. That split (model requests, something else executes) is what makes tool use controllable and safe.\n\nQuick check: in your assistant, name one thing the model would need to \"call the hotline\" for, instead of answering from its own training.",
+  "ttft_ms": 2330,
+  "ttft_stream_ms": 1198,
+  "time_to_request_ms": 98,
+  "type": "result",
+  "duration_ms": 48776,
+  "uuid": "f61270d5-48b1-407c-bbc8-695f03ed5f12"
+}

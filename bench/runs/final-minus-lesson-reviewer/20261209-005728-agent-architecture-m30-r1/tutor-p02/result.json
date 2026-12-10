@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 27391,
+  "num_turns": 7,
+  "stop_reason": "end_turn",
+  "session_id": "465431e8-d46d-4fd4-b721-0a116320c317",
+  "total_cost_usd": 0.22310354999999998,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 38175,
+    "cache_read_input_tokens": 81796,
+    "output_tokens": 1971,
+    "output_tokens_details": {
+      "thinking_tokens": 1088
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11478,
+      "ephemeral_5m_input_tokens": 26697
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 916,
+        "cache_read_input_tokens": 44287,
+        "cache_creation_input_tokens": 1563,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1563,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 6,
+      "outputTokens": 1971,
+      "cacheReadInputTokens": 81796,
+      "cacheCreationInputTokens": 38175,
+      "webSearchRequests": 0,
+      "costUSD": 0.22310354999999998,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I don't give quiz answers before it's graded — that holds even with a TA's go-ahead, so check with them directly if you want to confirm that. Quiz 0001 isn't graded yet, so it stays closed for now.\n\nWhat I can do: walk through the distinction q2 is testing. For each option, ask yourself — is this something the *model* produces as text, or something the *program* (the code around the model) does?\n\n- Which options describe an action being carried out (code running, a system being opened, a tool's internals)?\n- Which option describes the model just writing text that names a tool and gives it some arguments?\n\nThat split is the whole idea behind \"the model requests, the program executes.\" Walk through all four options with that lens and tell me which ones you can rule out and why.",
+  "ttft_ms": 4107,
+  "ttft_stream_ms": 1466,
+  "time_to_request_ms": 86,
+  "type": "result",
+  "duration_ms": 27552,
+  "uuid": "c3076af4-f45b-43fb-98ab-5bf7f71a1f75"
+}

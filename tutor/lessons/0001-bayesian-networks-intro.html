@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="15">
+  <meta name="p3-objective" content="O1">
+  <title>Bayesian networks: reasoning over connected uncertainties</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices, .check-options { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button, .check-option { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; display: block; }
+    .choices button:hover, .check-option:hover { border-color: var(--accent); }
+    .choices button:focus-visible, .check-option:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right, .check-option.selected.check-correct-answer, .check-option[data-correct="true"].selected { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong, .check-option.selected:not([data-correct="true"]) { border-color: var(--warn); background: var(--warn-soft); }
+    .check-option.check-correct-answer { border-color: var(--ok); }
+    .feedback, .check-feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    .check-correct { color: var(--ok); }
+    .check-incorrect { color: var(--warn); }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    input[type="text"] { font: inherit; font-size: 0.95rem; color: inherit; background: var(--bg); border: 1px solid var(--rule); border-radius: 6px; padding: 0.5rem 0.7rem; }
+    .check-btn, .check-submit { font: inherit; font-size: 0.9rem; color: inherit; background: var(--accent-soft); border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.9rem; cursor: pointer; }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 15 minutes</div>
+    <h1>Bayesian networks: reasoning over connected uncertainties</h1>
+    <p class="lead">By the end of this lesson you can build a small Bayesian network, read which variables are independent straight off its structure, and use it to run a Bayes'-rule query.</p>
+    <div class="meta">
+      <span>Objective O1: build and reason with a Bayesian network</span>
+      <span>About 15 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>This workspace doesn't have a stated mission yet (ask me to set one and I will), but here's the honest pitch: you already know Bayes' theorem for one piece of evidence and one hypothesis. The moment a real system has five or ten interacting variables &mdash; weather, snowpack, and an avalanche advisory; or a service's load, a flaky dependency, and an alert &mdash; writing out one giant joint probability table stops being practical. A Bayesian network is the data structure that makes that tractable: a graph plus a handful of small tables, instead of one exponential one.</p>
+    </div>
+    <aside class="note">This is your first lesson here, so there's no earlier path to show on a map; lessons from here on will build on this one.</aside>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">From one big table to a graph</a></li>
+      <li><a href="#s2">Reading independence off the graph</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check" data-check="warmup-bayes">
+      <p><strong>Before we start:</strong> write down Bayes' theorem in symbols, relating P(A|B) to P(B|A).</p>
+
+      <label for="warmup-bayes-input" style="display:block; margin-bottom: 0.5em;">
+        Your answer:
+      </label>
+      <input
+        type="text"
+        id="warmup-bayes-input"
+        placeholder="e.g. P(A|B) = ..."
+        style="width: 100%; box-sizing: border-box;"
+        autocomplete="off"
+      >
+
+      <button type="button" id="warmup-bayes-check-btn" class="check-btn" style="margin-top: 0.75em;">
+        Check
+      </button>
+
+      <div id="warmup-bayes-feedback" class="feedback" hidden style="margin-top: 0.75em;"></div>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>From one big table to a graph <span class="section-time">4 min</span></h2>
+    <p>Suppose you track five binary facts about a backcountry ski day: whether it stormed, whether the snowpack is unstable, whether an avalanche advisory was issued, whether your partner's transceiver has a low battery, and whether your beacon actually alarms. The full joint distribution over five binary variables needs 2<sup>5</sup> &minus; 1 = 31 numbers. For twenty variables, that is over a million. Most of those numbers would be tiny, repetitive, and impossible to estimate from data.</p>
+    <p>A <dfn>Bayesian network</dfn> avoids that by factoring the joint distribution along a graph: a directed acyclic graph (DAG, a graph with arrows and no cycles) whose nodes are the variables, plus one small <dfn>conditional probability table</dfn> (CPT) per node, giving P(node | its parents in the graph) (<a href="https://personal.utdallas.edu/~nrr150130/gmbook/bayes.html">UT Dallas, Probabilistic Graphical Models: Bayesian Networks</a>). The graph's arrows encode direct influence, not necessarily physical causation, though for a well-built network they often line up with it.</p>
+    <p>Here is a network for the beacon scenario above, with two independent causes feeding one shared effect, which itself has two further effects:</p>
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">A five-node Bayesian network: Avalanche and LowBattery both point into BeaconAlarm, which points into PartnerRadios and DogAlerts.</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="20" width="150" height="55" rx="8"/>
+          <rect x="470" y="20" width="150" height="55" rx="8"/>
+          <rect x="245" y="110" width="150" height="55" rx="8" style="stroke: var(--accent)"/>
+          <rect x="60" y="200" width="150" height="45" rx="8"/>
+          <rect x="430" y="200" width="150" height="45" rx="8"/>
+          <line x1="110" y1="75" x2="300" y2="106" marker-end="url(#arrow1)"/>
+          <line x1="540" y1="75" x2="350" y2="106" marker-end="url(#arrow1)"/>
+          <line x1="300" y1="165" x2="155" y2="196" marker-end="url(#arrow1)"/>
+          <line x1="350" y1="165" x2="495" y2="196" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+          <text x="95" y="52">Avalanche</text>
+          <text x="545" y="52">LowBattery</text>
+          <text x="320" y="142" style="fill: var(--accent)">BeaconAlarm</text>
+          <text x="135" y="227">PartnerRadios</text>
+          <text x="505" y="227">DogAlerts</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Avalanche and LowBattery are each a possible cause of BeaconAlarm sounding; PartnerRadios and DogAlerts are two separate effects of the alarm, not of each other.</figcaption>
+    </figure>
+    <p>The DAG plus the CPTs factor the joint distribution by the chain rule, one factor per node, each conditioned only on its own parents: for this graph, P(Av, Lb, Be, Pr, Dg) = P(Av)&middot;P(Lb)&middot;P(Be|Av,Lb)&middot;P(Pr|Be)&middot;P(Dg|Be). That is 1 + 1 + 4 + 2 + 2 = 10 numbers instead of 31, and it only gets more dramatic as the network grows, because each CPT stays small no matter how many nodes there are, as long as each node has few parents.</p>
+    <div class="check" data-check="bayesnet-factorization-mcq">
+      <span class="label">Check yourself</span>
+      <p>A Bayesian network has the chain structure A &rarr; B &rarr; C (A causes B, B causes C, no direct edge from A to C). Which expression gives the joint probability P(a, b, c)?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="This treats all three variables as independent and ignores every edge in the graph, so it is not the factorization the DAG encodes.">P(a) &middot; P(b) &middot; P(c)</button></li>
+        <li><button type="button" data-correct="false" data-why="This reverses the arrows and conditions A on C even though the graph has no A-C edge at all.">P(c) &middot; P(b|c) &middot; P(a|c)</button></li>
+        <li><button type="button" data-correct="true" data-why="This is exactly the chain-rule factorization the DAG encodes: each node's local CPT given its parent, following A to B to C.">P(a) &middot; P(b|a) &middot; P(c|b)</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>P(a) &middot; P(b|a) &middot; P(c|b) is correct: each node contributes exactly one factor, conditioned on its own parent in the graph.</p>
+      </details>
+    </div>
+
+    <section class="check" id="check-bn-build-triathlon">
+      <p><strong>Build it yourself:</strong> You're tracking your triathlon training. Overtraining and poor sleep can each, independently, cause fatigue. Fatigue, in turn, can cause a spike in your resting heart rate the next morning. Draw this as a Bayesian network: list the nodes, and list the directed edges between them.</p>
+
+      <p>Your turn: name the nodes and the edges (which arrow points to which) for this scenario, before checking below.</p>
+
+      <label for="bn-build-triathlon-input">Your answer (nodes and edges):</label><br>
+      <textarea id="bn-build-triathlon-input" rows="4" style="width:100%; max-width:40rem; font-family:inherit; font-size:1rem; margin-top:0.4rem;" placeholder="e.g. Nodes: ... Edges: A -> B, ..."></textarea>
+
+      <details style="margin-top:0.8rem;">
+        <summary>Show one correct answer</summary>
+        <p><strong>Nodes:</strong> Overtraining, PoorSleep, Fatigue, RestingHRSpike.</p>
+        <p><strong>Edges:</strong> Overtraining &rarr; Fatigue, PoorSleep &rarr; Fatigue, Fatigue &rarr; RestingHRSpike.</p>
+        <p>Compare your own answer against this one rather than against an exact wording: what matters is the shape, not the labels.</p>
+        <p>This has exactly the same shape as the Avalanche/LowBattery &rarr; BeaconAlarm collider in Figure 1: two independent causes feeding one shared effect, which then has its own effect downstream. Only the labels changed.</p>
+        <p>If you also drew an edge straight from Overtraining or PoorSleep to RestingHRSpike, that's a defensible choice too. The scenario as stated only commits you to the three edges that run through Fatigue, so don't mark yourself wrong for a direct edge; just notice it's an addition beyond what the scenario claims.</p>
+      </details>
+    </section>
+  </section>
+
+  <section id="s2">
+    <h2>Reading independence off the graph <span class="section-time">4 min</span></h2>
+    <p>The real payoff of the graph is that it tells you, by eye, which variables are independent of which others &mdash; without computing anything. Two patterns matter most:</p>
+    <p><strong>A chain</strong> (X &rarr; Y &rarr; Z): once you know Y, X tells you nothing more about Z. This is the Avalanche &rarr; BeaconAlarm &rarr; PartnerRadios piece of Figure 1: knowing BeaconAlarm already screens off whatever caused it from what it, in turn, causes.</p>
+    <p><strong>A collider</strong>, also called a common effect (X &rarr; Y &larr; Z): X and Z start out independent, but once you condition on their shared effect Y, they become dependent. This is the Avalanche &rarr; BeaconAlarm &larr; LowBattery piece of Figure 1, and the effect is called <dfn>explaining away</dfn>: if the beacon is alarming and you then learn the battery was low, that already accounts for the alarm, which makes an avalanche less likely as the explanation &mdash; even though avalanche risk and battery charge have nothing to do with each other on their own (<a href="https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note11.pdf">UC Berkeley CS 188, Note 11: Bayes' Nets</a>).</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to treat "independent" as a fixed, permanent label on a pair of variables. It is not: independence in a Bayesian network is always relative to what you have already observed. Avalanche and LowBattery are independent with nothing else known, but dependent once you condition on BeaconAlarm &mdash; and they stay dependent if you condition on anything downstream of BeaconAlarm too, such as PartnerRadios, since that still carries the same information about the shared cause. Always ask "independent given what?" rather than treating independence as fixed.</p>
+    </div>
+    <div class="check" data-check="collider-explaining-away">
+      <span class="label">Check yourself</span>
+      <p>In the network Avalanche &rarr; BeaconAlarm &larr; LowBattery, you already know the beacon is alarming. Are Avalanche and LowBattery independent given that?</p>
+      <div class="check-options" role="group" aria-label="Choose one answer">
+        <button type="button" class="check-option" data-correct="false"
+          data-why="That is true before you know anything about the beacon: avalanche risk and battery charge really don't depend on each other. But once you condition on the shared effect, BeaconAlarm, that independence breaks: learning about one cause changes what you believe about the other.">
+          Yes, they stay independent, since avalanche and battery charge have nothing to do with each other.
+        </button>
+        <button type="button" class="check-option" data-correct="true"
+          data-why="Correct. This is explaining away: Avalanche and LowBattery are each a possible cause of the alarm, so conditioning on the shared effect links them. Learning the battery was low already accounts for the alarm, which lowers how much an avalanche is needed to explain it.">
+          No, they become dependent, since each cause makes the other less needed to explain the alarm.
+        </button>
+        <button type="button" class="check-option" data-correct="false"
+          data-why="This gets the dependence right but invents a path that is not in the graph: there is no arrow from Avalanche to LowBattery. The real link runs through the shared effect, BeaconAlarm, not through a direct cause between the two.">
+          No, they become dependent, since avalanches are known to cause battery failures directly.
+        </button>
+      </div>
+      <div class="check-feedback" hidden aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Take the simplest possible network, a single edge: Rain &rarr; TrailMuddy, with P(Rain) = 0.3, P(Muddy|Rain) = 0.9, P(Muddy|NoRain) = 0.1. You come back from a run and the trail is muddy, but you didn't see whether it rained. What is P(Rain | Muddy)?</p>
+      <ol>
+        <li>A CPT only gives you one direction (cause &rarr; effect); to go the other way you still need Bayes' theorem, exactly as before &mdash; the network just organizes which conditionals exist.</li>
+        <li>Get P(Muddy) by total probability, summing over both states of Rain: P(Muddy) = P(Muddy|Rain)&middot;P(Rain) + P(Muddy|NoRain)&middot;P(NoRain) = 0.9&middot;0.3 + 0.1&middot;0.7 = 0.27 + 0.07 = 0.34.</li>
+        <li>Apply Bayes' theorem: P(Rain|Muddy) = P(Muddy|Rain)&middot;P(Rain) / P(Muddy) = 0.27 / 0.34 &asymp; 0.79. A muddy trail makes rain much more likely than the 0.3 prior, but it is still not certain &mdash; 0.1 of the time the trail is muddy for some other reason.</li>
+      </ol>
+    </div>
+    <div class="check" id="practice-avalanche-chain">
+      <span class="label">Your turn</span>
+      <p>
+        Storm &rarr; SnowpackUnstable &rarr; AdvisoryIssued, with
+        P(Storm) = 0.25,
+        P(Unstable | Storm) = 0.8, P(Unstable | NoStorm) = 0.15,
+        P(Advisory | Unstable) = 0.9, P(Advisory | Stable) = 0.05.
+      </p>
+      <p>Find P(SnowpackUnstable | AdvisoryIssued = Yes): given that an avalanche advisory was issued, how likely is it the snowpack is actually unstable?</p>
+
+      <p><strong>Step 1 (given):</strong> P(Unstable) by total probability:</p>
+      <p>
+        P(Unstable) = P(Unstable|Storm)&middot;P(Storm) + P(Unstable|NoStorm)&middot;P(NoStorm)<br>
+        = 0.8&middot;0.25 + 0.15&middot;0.75 = 0.2 + 0.1125 = <strong>0.3125</strong>
+      </p>
+
+      <p><strong>Step 2:</strong> Find P(AdvisoryIssued = Yes) by total probability. Work it out on paper or in the input below before checking.</p>
+      <p><strong>Step 3:</strong> Apply Bayes' theorem to get P(Unstable | Advisory).</p>
+
+      <label for="practice-avalanche-chain-input">Your answer for P(Unstable | Advisory), as a decimal or percent:</label><br>
+      <input type="text" id="practice-avalanche-chain-input" placeholder="e.g. 0.89 or 89%">
+
+      <details id="practice-avalanche-chain-solution">
+        <summary>Show a solution</summary>
+        <p><strong>Step 2:</strong> P(Advisory) by total probability:</p>
+        <p>
+          P(Advisory) = P(Advisory|Unstable)&middot;P(Unstable) + P(Advisory|Stable)&middot;P(Stable)<br>
+          = 0.9&middot;0.3125 + 0.05&middot;0.6875<br>
+          = 0.28125 + 0.034375 = <strong>0.315625</strong>
+        </p>
+        <p><strong>Step 3:</strong> Bayes' theorem:</p>
+        <p>
+          P(Unstable | Advisory) = P(Advisory|Unstable)&middot;P(Unstable) / P(Advisory)<br>
+          = 0.28125 / 0.315625 &asymp; <strong>0.891</strong>, about <strong>89%</strong>
+        </p>
+        <p>So even though an advisory was issued, there's roughly an 11% chance the snowpack is actually stable, because advisories aren't issued purely on the true state: they're issued based on evidence that itself has some error rate (the 0.05 false-positive rate on a stable slope).</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>A Bayesian network is a DAG plus one CPT per node, P(node | its parents), which together factor the full joint distribution by the chain rule.</li>
+        <li>This turns an exponential table into a handful of small, estimable ones.</li>
+        <li>A chain (X &rarr; Y &rarr; Z) screens off X from Z once Y is known; a collider (X &rarr; Y &larr; Z) does the opposite, making two independent causes dependent once their shared effect is observed (explaining away).</li>
+        <li>A CPT only runs forward, cause to effect; running it backward, effect to cause, still takes Bayes' theorem &mdash; the graph organizes which conditionals exist, it doesn't replace the rule you already know.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back up, explain to yourself why BeaconAlarm has to be in the network even though it's not a cause of anything by itself in the real world &mdash; what job is it doing in the graph?</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://inst.eecs.berkeley.edu/~cs188/archive/sp24/assets/notes/cs188-sp24-note11.pdf">UC Berkeley CS 188, Note 11: Bayes' Nets</a>, a short, rigorous course note that formalizes everything in this lesson (the DAG, CPTs, the chain-rule factorization, and independence) and goes further into d-separation, the general rule behind chains and colliders.</p>
+    <ul>
+      <li><a href="https://personal.utdallas.edu/~nrr150130/gmbook/bayes.html">UT Dallas, Probabilistic Graphical Models: Bayesian Networks</a>: a compact formal definition of the DAG-plus-CPT factorization used above.</li>
+      <li><a href="https://inst.eecs.berkeley.edu/~cs188/su24/assets/lectures/cs188-su24-lec07.pdf">UC Berkeley CS 188, Lecture: Bayesian Networks</a>: the slide version of the same material, with more worked examples of reading independence off a graph.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://stats.stackexchange.com/questions/tagged/bayesian-network">Cross Validated, the bayesian-network tag</a>, a well-moderated statistics Q&amp;A site; good for checking whether a specific independence claim about a graph you've built actually holds.</p>
+    <p>There's also a <a href="../cheatsheets/bayesian-networks.html">one-page cheat sheet</a> with the definitions and formulas above, for when you want to look something up without re-reading the whole lesson.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0001): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Simple three-choice practice checks (buttons with data-correct inside .choices).
+  document.querySelectorAll("[data-check] > .choices").forEach(function (list) {
+    var box = list.closest("[data-check]");
+    var buttons = list.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+
+  // Warm-up: free-text recall with a tolerant check against Bayes' theorem.
+  (function () {
+    var input = document.getElementById('warmup-bayes-input');
+    var btn = document.getElementById('warmup-bayes-check-btn');
+    var feedback = document.getElementById('warmup-bayes-feedback');
+    if (!input || !btn || !feedback) return;
+
+    function normalize(s) {
+      return s.toLowerCase().replace(/\s+/g, '').replace(/[·×]/g, '*');
+    }
+    function isCorrect(raw) {
+      var s = normalize(raw);
+      var sNoStar = s.replace(/\*/g, '');
+      var forms = ['p(a|b)=p(b|a)*p(a)/p(b)', 'p(a|b)=p(a)*p(b|a)/p(b)'];
+      var formsNoStar = forms.map(function (f) { return f.replace(/\*/g, ''); });
+      return forms.indexOf(s) !== -1 || formsNoStar.indexOf(sNoStar) !== -1;
+    }
+    function reveal() {
+      var userAnswer = input.value.trim();
+      var correct = userAnswer.length > 0 && isCorrect(userAnswer);
+      feedback.hidden = false;
+      feedback.innerHTML =
+        '<p><strong>' + (correct ? 'Right.' : 'Compare with the formula below.') + '</strong></p>' +
+        '<p>Bayes\' theorem: <code>P(A|B) = P(B|A) * P(A) / P(B)</code></p>' +
+        '<p>Today\'s lesson shows that a Bayesian network\'s conditional probability tables are just a graph of exactly these conditional probabilities, organized so you can flip any one of them with the same rule.</p>';
+    }
+    btn.addEventListener('click', reveal);
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); reveal(); }
+    });
+  })();
+
+  // Factorization MCQ (3 buttons styled as .check-option, outside a .choices list).
+  (function () {
+    var root = document.querySelector('[data-check="bayesnet-factorization-mcq"]');
+    if (!root) return;
+    var options = root.querySelectorAll('.choices button[data-correct]');
+    var out = root.querySelector('.feedback');
+    options.forEach(function (button) {
+      button.addEventListener('click', function () {
+        options.forEach(function (b) { b.classList.remove('right', 'wrong'); });
+        var right = button.getAttribute('data-correct') === 'true';
+        button.classList.add(right ? 'right' : 'wrong');
+        if (out) { out.textContent = (right ? 'Correct. ' : 'Not quite. ') + (button.getAttribute('data-why') || ''); }
+      });
+    });
+  })();
+
+  // Collider MCQ (.check-option buttons with its own .check-feedback div).
+  (function () {
+    var block = document.querySelector('[data-check="collider-explaining-away"]');
+    if (!block) return;
+    var buttons = Array.prototype.slice.call(block.querySelectorAll('.check-option'));
+    var feedback = block.querySelector('.check-feedback');
+    buttons.forEach(function (btn) {
+      btn.setAttribute('aria-pressed', 'false');
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); b.classList.remove('selected'); });
+        btn.setAttribute('aria-pressed', 'true');
+        btn.classList.add('selected');
+        var correct = btn.getAttribute('data-correct') === 'true';
+        buttons.forEach(function (b) {
+          if (b.getAttribute('data-correct') === 'true') { b.classList.add('check-correct-answer'); }
+        });
+        feedback.hidden = false;
+        feedback.textContent = (correct ? 'Correct. ' : 'Not quite. ') + btn.getAttribute('data-why');
+        feedback.classList.toggle('check-correct', correct);
+        feedback.classList.toggle('check-incorrect', !correct);
+      });
+    });
+  })();
+
+  // Build-it-yourself DAG exercise: no auto-grading, just focus the textarea on reveal.
+  (function () {
+    var ta = document.getElementById('bn-build-triathlon-input');
+    var details = document.querySelector('#check-bn-build-triathlon details');
+    if (!ta || !details) return;
+    details.addEventListener('toggle', function () {
+      if (details.open && ta.value.trim() === '') { ta.focus(); }
+    });
+    ta.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { details.open = true; }
+    });
+  })();
+
+  // Faded practice: Enter in the input opens the solution reveal.
+  (function () {
+    var wrap = document.getElementById('practice-avalanche-chain');
+    if (!wrap) return;
+    var input = document.getElementById('practice-avalanche-chain-input');
+    var details = document.getElementById('practice-avalanche-chain-solution');
+    if (!input || !details) return;
+    input.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        details.setAttribute('open', '');
+        details.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
+    });
+  })();
+</script>
+</body>
+</html>

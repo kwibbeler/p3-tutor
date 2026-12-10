@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Bayes' Theorem: Turning a Test's Accuracy Into the Real Answer</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Bayes' Theorem: Turning a Test's Accuracy Into the Real Answer</h1>
+    <p class="lead">By the end of this lesson you can start from a conditional probability you're told — like how accurate a test is — and use Bayes' theorem to find the one you actually want, like whether a positive result is real, and explain why those two numbers can be very different.</p>
+    <div class="meta">
+      <span>Objective O2: understand Bayes' theorem, how it is derived, and how to apply it</span>
+      <span>About 30 minutes</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your machine learning course assumes this. A spam filter, a naive Bayes classifier, and "given this data, how likely is this model right?" are all, underneath, the same move: flipping P(evidence | hypothesis) into P(hypothesis | evidence). This lesson is that move, in full.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up</a></li>
+      <li><a href="#s1">Deriving Bayes' theorem</a></li>
+      <li><a href="#s2">The law of total probability</a></li>
+      <li><a href="#s3">Why rare events fool good tests</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Last session, a factory inspection gave you this: 3% of widgets are defective (event D), and inspectors flag 80% of defective widgets (event F). You wrote that as P(F | D) = 0.80.</p>
+      <p>Here is today's question: suppose all you are told is that a widget got flagged. What is the probability that it is actually defective, P(D | F)? Is it also 0.80?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>No — and that gap is exactly what this lesson closes. P(F | D) and P(D | F) are two different questions about the same pair of events, and nothing you have learned so far tells you how to get from one to the other. Bayes' theorem is that tool. By the end of the lesson you will compute the real value of P(D | F) for this exact widget example, and it will surprise you.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>Deriving Bayes' theorem <span class="section-time">7 min</span></h2>
+    <p>You already know the definition of conditional probability from last time: P(A | B) = P(A and B) / P(B), for P(B) &gt; 0. That one definition, used twice, is the entire derivation.</p>
+    <p>Multiply both sides by P(B): P(A and B) = P(A | B) &middot; P(B). Nothing stops you writing the same joint probability the other way around: P(A and B) = P(B | A) &middot; P(A). Both expressions describe the exact same quantity, the chance that A and B both happen, just built from a different starting condition (<a href="https://chrispiech.github.io/probabilityForComputerScientists/en/part1/bayes_theorem/">Piech, <em>Probability for Computer Scientists</em></a>; <a href="https://en.wikipedia.org/wiki/Bayes%27_theorem">Wikipedia, "Bayes' theorem"</a>).</p>
+    <p>Since both expressions equal P(A and B), they equal each other: P(A | B) &middot; P(B) = P(B | A) &middot; P(A). Divide both sides by P(B) and you are done:</p>
+    <pre><code>P(A | B) = P(B | A) &middot; P(A) / P(B)</code></pre>
+    <p>That is <dfn>Bayes' theorem</dfn>: a rule for converting a conditional probability you have into the one you want, by flipping which event is the condition. Three of its pieces have names worth knowing. P(A) is the <dfn>prior</dfn>: what you believed about A before seeing any evidence. P(B | A) is the <dfn>likelihood</dfn>: how probable the evidence is, assuming A is true. P(A | B), the answer, is the <dfn>posterior</dfn>: your updated belief about A once you have seen B. P(B) is the overall probability of the evidence, and section 2 shows where it comes from.</p>
+
+    <aside class="note">Notice the theorem never required A and B to be anything special — any two events with positive probability work. The widget example uses D (defective) and F (flagged), but the same algebra works for a disease and a test result, or a hypothesis and some data.</aside>
+
+    <figure>
+      <svg viewBox="0 0 640 260" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">Two routes to the same joint probability, rearranged into Bayes' theorem</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="20" width="270" height="56" rx="8"/>
+          <rect x="350" y="20" width="270" height="56" rx="8"/>
+          <rect x="140" y="130" width="360" height="56" rx="8" style="stroke: var(--accent)"/>
+          <rect x="90" y="214" width="460" height="36" rx="8" style="stroke: var(--accent)"/>
+          <line x1="150" y1="76" x2="310" y2="130" marker-end="url(#arrow1)"/>
+          <line x1="480" y1="76" x2="330" y2="130" marker-end="url(#arrow1)"/>
+          <line x1="320" y1="186" x2="320" y2="212" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="155" y="54">P(A | B) &middot; P(B)</text>
+          <text x="485" y="54">P(B | A) &middot; P(A)</text>
+          <text x="320" y="162" style="fill: var(--accent)">both equal P(A and B)</text>
+          <text x="320" y="237" style="fill: var(--accent)" font-size="16">so P(A | B) = P(B | A) &middot; P(A) / P(B)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. The same joint probability, written from B's side and from A's side. Setting the two equal and dividing by P(B) is the whole derivation.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>P(A | B) is not the same number as P(B | A), even though they involve the same two events and look almost interchangeable. "80% of defective widgets get flagged" (P(F | D) = 0.80) and "80% of flagged widgets are defective" (P(D | F) = 0.80) are different claims, and only one of them is what the factory told you. It is tempting to treat them as the same fact stated two ways, because the letters are identical and only their order swapped — but swapping the order changes which group the percentage is measured over, exactly like the "among those who..." phrasing you practiced translating last session.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A weather app says "20% of days with a morning fog like today's end up rainy." Let R = rain and M = morning fog like today. In Bayes' theorem P(R | M) = P(M | R) &middot; P(R) / P(M), which named piece is P(R), the plain probability that a day is rainy, with no information about the morning yet?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="P(M | R) is the likelihood: how probable this kind of foggy morning is, given that the day turns out rainy. It runs the other direction from the prior.">The likelihood</button></li>
+        <li><button type="button" data-correct="false" data-why="P(R | M) is the posterior: the updated chance of rain once the foggy morning is known. That is the answer Bayes' theorem produces, not P(R) itself.">The posterior</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. P(R) is the prior: the plain, un-updated probability of rain, before you factor in anything about this morning's fog.">The prior</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>P(R) is the prior: the baseline chance of rain before you know anything about the fog.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>The law of total probability <span class="section-time">7 min</span></h2>
+    <p>Bayes' theorem needs P(B), the overall probability of the evidence, and word problems almost never hand that to you directly. You build it instead from pieces you do have, using the <dfn>law of total probability</dfn>: if A and "not A" cover every possibility between them, then B happens either together with A or together with not-A, and nothing else:</p>
+    <pre><code>P(B) = P(B | A) &middot; P(A) + P(B | not A) &middot; P(not A)</code></pre>
+    <p>Each term is a path to B, weighted by how likely that path is (<a href="https://chrispiech.github.io/probabilityForComputerScientists/en/part1/bayes_theorem/">Piech, <em>Probability for Computer Scientists</em></a>). Here is a small example with no connection to widgets, so the idea stands on its own: a parts warehouse gets 60% of its stock from Machine 1, which runs a 2% defect rate, and 40% from Machine 2, which runs a 5% defect rate. What fraction of all stock is defective?</p>
+    <p>P(Defect) = P(Defect | M1) &middot; P(M1) + P(Defect | M2) &middot; P(M2) = (0.02)(0.60) + (0.05)(0.40) = 0.012 + 0.020 = 0.032. About 3.2% of all parts are defective overall, a blend of the two machines' rates weighted by how much each one contributes.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 280" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">A tree diagram splitting stock by machine, then by defect status</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="40" cy="140" r="6" fill="currentColor"/>
+          <line x1="46" y1="140" x2="190" y2="60" marker-end="url(#arrow1)"/>
+          <line x1="46" y1="140" x2="190" y2="220" marker-end="url(#arrow1)"/>
+          <line x1="230" y1="60" x2="380" y2="25" marker-end="url(#arrow1)"/>
+          <line x1="230" y1="60" x2="380" y2="95" marker-end="url(#arrow1)"/>
+          <line x1="230" y1="220" x2="380" y2="185" marker-end="url(#arrow1)"/>
+          <line x1="230" y1="220" x2="380" y2="255" marker-end="url(#arrow1)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="17">
+          <text x="200" y="55">Machine 1, 60%</text>
+          <text x="200" y="235">Machine 2, 40%</text>
+          <text x="390" y="20">Defect, 2% &rarr; 0.012</text>
+          <text x="390" y="90">OK, 98%</text>
+          <text x="390" y="180">Defect, 5% &rarr; 0.020</text>
+          <text x="390" y="250">OK, 95%</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Each path from the root multiplies its branch probabilities; the two "Defect" paths add up to P(Defect) = 0.032.</figcaption>
+    </figure>
+
+    <aside class="note">Drawing the tree is optional once the formula feels natural, but it is the fastest way to check an answer: every path out of the root should add up to 1, and every "target" path's probabilities should add up to the P(B) you plug into Bayes' theorem.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A call center routes 70% of calls to new agents and 30% to experienced ones. New agents resolve a call on the first try 60% of the time; experienced agents do so 85% of the time. What is the overall probability that a random call is resolved on the first try?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That is the simple average of 60% and 85%, which ignores that new agents take 70% of the calls, not half. The two groups need to be weighted by how much of the call volume each one carries.">72.5%, the average of the two rates</button></li>
+        <li><button type="button" data-correct="true" data-why="Right: (0.70)(0.60) + (0.30)(0.85) = 0.42 + 0.255 = 0.675, weighting each agent group by its real share of the calls.">67.5%, weighted by call share</button></li>
+        <li><button type="button" data-correct="false" data-why="85% is the experienced agents' own resolution rate, but only 30% of calls go to them; the overall rate has to blend in the larger, less-successful new-agent group too.">85%, the experienced agents' rate</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>67.5%: (0.70)(0.60) + (0.30)(0.85) = 0.42 + 0.255 = 0.675.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Why rare events fool good tests <span class="section-time">5 min</span></h2>
+    <p>Put the two tools together and something uncomfortable falls out. Picture a disease that affects 1 in 10,000 people, tested by a screening tool that is 99% accurate for both sick and healthy people — about as good as medical tests get. Someone tests positive. Most people's gut answer is "they almost certainly have it." The real answer is closer to 1%.</p>
+    <p>The reason is the population, not the test. Out of 10,000 people, only 1 is actually sick, and the test almost certainly flags that 1 person. But among the other 9,999 healthy people, 1% of them — about 100 people — get a false positive anyway. The positive group is roughly 1 truly sick person swimming in about 100 falsely flagged ones, so a random positive is overwhelmingly more likely to be a false alarm than a real case (<a href="https://en.wikipedia.org/wiki/Bayes%27_theorem">Wikipedia, "Bayes' theorem"</a>).</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p>It is tempting to treat "the test is 99% accurate" as if it meant "a positive result is 99% likely to be right." Those are different claims: the first is about the test's behavior given the true condition (the likelihood), the second is about the true condition given the test's result (the posterior) — exactly the P(B|A) vs. P(A|B) mix-up from section 1, now dressed up with real numbers. This specific failure, ignoring how rare the event is and anchoring on the test's accuracy instead, is well known enough to have its own name: <dfn>base-rate neglect</dfn>. The fix is always the same: before trusting a positive result, ask how many people the test is screening, and how many of them do not have the condition at all.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>An intrusion detector flags 0.5% of login attempts as attacks. Only 1 in 2,000 logins is a real attack, and the detector catches essentially all real attacks. Without doing the exact arithmetic, is a random flagged login more likely to be a real attack or a false alarm?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="That assumes the detector's near-perfect catch rate carries straight over to the flagged group, which is exactly base-rate neglect: it ignores how many legitimate logins there are to generate false alarms from.">Almost certainly a real attack, since the detector catches nearly all of them</button></li>
+        <li><button type="button" data-correct="true" data-why="Right. Real attacks are rare (1 in 2,000), but 0.5% of all the far more numerous legitimate logins still get flagged. That large legitimate pool produces many more false alarms than the tiny attack pool produces true ones."
+          >More likely a false alarm, because legitimate logins vastly outnumber attacks</button></li>
+        <li><button type="button" data-correct="false" data-why="There is no reason the two outcomes split evenly; the actual split depends on both the attack rate and the false-alarm rate, and here it is lopsided toward false alarms.">A coin flip between the two</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>More likely a false alarm. Legitimate logins vastly outnumber attacks, so even a small false-alarm rate among them produces more flagged legitimate logins than the rare true attacks do.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">8 min</span></h2>
+    <div class="box worked">
+      <span class="label">Worked example &mdash; resolving the warm-up</span>
+      <p>Back to the widget factory: P(D) = 0.03, the inspector flags 80% of defective widgets (P(F | D) = 0.80), and the inspector also mistakenly flags 5% of good widgets (P(F | not D) = 0.05). A widget is flagged. What is P(D | F)?</p>
+      <ol>
+        <li><strong>Write down what you have.</strong> P(D) = 0.03, so P(not D) = 0.97. P(F | D) = 0.80. P(F | not D) = 0.05. You want P(D | F).</li>
+        <li><strong>Get P(F) with the law of total probability.</strong> P(F) = P(F | D)&middot;P(D) + P(F | not D)&middot;P(not D) = (0.80)(0.03) + (0.05)(0.97) = 0.024 + 0.0485 = 0.0725.</li>
+        <li><strong>Plug everything into Bayes' theorem.</strong> P(D | F) = P(F | D)&middot;P(D) / P(F) = 0.024 / 0.0725 &approx; 0.331.</li>
+      </ol>
+      <p>So P(D | F) &approx; 33%, not 80%. A frequency check confirms it: out of 1,000 widgets, 30 are defective and about 24 of those get flagged; 970 are good and about 49 of those get flagged anyway. Of the roughly 73 flagged widgets, only 24 are truly defective — 24 / 73 &approx; 33%. The 80% number describes the inspector's behavior on defective widgets, not the trustworthiness of a flag, which is exactly the gap this lesson opened with.</p>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>A bridge's crack sensor has a 0.5% chance of having a hardware fault (P(Fault) = 0.005). Its self-test catches 92% of faulty sensors (P(Flag | Fault) = 0.92) and false-flags 4% of good sensors (P(Flag | not Fault) = 0.04). A sensor is flagged. Start here: P(not Fault) = 0.995. Find P(Fault | Flag).</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>P(Flag) = (0.92)(0.005) + (0.04)(0.995) = 0.0046 + 0.0398 = 0.0444. P(Fault | Flag) = 0.0046 / 0.0444 &approx; 0.104. Even with a 92%-accurate self-test, a flagged sensor is only about 10% likely to actually be faulty, for the same reason as the disease example: faults are rare, and the much larger pool of good sensors still produces more false flags than the rare real faults produce true ones.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">1 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Bayes' theorem, P(A | B) = P(B | A)&middot;P(A) / P(B), comes straight from writing P(A and B) two ways from the same definition of conditional probability and setting them equal.</li>
+        <li>P(A) is the prior, P(B | A) is the likelihood, P(A | B) is the posterior, and P(B) is the overall probability of the evidence.</li>
+        <li>P(B) is almost never given directly; build it with the law of total probability, P(B) = P(B|A)P(A) + P(B|not A)P(not A).</li>
+        <li>P(A | B) and P(B | A) answer different questions and are usually different numbers; when A is rare, a flag or positive result is far less trustworthy than the test's own accuracy rate suggests &mdash; this is base-rate neglect.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> without looking back, explain to yourself why a "99% accurate" test for a rare disease can still mean most positive results are false alarms.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://chrispiech.github.io/probabilityForComputerScientists/en/part1/bayes_theorem/">Chris Piech, "Bayes' Theorem," <em>Probability for Computer Scientists</em> (Stanford CS109)</a>, the clearest short derivation from the chain rule, with computer-science-flavored examples (diagnosis, tracking) that extend naturally into the machine learning course ahead of you.</p>
+    <ul>
+      <li><a href="https://en.wikipedia.org/wiki/Bayes%27_theorem">Wikipedia, "Bayes' theorem"</a>: the formal statement, the general partition form for more than two outcomes, and a worked drug-testing example with the same base-rate surprise as this lesson.</li>
+      <li><a href="https://www.khanacademy.org/math/probability/xa88397b6:probability/conditional-probability-geo/v/bayes-theorem-visualized">Khan Academy, "Conditional probability with Bayes' Theorem" (video)</a>: a visual, tree-diagram walkthrough if you want the same idea explained a second way before the quiz.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> <a href="https://stats.stackexchange.com/">Cross Validated (stats.stackexchange.com)</a>, a well-moderated question-and-answer site for statistics and probability &mdash; good for posting a Bayes' theorem setup you are unsure about and getting it checked before an exam.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

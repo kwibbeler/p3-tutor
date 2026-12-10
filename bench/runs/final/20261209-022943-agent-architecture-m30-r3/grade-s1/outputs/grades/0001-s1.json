@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. The loop itself - model picks an action, the program runs it, the result feeds back in, repeat until done - is what makes something an agent. A bigger model, a longer prompt, or automatic memory are all orthogonal: you could have any of those around a single one-shot call and it still wouldn't be an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked a: the model itself opened the booking system and read the entries. That's not what happens:\n- The model only ever outputs text.\n- Here, that text is a structured call: check_calendar(laser_cutter, tomorrow).\n- The program is what actually touches the calendar and runs the lookup.\nThink of it like calling a function that just returns `{tool: \"check_calendar\", args: {...}}` - the caller (the program) still has to go execute it."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct. Repeating the same failed edit with zero progress, even with all 40 steps sitting right there in context, is exactly the case a step limit exists for - it shows more context alone doesn't rescue a stuck loop, only a stopping condition that hands it back to a person does."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You wrote 1 - same belief as q2, that the model ran all three tools itself inside one call. Each model call ends in exactly one action: a request or the final answer. Trace:\n- call 1: requests check_calendar\n- call 2: requests search_manuals\n- call 3: requests check_training_record\n- call 4: final answer\n3 tool requests + 1 final answer = 4 calls. The program runs each tool between calls; the model never does. Try writing a trace like this one yourself next time, before answering."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 'what' right: the result goes back to the model. The question asked for the 'why' too, and that's missing - the program calls the model again with the result as part of its next input, specifically so the model can use it to decide the next action or write the final answer. Without that half, it reads like the result just gets forwarded with no stated purpose."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "First half is right: the model gets tool descriptions (name + what each does) and matches the one that fits. Second half is wrong - 'remembers on its own which tool it picked in earlier sessions':\n- No built-in memory between calls exists.\n- Same assumption as q1's wrong option b (automatic memory of every earlier conversation).\n- Each call sees only the tool descriptions handed to it that time, nothing it retains on its own."
+    }
+  ],
+  "summary": "Solid: the loop's structure (q1, q3), and that the model picks a tool from its descriptions (q6, first half).\nStill catching you:\n- M4, the model-does-it-itself belief - twice (q2: model reads the calendar; q4: model runs all three tools in one call).\n- M3, automatic memory across sessions (q6, second half).\nNext step: redo q4 as a call-by-call trace (model call -> action -> program runs it -> result back in), to make the model/program boundary explicit instead of assumed."
+}

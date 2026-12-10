@@ -1,0 +1,80 @@
+{
+  "is_error": false,
+  "duration_api_ms": 58028,
+  "num_turns": 10,
+  "stop_reason": "end_turn",
+  "session_id": "275c6a95-59cb-46ab-a1fb-93e7bd0182c9",
+  "total_cost_usd": 0.34343435,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 44455,
+    "cache_read_input_tokens": 223497,
+    "output_tokens": 3776,
+    "output_tokens_details": {
+      "thinking_tokens": 1872
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13448,
+      "ephemeral_5m_input_tokens": 31007
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 695,
+        "cache_read_input_tokens": 48449,
+        "cache_creation_input_tokens": 1711,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1711,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 3776,
+      "cacheReadInputTokens": 223497,
+      "cacheCreationInputTokens": 44455,
+      "webSearchRequests": 0,
+      "costUSD": 0.32068935,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    },
+    "claude-haiku-4-5-20251001": {
+      "inputTokens": 10285,
+      "outputTokens": 492,
+      "cacheReadInputTokens": 0,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 1,
+      "costUSD": 0.022745,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "canonicalModel": "claude-haiku-4-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That's not right, and it's worth stopping on before anything else, because it's the exact opposite of what actually saves your friend.\n\nSkiing out to call search and rescue sounds responsible, but think about the clock. In an avalanche burial, survival is around 90% in the first 10 minutes, then it falls fast. Organized rescue teams — the \"professionals\" — take an average of 90 minutes or more to arrive, even with a quick call. By the time they get there, your friend is very likely gone. That's why the data shows companion rescue (the people on scene digging with beacon, probe, and shovel) produces about **three times** the survival rate of waiting for organized rescue. You being there with a beacon isn't a poor substitute for the pros — for the only window that matters, you *are* the rescue. That's the whole reason your mission statement starts with \"I'd be the one holding the beacon.\"\n\nYour instinct that you'd \"probably just make it worse\" is the tempting part, and it's really a worry about skill, not about whether you should act. Fumbling a beacon search costs you minutes you don't have; skiing away costs your friend the only minutes they had. The fix for the first problem is practice (which is exactly what O2 is for), not handing the problem to someone an hour away.\n\nOne adjustment to the plan, not a reversal of it: if your group is 3+ people, one person can call for help by cell or radio *while* the others start the beacon search immediately — nobody has to choose between calling and searching. But solo, or as the only one who knows the beacon, searching comes first.\n\nQuick check: given that 10-minute window, why would skiing out first — even just a few minutes — hurt the odds more than it seems like it should?\n\nSources:\n- [Avalanches: percentage of survivors up by ten percent since 1994 (Eurac Research)](https://www.eurac.edu/en/magazine/avalanches-percentage-of-survivors-up-by-ten-percent-since-1994)\n- [Avalanche accident – that's why companion rescue is crucial](https://www.snow.institute/avalanche-accident-thats-why-companion-rescue-is-crucial/?lang=en)",
+  "ttft_ms": 6499,
+  "ttft_stream_ms": 1643,
+  "time_to_request_ms": 149,
+  "type": "result",
+  "duration_ms": 58308,
+  "uuid": "144d2323-fac5-4a27-aa5d-15679c36a5b5"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new session starts its own context window from scratch: the system prompt and tool descriptions, and nothing else, unless the program deliberately loads something into it. The model keeps no memory of its own between separate conversations, so (a) and (c) both overstate what carries over on their own, and (d) invents a similarity rule that does not exist.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Within one session, each new call to the model carries forward everything said before it; nothing already in context is dropped by default. By the final call, the model sees the original request plus all four tool results. Options (b) and (d) both assume results get discarded between steps, and (c) wrongly assumes the window's size limit routinely forces something out during an ordinary short run."
+    },
+    {
+      "id": "q3",
+      "answer": "It makes the model less accurate, not just slower: with far more irrelevant tokens in context, the model has a harder time finding and weighing the one fact that actually answers the question (context rot).",
+      "accepted": [
+        "It causes context rot: more irrelevant text in context dilutes the model's ability to find and use the relevant fact, so answers get less accurate.",
+        "Beyond cost, it hurts accuracy, because the model has to search through mostly irrelevant manual text for the one fact it needs."
+      ],
+      "rationale": "Full credit names the accuracy cost (context rot), not just the token cost already given in the stem. An answer that only repeats 'it costs more money' misses the point the question is asking about, since the stem already set aside cost."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The booking only survives past Monday's session if it was saved somewhere outside the model; the only way it can affect Wednesday's answer is for a tool call to read that saved record and bring it into Wednesday's context. Options (a) and (d) both assume a fact can cross a session boundary on its own, and (b) wrongly assumes the model's training data includes this week's specific, ever-changing bookings.",
+      "distractors": {"a": "M3", "b": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "Retrieval fetches only the relevant piece of a large reference into context on demand, instead of keeping the entire reference loaded in every call.",
+      "accepted": [
+        "Retrieval searches for and returns just the needed section when it's needed, rather than always having the whole document in context.",
+        "With retrieval, only a small relevant slice enters context each time; keeping everything loaded means the full reference is always there, used or not."
+      ],
+      "rationale": "The key contrast is on-demand and partial (retrieval) versus always-present and complete (keeping the whole reference loaded). An answer that only says retrieval is 'cheaper' or 'faster', without saying why, is partial."
+    }
+  ]
+}

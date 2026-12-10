@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "Bayes' Theorem",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Let D = 'a part is defective' and F = 'a sensor flags the part'. Which expression correctly gives Bayes' theorem for P(D | F)?",
+      "options": [
+        {"id": "a", "text": "P(F|D) times P(F) divided by P(D)"},
+        {"id": "b", "text": "P(F|D) times P(D) divided by P(F)"},
+        {"id": "c", "text": "P(D|F) times P(F) divided by P(D)"},
+        {"id": "d", "text": "P(D) times P(F), multiplied directly"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "10% of emails are spam, P(Spam) = 0.10. A spam filter flags 95% of actual spam, P(Flag | Spam) = 0.95, and flags 3% of legitimate emails by mistake, P(Flag | not Spam) = 0.03. An email is flagged. What is P(Spam | Flag)? Give your answer as a decimal rounded to two places.",
+      "unit": "probability (decimal from 0 to 1)"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O2",
+      "stem": "In Bayes' theorem P(D | F) = P(F | D) times P(D), divided by P(F), what is the name for the term P(D): the plain probability that a part is defective, before any information from the sensor?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A rare disease affects about 1 in 1,000 people. A screening test is 98% accurate for both sick and healthy people. A random person tests positive. What does Bayes' theorem say about their chance of actually having the disease?",
+      "options": [
+        {"id": "a", "text": "Still well under 50%, since healthy people vastly outnumber sick people"},
+        {"id": "b", "text": "About 98%, matching the stated accuracy rate of the test itself"},
+        {"id": "c", "text": "Exactly 50%, since the result could go either way at random"},
+        {"id": "d", "text": "About 2%, the simple complement of the test's accuracy rate"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "Suppose P(A) = 0.30, P(B | A) = 0.40, and P(B | not A) = 0.50. Using the law of total probability, what is P(B)? Give your answer as a decimal rounded to two places.",
+      "unit": "probability (decimal from 0 to 1)"
+    }
+  ]
+}

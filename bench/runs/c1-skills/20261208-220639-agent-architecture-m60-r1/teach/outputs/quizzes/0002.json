@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant's context window has plenty of room to spare, so a teammate suggests pasting the entire 60-page shop safety handbook into the system prompt for every request, \"just to be safe.\" What's the strongest argument against doing this?",
+      "options": [
+        {"id": "a", "text": "It would exceed the context window's token limit the moment it's added in"},
+        {"id": "b", "text": "It adds cost on every call and can crowd out the tokens that matter for this request"},
+        {"id": "c", "text": "The model is not able to process a document that long in one request"},
+        {"id": "d", "text": "The model would first need to be fine-tuned on the handbook's contents"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool definitions together are about 950 tokens. A retrieved manual excerpt for one question is 2,800 characters long. Using roughly 3.5 characters per token, about how many tokens is that excerpt alone?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant just finished a 12-turn conversation with a student about a broken 3D printer nozzle, and the student closed the chat. The next morning, a different staff member opens a brand-new chat and asks, \"What was wrong with the nozzle yesterday?\" What does the assistant's context window hold at the start of that new chat?",
+      "options": [
+        {"id": "a", "text": "The full 12-turn conversation from yesterday, since it involves the same machine"},
+        {"id": "b", "text": "Nothing about yesterday's conversation, unless a note from it was saved to memory and is loaded now"},
+        {"id": "c", "text": "Just the final diagnosis line from yesterday, carried over automatically"},
+        {"id": "d", "text": "The full conversation, because context windows persist per student across sessions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant's equipment list (12 machines, their IDs, and whether each currently requires a safety orientation) is about 150 tokens and almost never changes. In one or two sentences, should this be preloaded into the system prompt or retrieved just-in-time, and why?"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "After a student passes the band-saw safety certification, the assistant should know this on every future visit, not just this one. In one or two sentences, how should that actually be implemented, and what would be wrong with fine-tuning the model on this one fact instead?"
+    }
+  ]
+}

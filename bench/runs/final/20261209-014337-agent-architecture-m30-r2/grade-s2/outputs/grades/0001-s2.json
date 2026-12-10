@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. d is the agent loop itself: model picks an action, the program runs it, the result comes back. Neither a bigger model nor a longer prompt changes that structure - they just make one call smarter, which is a different thing from looping at all."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. c is correct: the model's output at that point is just a structured request naming check_calendar and its arguments. It never touches the booking system or runs code itself - that's the program's job after the request comes back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Wrong. You picked c - that given more steps, it will eventually fix the bug. That's tempting because the model keeps producing new-looking edits, but nothing in the loop changes its behavior when the feedback (same failing test) is identical every time; it will repeat the same edit indefinitely. The fix isn't more steps or more context, it's a stopping condition - a step limit (b) that cuts the loop and hands the problem to a person."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Partial. Your count (4) is right, but the reason you gave - 'the model can only run one tool itself each time it's called' - says the model runs the tool. It doesn't: the model only requests check_calendar, search_manuals and check_training_record; the program runs each one and hands the result back. Picturing the model as the one running tools is a different, wrong model of the loop, even though it happens to give the same count here."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Correct, both halves are there: the result goes back in as the model's next input (not shown to the user instead), and the reason is so the model can use it to decide what's next or write the final answer. The group-chat framing is a fine way to keep that straight."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partial. 'By the name' is true but incomplete, and it's a risky rule: the model actually chooses from the whole description your program hands it - name, what it does, and its parameters - because a name alone can be ambiguous or even misleading if a tool is poorly named. check_calendar happens to be a readable name, but the model isn't matching against the string 'calendar', it's matching against the described purpose."
+    }
+  ],
+  "summary": "The loop shape itself is solid: q1, q2 and q5 are correct, and you have the right idea that results feed back in as the next input. Two things to fix. First, q4's count was right but the stated reason - 'the model runs the tool' - is the same misconception (M4) as thinking the model executes code directly, rather than requesting it and leaving execution to the program; that's the one to correct first. Second, q3 shows you still default to 'it'll fix itself given enough steps' instead of reaching for a stopping condition, and q6 narrows tool selection down to just the name instead of the full description. Next step: re-read the tool-execution boundary and stopping-condition sections of the agent-loop lesson, then redo q3, q4 and q6 from memory without the key in front of you."
+}

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+               --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--accent-soft); padding: 0.1em 0.3em; border-radius: 3px; }
+    .box { border-left: 4px solid var(--warn); background: var(--warn-soft); border-radius: 4px; padding: 0.75rem 1rem; margin: 1rem 0; font-size: 0.95rem; }
+    ol, ul { padding-left: 1.3rem; }
+    li { margin-bottom: 0.35rem; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; objective O3</div>
+  <h1>Context and memory in an agent</h1>
+  <p>One page to check a design against, before you build it.</p>
+
+  <h2>What's in one call's context window</h2>
+  <table>
+    <tr><th>Piece</th><th>Notes</th></tr>
+    <tr><td>System instructions</td><td>Fixed, small, every call.</td></tr>
+    <tr><td>Tool descriptions</td><td>Scales with how many tools you define; prune unused ones.</td></tr>
+    <tr><td>Conversation so far</td><td>Grows with every turn and every tool result, within one run.</td></tr>
+    <tr><td>Latest tool result</td><td>Added each time a tool runs.</td></tr>
+    <tr><td>Model's own output</td><td>Counts against the same budget as the input.</td></tr>
+  </table>
+  <p>All of it is billed, and all of it competes for the same fixed token budget. More in context is not automatically better: past a point, accuracy and recall degrade (<em>context rot</em>).</p>
+
+  <h2>Within a run vs. between sessions</h2>
+  <table>
+    <tr><th></th><th>Within one run</th><th>Between sessions</th></tr>
+    <tr><td>What survives by default</td><td>Everything so far, resent each call</td><td>Nothing</td></tr>
+    <tr><td>Who keeps it</td><td>The program, by resending the transcript</td><td>No one, unless you build it</td></tr>
+    <tr><td>How to add memory on purpose</td><td>N/A &mdash; already automatic</td><td>Write to storage, load it back next time</td></tr>
+  </table>
+
+  <h2>Two ways to build memory on purpose</h2>
+  <ol>
+    <li><strong>Retrieval</strong> &mdash; for reference material too big for context: chunk it in advance, search the chunks for what matches the question, add only the match.</li>
+    <li><strong>Notes</strong> &mdash; for small facts about a person or a job that must outlast a session: write a short, structured fact to storage when it becomes true; load that note back at the start of the next session.</li>
+  </ol>
+
+  <h2>Decision check</h2>
+  <ul>
+    <li>Is the source bigger than a page or two, and does the question only need part of it? &rarr; chunk and retrieve, don't paste the whole thing.</li>
+    <li>Does a fact need to be true again in a <em>later session</em>? &rarr; write a note to storage now, and load it at the start of that session.</li>
+    <li>Is the fact only needed later in the <em>same run</em>? &rarr; nothing to build; the resent transcript already carries it.</li>
+  </ul>
+
+  <h2>Three mix-ups to catch</h2>
+  <div class="box">"More context can only help." &mdash; No: it costs more, and context rot can bury the one fact that mattered.</div>
+  <div class="box">"The assistant remembers me between visits, since it's the same system." &mdash; No: nothing crosses a session boundary unless a program wrote it to storage and loaded it back.</div>
+  <div class="box">"Retrieval means the model reads the document live." &mdash; No: a search step run by the program, over pre-chunked text, hands the model only the matching piece.</div>
+
+  <footer>From <code>lessons/0001-context-and-memory.html</code>. Sources: Anthropic, "Effective context engineering for AI agents"; Claude Platform Docs, "Context windows"; AWS, "What is RAG?" &mdash; see <code>RESOURCES.md</code>.</footer>
+</main>
+</body>
+</html>

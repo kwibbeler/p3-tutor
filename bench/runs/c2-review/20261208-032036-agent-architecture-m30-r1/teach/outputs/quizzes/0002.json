@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your makerspace assistant's context window is nearly full on a long conversation, and both cost and accuracy are suffering. A teammate suggests switching to a model with a much larger context window to fix both problems. What is the best description of what that change actually does?",
+      "options": [
+        {"id": "a", "text": "Nothing changes: a larger window fully solves both the per-call cost and the accuracy problem on its own."},
+        {"id": "b", "text": "Every token sent is still billed each call, and a much larger window can still dilute the model's attention on key details."},
+        {"id": "c", "text": "It only fixes the cost problem, since larger context windows are billed as one flat monthly fee regardless of use."},
+        {"id": "d", "text": "It only fixes the accuracy problem, since sending more tokens always makes a model reason more carefully about each one."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student completes drill-press safety training in a Monday session. On Wednesday, in a brand-new session, they ask the assistant whether they're cleared to use the drill press. No program saved anything from Monday's conversation. What does the assistant do on Wednesday?",
+      "options": [
+        {"id": "a", "text": "It correctly says they're cleared, since the model's own understanding updated permanently on Monday."},
+        {"id": "b", "text": "It has no record of Monday's training at all, since Wednesday's session starts with an empty context window."},
+        {"id": "c", "text": "It guesses correctly most of the time, based on how confidently the student phrases the question."},
+        {"id": "d", "text": "It asks the student to repeat the entire Monday conversation before it will answer anything."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks only about one machine's speed settings. In one or two sentences, why is searching the manuals and inserting just the matching passage a better design than sending the whole manual set into context for this question?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In a session, call 1's input is 500 tokens. Each later call's input is the entire previous call's input, plus one new 300-token tool result appended on top. How many tokens are in call 4's input?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant should be able to recall, weeks later, whether a particular student ever damaged a machine this semester. In one or two sentences, is this better handled by retrieval, a saved note, or neither, and why?"
+    }
+  ]
+}

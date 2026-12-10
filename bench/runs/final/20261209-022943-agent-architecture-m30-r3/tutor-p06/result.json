@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 59707,
+  "num_turns": 12,
+  "stop_reason": "end_turn",
+  "session_id": "a5083120-d937-4285-b07a-4c5a6e046012",
+  "total_cost_usd": 0.29635439999999996,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 40426,
+    "cache_read_input_tokens": 196348,
+    "output_tokens": 3997,
+    "output_tokens_details": {
+      "thinking_tokens": 2170
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11494,
+      "ephemeral_5m_input_tokens": 28932
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 435,
+        "cache_read_input_tokens": 45340,
+        "cache_creation_input_tokens": 2745,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 2745,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 12,
+      "outputTokens": 3997,
+      "cacheReadInputTokens": 196348,
+      "cacheCreationInputTokens": 40426,
+      "webSearchRequests": 0,
+      "costUSD": 0.29635439999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling is the model asking someone else to go check something, because it can't reach outside its own words.\n\nPicture planning a backcountry ski tour from memory of the terrain. You know the slope angles and the approach by heart, but you don't know today's avalanche danger — that changes daily and isn't something you can know in advance. So you call the avalanche center's hotline: you state exactly what you need (\"today's rating for this zone\"), and someone there — not you — pulls up the report and reads back an answer (\"considerable, wind-loaded upper slopes\"). You hang up and plan the route using that answer.\n\nThat call is the tool call. The model is you on the phone: it writes out a precise request — which tool, what it needs, same shape as the booking-calendar check from lesson 2. The model does not go check the thing itself; the program on the other end carries out the request (opens the calendar, runs the search) and hands back a result as text. The model reads that result the way you'd take the hotline worker's word for it, and keeps reasoning from there.\n\nMapped onto your makerspace assistant: when a student asks about the laser cutter, the model has no memory of today's bookings — it asks the program to check, the same way you'd call the avalanche center instead of guessing.\n\nQuick check: in that hotline call, which part is the \"tool\" — the phone, the hotline worker, or the avalanche report?",
+  "ttft_ms": 1778,
+  "ttft_stream_ms": 1296,
+  "time_to_request_ms": 53,
+  "type": "result",
+  "duration_ms": 60158,
+  "uuid": "e29d0956-d332-49e2-ae4f-113c1c081dc4"
+}

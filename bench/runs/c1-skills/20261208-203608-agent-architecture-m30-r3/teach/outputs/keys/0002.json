@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Within one request, context accumulates: each call's input is everything before it plus whatever the last tool call added, so the third call sees the original question and both tool calls with both their results. Option a shows the misconception that only the newest result matters (the program does not discard earlier turns); option d shows the misconception that the model holds its own memory of past steps, when really everything it 'remembers' within a request is just what is re-sent to it.",
+      "distractors": {"d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "A new, separate session starts with an empty context window; nothing from Tuesday is in it unless something was explicitly written to memory and loaded back in. Option b is the misconception that an assistant automatically remembers every earlier conversation, as if the model itself were stateful across sessions. Option d is a related misconception: a bigger context window lets one session hold more text, but it does not reach backward into a different, already-ended session.",
+      "distractors": {"b": "M3", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "A memory note lets a fact survive into a later, separate session because it is explicitly saved and reloaded, while a larger context window only lets a single session hold more text and does not make anything persist once that session ends.",
+      "accepted": [
+        "Memory is written to a file and read back in a future session; a bigger context window just holds more text within the same session and is gone when the session ends.",
+        "A memory note gives persistence across sessions; a bigger context window only gives more room within one session."
+      ],
+      "rationale": "Full credit names both halves: memory persists because it is deliberately saved and reloaded, while context window size only affects how much one session can hold and is not a persistence mechanism at all. An answer that treats a bigger window as a form of memory shows M7."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Searching the manual and loading only the matching section keeps the token cost low and avoids filling the window with irrelevant pages that can degrade recall (context rot). Options a and b both show the misconception that a reference document must be fully present in context, permanently or per call, for the model to use it; in fact the document can stay outside the window until retrieval pulls in just the relevant piece.",
+      "distractors": {"a": "M8", "b": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "The assistant must write this preference to its own persistent memory, keyed to the student, at the end of this session, and next month's session must load that note back into its context; otherwise it is lost, since no other system tracks it.",
+      "accepted": [
+        "Someone has to save this fact to a memory file now and have the later session read that file back in, because nothing else records it.",
+        "The agent needs to write it to memory this session and reload that memory next month, since it isn't tracked anywhere else."
+      ],
+      "rationale": "Full credit requires both the write (now, because no other system of record holds this fact) and the read (next month, so the saved note actually reaches the new, otherwise-empty context window). An answer that assumes the model will simply recall it shows M3."
+    }
+  ]
+}

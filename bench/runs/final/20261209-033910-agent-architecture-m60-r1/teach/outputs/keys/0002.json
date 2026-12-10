@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The context window for this call is everything explicitly placed in the input: the student's original message (photo included), the tool call, and its result, all re-sent in full on every turn. Nothing is trimmed down to just the 'useful' part of an earlier turn.",
+      "distractors": {
+        "a": "M3",
+        "c": "M4",
+        "d": "M1"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 1080,
+      "tolerance": 10,
+      "rationale": "600 (system prompt + tool definitions) + 4 x 120 (four tool round trips) = 1,080 tokens of scaffolding, before the final answer is generated."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Each call to the model is a fresh, stateless request with no channel back to an email the program never recorded anywhere. Memory requires a deliberate write (and later read) outside the context window; without one, the fact simply isn't available, no matter how it was originally communicated.",
+      "distractors": {
+        "a": "M1",
+        "c": "M5",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "This is a stable reference fact living in a document, not a fact the program itself learned and needs to remember — so it's retrieval (search, load only the matching paragraph), not memory. Memory is for facts the program produces and must carry forward (like a training date); it isn't a substitute for searching a manual, and 'remembering' a manual's contents in a note just duplicates what a search already does more reliably.",
+      "distractors": {
+        "a": "M7",
+        "b": "M6",
+        "d": "M8"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "Neither; the assistant's name is already in the system prompt / ordinary context for this session, so there's nothing to search for and nothing that needs to survive past this session.",
+      "accepted": [
+        "neither, it's answerable from context/the system prompt already in this session",
+        "context only, no memory or retrieval needed since the name is already available this session",
+        "neither — it doesn't need to outlive the session and isn't part of a large document to search"
+      ],
+      "rationale": "The assistant's name is ordinary, already-available context (most likely stated in its system prompt), not a fact that must outlive this session (so no memory) and not a piece of a document too large to load in full (so no retrieval). A response naming memory or retrieval here shows the 'reach for a mechanism because the lesson covered it' misconception rather than applying the two-question test from the decision framework."
+    }
+  ]
+}

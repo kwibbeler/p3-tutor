@@ -1,0 +1,37 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Nothing about the first session was written anywhere outside it, and a model has no access to a session's context once that session has ended; without a saved record to read back in, a new session starts from zero. An answer of 'the model remembers' or 'about half the time' shows M1, the belief that something survives automatically between sessions without being explicitly saved and reloaded.",
+      "distractors": {"b": "M1", "c": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Every model call is a fresh, stateless request, and the program resends the whole conversation so far as that call's input; as the history grows call over call, the input token count (and its cost) grows with it. Neither the model's 'effort' nor a mid-session model swap is what drives the growing cost."
+    },
+    {
+      "id": "q3",
+      "answer": 170000,
+      "tolerance": 5000,
+      "rationale": "200,000 - 5,000 (system prompt and tools) - 25,000 (manual chapter) = 170,000 tokens left for everything else in that call: the conversation history and the model's own output, both of which also count toward the same window."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "Tokens are billed on every call regardless of whether the content is new, and context rot comes from how much irrelevant material is in the current call's context window, not from whether the model has 'seen' it before in an earlier call — every call reprocesses the whole thing fresh. Loading all 40 manuals every time pays for and dilutes attention with 39 manuals that are irrelevant to most questions. Option a shows M3, confusing what's placed in a prompt with permanently changing the model's trained weights; option c shows M2, assuming repeated exposure makes crowding free; option d misstates how the context window counts a conversation's turns.",
+      "distractors": {"a": "M3", "c": "M2"}
+    },
+    {
+      "id": "q5",
+      "answer": "Retrieval searches a large body of material at the moment of the question and loads only the relevant piece into context; a memory note is already-distilled information written down earlier that the agent just reads back, without searching anything new.",
+      "accepted": [
+        "Retrieval looks something up on demand and pulls in only the matching part; a note is something already figured out and saved from before that gets reloaded as-is.",
+        "Retrieval is a live search over raw material triggered by the current question; a note is pre-written, distilled information from an earlier session or step."
+      ],
+      "rationale": "Both patterns avoid putting everything into context at once, but retrieval is a search performed right when it's needed, while a note is knowledge the agent already distilled and wrote down earlier and simply loads back without re-searching."
+    }
+  ]
+}

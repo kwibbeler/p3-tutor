@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Each turn in a session resends everything before it, so the 31st call includes the system prompt, tool definitions, and the full text of all 30 earlier exchanges, plus the new message. The model keeps no state of its own between calls (b), the window does not reset each turn (c), and tool results are not silently dropped (d).",
+      "distractors": {"b": "M3", "c": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": "Each new turn costs more than the last, because the whole growing history before it is resent and billed as input tokens every time.",
+      "accepted": [
+        "The cost goes up turn by turn, since the resent conversation history gets longer and that history is billed as input tokens.",
+        "It gets more expensive, because more and more of the earlier chat is being resent and charged for on every new call."
+      ],
+      "rationale": "Full credit names both the direction (cost rises) and the mechanism (the growing resent history is billed as input tokens on every call), independent of how short the newest message is. An answer that blames the new message's length, or says cost stays flat, misses that the whole prior transcript rides along each time."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "With nothing saved to storage, the new session opens with an empty context window: no text from the first visit is in it. Options b and d assume context carries over between sessions by default, which it never does (M3), and option c invents an automatic caching behavior models do not have.",
+      "distractors": {"b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": "(1) Retrieval over the manual, since the temperature range is shared reference text to search by topic and the same for every student. (2) A saved note about Dana, since her reservation status is a small, per-student fact about current state that must be looked up by who is asking, not searched for by topic in a document.",
+      "accepted": [
+        "Temperature range: retrieval, because it's manual text to search. Reservation status: a note, because it's a fact about one student that's read from storage.",
+        "(1) retrieval - it's reference material in the manual. (2) a note - it's a stored fact about Dana specifically."
+      ],
+      "rationale": "Full credit needs the right technique for each item plus the distinguishing reason: retrieval suits shared reference text searched by topic, while a note suits a small per-entity fact read by identity. Swapping the two, or giving a technique with no reason, is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Pasting the whole manual in costs more tokens on every call and, per Anthropic's own context-engineering research, accuracy at pulling out the right detail degrades as context grows (context rot); this is a tradeoff, not an impossibility (a), a refusal (c), or a format limitation (d), none of which describe how models actually handle long context."
+    }
+  ]
+}

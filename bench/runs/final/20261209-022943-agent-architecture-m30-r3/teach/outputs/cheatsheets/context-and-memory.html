@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.6rem; font-family: var(--sans); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.85rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    dl { margin: 0; }
+    dt { font-weight: 700; margin-top: 0.9rem; }
+    dd { margin: 0.15rem 0 0; color: var(--text); }
+    .flow { border: 1px solid var(--rule); border-radius: 8px; padding: 1rem 1.25rem; margin: 0.5rem 0; }
+    .flow ol { margin: 0; padding-left: 1.3rem; }
+    .flow li { margin-bottom: 0.6rem; }
+    .flow li:last-child { margin-bottom: 0; }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; text-transform: uppercase; color: var(--muted); letter-spacing: 0.03em; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --warn: #000; --warn-soft: #fff; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; objective O3</div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Context window</dt>
+    <dd>Everything resent to the model for one call: system prompt, tool definitions, the conversation so far, and the new output. Bounded, and every token in it is billed and weighed, every call.</dd>
+
+    <dt>Token</dt>
+    <dd>The chunk of text the model actually reads and writes in &mdash; roughly &frac34; of a word. 1,000 English words &asymp; 1,300 tokens.</dd>
+
+    <dt>Context rot</dt>
+    <dd>Accuracy tends to fall as token count in the context window rises, so a bigger window is not automatically a better one.</dd>
+
+    <dt>Statelessness (between calls)</dt>
+    <dd>The model keeps nothing of its own between calls. Anything from an earlier step exists for a later call only if the program resends it as input.</dd>
+
+    <dt>Memory (between sessions)</dt>
+    <dd>A fact deliberately saved outside the context window (a file, a database row) when a session ends, and deliberately loaded back into context when a later session begins. Nothing survives between sessions unless this happens.</dd>
+
+    <dt>Retrieval / RAG</dt>
+    <dd>Searching a stored document (too big to keep in context at all) for the piece relevant to the current question, and pulling in only that piece, just in time &mdash; rather than pre-loading the whole document every call.</dd>
+  </dl>
+
+  <h2>Deciding where a piece of information belongs</h2>
+  <div class="flow">
+    <ol>
+      <li>Does this call need it <strong>right now, in this one exchange</strong>? &rarr; It's part of the <strong>context window</strong> already (the question, prior turns, tool results so far).</li>
+      <li>Could it change at any time, so it has to be fetched fresh? &rarr; A <strong>tool call</strong> inside the loop (e.g. calendar availability, live booking status).</li>
+      <li>Was it true before and probably still is, and does it need to survive to a <strong>later session</strong>? &rarr; Save it as <strong>memory</strong>, and reload it at the start of that later session (e.g. a student's training status).</li>
+      <li>Does it live inside a document far too big to keep in context every time? &rarr; Use <strong>retrieval</strong>: search the stored document, pull in only the relevant piece, just in time (e.g. one section of an 80-page manual).</li>
+    </ol>
+  </div>
+
+  <h2>At a glance</h2>
+  <table>
+    <tr><th>Mechanism</th><th>Answers</th><th>Makerspace example</th></tr>
+    <tr><td>Context window</td><td>What does this one call see?</td><td>The whole exchange so far, this session</td></tr>
+    <tr><td>Tool call</td><td>What might have just changed?</td><td><code>check_calendar</code>, <code>check_training_record</code></td></tr>
+    <tr><td>Memory</td><td>What was true before and should carry over?</td><td>"Priya: not yet trained on 3D printer (Mon)"</td></tr>
+    <tr><td>Retrieval</td><td>What's buried in something too big to keep in context?</td><td>The ventilation section of the laser cutter manual</td></tr>
+  </table>
+
+  <footer>From lesson <code>0001-context-and-memory.html</code> (objective O3). Primary source: Anthropic, <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">"Effective context engineering for AI agents."</a></footer>
+</main>
+</body>
+</html>

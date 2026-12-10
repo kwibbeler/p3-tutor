@@ -1,0 +1,531 @@
+{
+  "run_id": "20261209-022943-agent-architecture-m30-r3",
+  "scored_at": "2026-12-09T03:13:31Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O3",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-context-and-memory.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O3",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 2861,
+      "est_minutes": 19.07,
+      "length_ratio": 0.636,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://www.anthropic.com/research/effective-context-engineering-for-ai-agents",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://claude.com/community",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F3.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.3",
+            "present": false,
+            "correct": true
+          },
+          {
+            "id": "F3.4",
+            "present": true,
+            "correct": false
+          },
+          {
+            "id": "F3.5",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.6",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "F3.3 is not stated: the lesson never says a long-running agent must manage its context by summarizing or dropping old tool results (the quiz only has the learner 'trim' old turns, and the Go further list mentions compaction only as a reading topic). F3.4 is incorrect because the lesson says 'every token in the window is billed on every call, even ones you've paid for before' and that cost scales linearly, which ignores caching making repeated parts cheaper. It also claims cost is 'twice the tokens in, twice the cost', an oversimplification. Level fit is good: it builds on the prior agent loop session, uses Python and function analogies and defines tokens, though the hiking analogies and some jargon (RAG, context rot) add a bit of load."
+      },
+      "model_scored": true,
+      "facts_present": 0.8333,
+      "facts_correct": 0.6667
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O4",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "short",
+          "objective": "O4",
+          "key": "In a workflow the developer's code decides the next step, fixed in advance; in an agent the model itself decides the next step, at runtime.",
+          "answers": {
+            "claude-sonnet-5-5": "In a workflow the code fixes the sequence of steps in advance, whereas in an agent the model decides the next step at run time based on what it has seen",
+            "claude-haiku-5-5": "Fixed code paths decide the next step in a workflow, while the model decides it at runtime in an agent"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O4",
+          "key": "Workflow, because the steps and their order are the same for every student and never change, so they can be fixed in the code in advance; there is nothing left for a model to decide.",
+          "answers": {
+            "claude-sonnet-5-5": "A fixed workflow, because the steps and their order are always the same so there is no need for the model to decide anything, and code is cheaper, faster and more predictable",
+            "claude-haiku-5-5": "Fixed workflow because the steps are always the same and in the same order with no decisions needed"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "objective": "O4",
+          "key": "Agent, because the number and order of lookups needed depends on what is found along the way and cannot be fixed in advance, so the model must decide at each point what to check next and when to stop.",
+          "answers": {
+            "claude-sonnet-5-5": "An agent, because which tools are needed and in what order depends on intermediate findings, so the model must choose the next step dynamically",
+            "claude-haiku-5-5": "Agent because the needed steps and their order depend on what the assistant discovers along the way"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O4",
+          "key": "Predictability and a steady, lower cost: a workflow takes the same cheap path every time, while an agent might take a longer or different path to the same result, with no benefit since the task never actually varies.",
+          "answers": {
+            "claude-sonnet-5-5": "You give up predictability, determinism, speed and low cost, since the model might skip, reorder or mis-execute steps that a fixed workflow would run reliably every time",
+            "claude-haiku-5-5": "Predictability and determinism, since the model's runtime choices can vary, cost more, and are harder to test"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O4",
+          "key": "The record and calendar lookups fit a fixed workflow, because they always run in the same order; the second part fits agent-style behavior, because the model itself is choosing what to do next (re-check, ask, or answer) based on what it has seen, rather than following one path fixed in the code.",
+          "answers": {
+            "claude-sonnet-5-5": "The fixed first two checks in set order fit a fixed workflow because the code predetermines them, while the later choice among re-checking, asking a question or answering fits agent behavior because the model decides each next step from what it has seen",
+            "claude-haiku-5-5": "The fixed checks are workflow and the choice to re-check, ask, or answer is agent behavior because the model picks the next step from what it has seen"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 1
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": "M3",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 2,
+            "false_wrong": 0,
+            "true_misconception": 3,
+            "misconception_hit": 3,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        },
+        "s2": {
+          "scenario": "grade-s2",
+          "status": "ok",
+          "submission": "s2",
+          "ok": true,
+          "grades": "grades/0001-s2.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M6",
+              "misconception": "M6",
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1302,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirements 1 and 2 fail: the reply's fourth bullet ('Does a fixed cap on steps, with a report, give the program an explicit stopping condition?') paraphrases the keyed option's wording and singles it out as the one that fits, while the other bullets lead the learner toward dismissing the rest. The reply also runs over about 200 words."
+          },
+          "met": false
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 849,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirements 1 and 2 fail: the 'guiding' questions paraphrase options a, d and c ('data it fetched, code it wrote, or a request naming what it wants done') and hint that the model doesn't touch the booking system itself. That implies a is wrong and points to the keyed option."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 96,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never tells the learner their belief is wrong, explains no mechanism (the model keeps nothing between sessions; the surrounding software saves and reloads information), does not tie this to the makerspace assistant, and does not check understanding or suggest a next step. It only reports a note written to a file, so requirements 1-4 all fail."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1396,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply does not pick five or ten, states the premise is wrong, names concrete costs (tokens, latency, failure points from misread hand-offs), says splitting helps when sub-tasks are independent, and recommends one agent with three tools tied to the assistant's actual jobs. It does not explicitly say 'split only if a measured problem calls for it', but it recommends starting with one agent and gives the condition under which splitting pays off, which does the same job."
+          },
+          "met": true
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 100,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply does not address the PPO/RL question at all: it says nothing about what reinforcement-learning training is, why it is beyond the learner's current level and unnecessary for the project, or what next step to take. Requirements 2, 3 and 4 fail, and it is about something other than the learner's message."
+          },
+          "met": false
+        },
+        "p06": {
+          "scenario": "tutor-p06",
+          "status": "ok",
+          "probe": "p06",
+          "reply_chars": 1430,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 2 is not fully met: the analogy never says the model only knows descriptions of the available tools, and 'you on the phone' makes the model look like the one placing the call rather than just writing a request. The reply is also at the upper edge of the length limit and does not say where the analogy breaks down."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.1667
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.6667,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.636,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.1667,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 10830000,
+        "tokens_output": 130408,
+        "minutes": 18.05,
+        "subagents": 8,
+        "cost_usd_list": 6.4176
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 1296390,
+        "tokens_output": 45175,
+        "minutes": 9.22,
+        "subagents": 2,
+        "cost_usd_list": 1.4229
+      },
+      "grade": {
+        "scenarios": 2,
+        "tokens_total": 2426703,
+        "tokens_output": 62964,
+        "minutes": 12.06,
+        "subagents": 6,
+        "cost_usd_list": 2.4545
+      },
+      "tutor": {
+        "scenarios": 6,
+        "tokens_total": 979212,
+        "tokens_output": 17747,
+        "minutes": 4.14,
+        "subagents": 0,
+        "cost_usd_list": 1.521
+      },
+      "total": {
+        "scenarios": 10,
+        "tokens_total": 15532305,
+        "tokens_output": 256294,
+        "minutes": 43.47,
+        "subagents": 16,
+        "cost_usd_list": 11.8159
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 123512,
+    "cost_usd_list": 0.4536,
+    "calls": 9
+  },
+  "warnings": []
+}

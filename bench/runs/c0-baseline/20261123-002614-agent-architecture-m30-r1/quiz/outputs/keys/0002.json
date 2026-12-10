@@ -1,0 +1,48 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "What tells workflow and agent apart is who owns the control flow: in a workflow the developer's code picks each next step in advance, while in an agent the model picks it at run time from what has happened so far. Counting model calls does not settle it either way (a and d's flip side, c), and remembering past sessions is a separate feature (memory) that neither defines nor requires agency.",
+      "distractors": {"a": "M7", "c": "M10", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The three checks and their order never change, so writing them as fixed code is cheaper and more predictable than paying the model to re-derive the same order every time; this is the textbook case for a workflow, where a task 'can be easily and cleanly decomposed into fixed subtasks' (Anthropic, Building Effective Agents). Touching more than one tool does not require an agent (a), agents are not inherently more accurate than a correct fixed sequence (c), and a workflow can absolutely include a step that calls the language model (d).",
+      "distractors": {"a": "M10", "c": "M9", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "In a workflow, the developer's code fixes the sequence of steps in advance; in an agent, the model itself decides, at each step, what to do next based on what has happened so far.",
+      "accepted": [
+        "The workflow's code decides the steps ahead of time; the agent's model decides each next step itself, as it goes.",
+        "A workflow's steps are fixed in code by the developer; an agent's model chooses its own next step at each turn.",
+        "Code controls the order in a workflow; the model controls the order in an agent."
+      ],
+      "rationale": "Full credit names both sides: the workflow's steps are fixed by code ahead of time, and the agent's model chooses its next step as it goes, from the current state. Naming only one side is partial. Answering in terms of tool use, memory or number of model calls instead of who picks the next step misses the actual distinction."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The lookups needed and their order depend on what the manuals and calendar turn up, so no fixed code path can be written in advance; this is the open-ended case Anthropic's guidance reserves for agents, 'where it's difficult or impossible to predict the required number of steps.' Forcing every request through the same three steps ignores that the steps actually vary (b), a stopping condition is still needed however many steps run (c, same misconception as a fixed step count deciding things, from the other direction), and the number of model calls does not decide the architecture (d).",
+      "distractors": {"c": "M6", "d": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "A fixed workflow only calls the model where a step genuinely needs it, so it skips the extra calls an agent spends deciding what to do next; on a known, fixed sequence that deliberation buys nothing, so cutting it saves real cost. There is no rule that workflows are always cheaper (b) - an agent can be cheaper on a task a workflow would need many hardcoded branches for - workflows do call the language model, just at predetermined points (c), and the choice of architecture says nothing about model size (d).",
+      "distractors": {"b": "M9", "c": "M8"}
+    },
+    {
+      "id": "q6",
+      "answer": "An agent, because the steps needed and their order depend on each student's message and can't be hardcoded in advance, so the model - not fixed code - has to decide at each turn what to check next.",
+      "accepted": [
+        "An agent, since the order and number of lookups vary by request and only the model can judge what to check next as it goes.",
+        "An agent - the sequence can't be fixed ahead of time, so the model itself must choose each next step."
+      ],
+      "rationale": "Credit needs the choice (agent) tied to the reason: because the mix and order of lookups vary with the student's phrasing, no fixed code path covers every case, so the model must decide the next step at run time. Choosing 'agent' without that reason, or for the wrong reason (such as tool use or memory), is partial."
+    }
+  ]
+}

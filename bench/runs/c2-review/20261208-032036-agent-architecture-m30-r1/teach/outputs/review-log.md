@@ -1,0 +1,3 @@
+# Review log
+
+- **lessons/0001-context-and-memory.html** (O3, 30 min): 1 pass. Reviewer returned 5 findings, all in Figures 2 and 4 (text overflowing its box or the canvas: "call 4: answers", "+ training record", "the one matching chunk", "all the manuals (far too big for context)", and a borderline fourth label). 0 findings on facts, pedagogy, alignment, length, self-containment or quiz-answer leakage. Acted on all 5 (shortened labels, resized/repositioned the two affected figures); no second pass requested, since the fixes were mechanical sizing changes, not content changes the reviewer's reasoning needed to re-check.

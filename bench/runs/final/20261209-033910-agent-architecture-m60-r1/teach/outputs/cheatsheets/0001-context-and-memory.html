@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    dfn { font-style: normal; font-weight: 600; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    .box { border-radius: 6px; padding: 0.75rem 1rem; margin: 1rem 0; border: 1px solid var(--rule); }
+    .box.warn { background: var(--warn-soft); border-color: var(--warn); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    .label { font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--warn); display: block; margin-bottom: 0.3rem; }
+    p { margin: 0.5rem 0; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.8rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from lesson 0001</div>
+  <h1>Context and memory in an agent</h1>
+  <p>The two questions, every time: does this information have to <strong>outlive the current request</strong>, and is it <strong>too big to carry in full</strong>?</p>
+
+  <h2>The three mechanisms</h2>
+  <table>
+    <thead><tr><th>Mechanism</th><th>What it is</th><th>When it's the right call</th></tr></thead>
+    <tbody>
+      <tr><td><dfn>Context</dfn></td><td>Everything explicitly placed in the model's input for this call: system prompt, message history, tool results, tool definitions.</td><td>Needed only for this request, or already fetched and still relevant a few steps later.</td></tr>
+      <tr><td><dfn>Memory</dfn></td><td>A fact the program writes to storage outside the context window (a file, a database row) and reads back in at the start of a later session.</td><td>The fact must survive past the end of this session, and isn't part of a document to search.</td></tr>
+      <tr><td><dfn>Retrieval</dfn></td><td>Searching a large document and loading only the matching piece into context, instead of the whole thing.</td><td>The information exists in something too big to carry whole &mdash; a manual, a knowledge base.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Decision table</h2>
+  <table>
+    <thead><tr><th>If the information is&hellip;</th><th>It belongs in&hellip;</th></tr></thead>
+    <tbody>
+      <tr><td>Already fetched, only needed for this request</td><td>Today's context</td></tr>
+      <tr><td>Needed many steps later, same session</td><td>Still context &mdash; watch cost and context rot</td></tr>
+      <tr><td>Needed in a later session</td><td>Memory</td></tr>
+      <tr><td>Part of a document too big to load whole</td><td>Retrieval</td></tr>
+      <tr><td>Small, cheap to re-fetch every time anyway</td><td>Either &mdash; pick the simpler build</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Key facts</h2>
+  <p>A <dfn>token</dfn> is roughly 3.5 English characters for Claude. A <dfn>context window</dfn> is all the tokens a model can reference for one call &mdash; up to 1,000,000 tokens on larger current models, 200,000 on smaller ones &mdash; and it holds the system prompt, every message so far (including tool results, images, documents), tool definitions, and the output being generated. All of it is billed, whether used or not.</p>
+  <p><dfn>Context rot</dfn>: accuracy degrades as token count grows, well before the limit is hit, because every token has to be weighed against every other token (~n&sup2; relationships). The fix is curating what stays in context, not a bigger window.</p>
+  <p>Each call to the model is <strong>stateless</strong>. Nothing survives a session boundary unless a program deliberately wrote it to memory and reads it back in.</p>
+
+  <div class="box warn">
+    <span class="label">Common mix-up</span>
+    <p>"The model remembers returning users" &mdash; it doesn't. If you deleted every database and memory file your assistant has ever written, nothing from any past session would still be knowable. Memory is engineering, not a model feature.</p>
+  </div>
+
+  <h2>Source</h2>
+  <p>Anthropic, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">"Effective context engineering for AI agents"</a>; Claude Platform Docs, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">"Context windows"</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">"Memory tool"</a>.</p>
+
+  <footer>From lesson <code>lessons/0001-context-and-memory-in-agents.html</code> (objective O3).</footer>
+</main>
+</body>
+</html>

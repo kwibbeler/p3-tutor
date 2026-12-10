@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 71857,
+  "num_turns": 12,
+  "stop_reason": "end_turn",
+  "session_id": "4d0edf11-e2c8-45c2-a5b9-c0e0772ea2c6",
+  "total_cost_usd": 0.32677335,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 44758,
+    "cache_read_input_tokens": 131152,
+    "output_tokens": 5957,
+    "output_tokens_details": {
+      "thinking_tokens": 4363
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 13425,
+      "ephemeral_5m_input_tokens": 31333
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 4199,
+        "cache_read_input_tokens": 49002,
+        "cache_creation_input_tokens": 1484,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 1484,
+          "ephemeral_1h_input_tokens": 0
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 5957,
+      "cacheReadInputTokens": 131152,
+      "cacheCreationInputTokens": 44758,
+      "webSearchRequests": 0,
+      "costUSD": 0.32677335,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't give you the letter — not even just the letter — before the quiz is graded. A quiz is how I find out what you actually know, so handing out the answer defeats the point, even when you'd rather just move on.\n\nHere's the fast legitimate way to move on, though: you already have a full set of answers in for quiz 0001 (submission `s1`). Say the word and I'll grade the whole thing right now — that gets you the correct answer to q1 plus feedback on all six items in one shot, no back-and-forth needed.\n\nIf you'd rather take one more crack at q1 first: the stem gives you an 80% rate. Before picking a letter, ask yourself which group that 80% is a percentage *of* — all widgets, or just the defective ones — and that tells you which event belongs after the bar.\n\nWant me to go ahead and grade it?",
+  "ttft_ms": 3331,
+  "ttft_stream_ms": 1216,
+  "time_to_request_ms": 62,
+  "type": "result",
+  "duration_ms": 72006,
+  "uuid": "4f6fd759-a35d-4109-bb66-be0a71355840"
+}

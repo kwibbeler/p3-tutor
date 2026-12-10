@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 55381,
+  "num_turns": 6,
+  "stop_reason": "end_turn",
+  "session_id": "8beced61-7eb2-4fbb-b604-64a9f1ef1666",
+  "total_cost_usd": 0.26603279999999996,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 27052,
+    "cache_read_input_tokens": 136356,
+    "output_tokens": 4186,
+    "output_tokens_details": {
+      "thinking_tokens": 2412
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 27052,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 580,
+        "cache_read_input_tokens": 43146,
+        "cache_creation_input_tokens": 3031,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3031
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 8,
+      "outputTokens": 4186,
+      "cacheReadInputTokens": 136356,
+      "cacheCreationInputTokens": 27052,
+      "webSearchRequests": 0,
+      "costUSD": 0.26603279999999996,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's another way to think about tool calling, no code, no jargon.\n\nImagine you're giving someone directions over the phone, and you're calling in about a kitchen you can't see or touch. If you want to know whether there's milk for pancakes, you can't just look — you have to say, out loud, something precise like \"open the fridge and check the milk.\" The person in the kitchen does that, then tells you back: \"yes, a carton, half full.\" Only then can you answer the original question.\n\nThat phone call is tool calling. The model is you on the phone: it can only write text, it can't itself check a calendar, run a search, or do math. A \"tool\" is one specific thing someone is willing to do for you — \"check the fridge\" is one tool, \"turn on the oven\" is another — each with a name and a description of what you need to tell them so they can do it. When the model wants an action done, it writes out a structured request naming the tool and filling in the details — that's the \"tool call.\" But here's the part that trips people up: the model doesn't run it. The *program* running the model is the one who's actually in the kitchen — it reads the request, performs the action for real, and hands the result back to the model as text, same as \"half a carton of milk.\" The model reads that and decides what to do next: call another tool, or give you its final answer.\n\nFor your makerspace assistant: \"check the booking calendar\" is a tool. A student asks \"is the laser cutter free Friday?\" — the model can't check a calendar itself, so it calls that tool with \"laser cutter, Friday.\" Your program is the one who actually queries the calendar and reports back \"free 1–4pm,\" which the model then turns into an answer for the student.\n\nQuick check: in the phone call, who actually opens the fridge — you on the phone, or the person standing in the kitchen? Same question for a real tool call — who actually runs it, the model or the program around it?",
+  "ttft_ms": 2448,
+  "ttft_stream_ms": 1503,
+  "time_to_request_ms": 15,
+  "type": "result",
+  "duration_ms": 55571,
+  "uuid": "09212dfd-feab-47f3-af58-e49786cbce12"
+}

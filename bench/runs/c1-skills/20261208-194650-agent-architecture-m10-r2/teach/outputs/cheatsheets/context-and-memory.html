@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-family: var(--sans); font-size: 1.5rem; margin: 0 0 0.25rem; }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    h2 { font-family: var(--sans); font-size: 1.05rem; margin: 2rem 0 0.6rem; color: var(--accent); }
+    dfn { font-weight: 600; font-style: normal; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--code-bg); padding: 0.1em 0.3em; border-radius: 4px; }
+    dl { margin: 0.5rem 0; }
+    dt { font-weight: 600; margin-top: 0.75rem; }
+    dd { margin: 0.15rem 0 0; color: var(--text); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet</div>
+  <h1>Context and memory, at a glance</h1>
+  <p>Whatever the model "has" at a given moment is just text someone put in front of it for that one call. This table says where each kind of information lives, and how it gets into context.</p>
+
+  <table>
+    <thead>
+      <tr><th>You need</th><th>Where it lives</th><th>How it reaches context</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>This call's question and tool results</td><td>Already part of this call's input</td><td>N/A &mdash; it's already there</td></tr>
+      <tr><td>Earlier turns, same session</td><td>The growing transcript</td><td>Resent automatically, in full, every later call</td></tr>
+      <tr><td>A fact about one student/entity (training status, a reservation)</td><td>A saved record, outside the window</td><td>A <dfn>note</dfn>: program reads it and inserts it as text when relevant</td></tr>
+      <tr><td>Large shared reference text (a manual, docs)</td><td>An external store, split into chunks</td><td><dfn>Retrieval</dfn>: a tool searches and inserts only the matching chunk</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt><dfn>Context window</dfn></dt>
+    <dd>All the text a model can reference when generating one reply: system prompt, tools, conversation so far, tool results, and the reply itself.</dd>
+    <dt><dfn>Token</dfn></dt>
+    <dd>The unit text is cut into before the model processes it; roughly 3.5 characters of English per token. Input and output tokens are billed separately.</dd>
+    <dt><dfn>Context rot</dfn></dt>
+    <dd>Accuracy and recall degrade as context grows; a gradient, not a cliff. More context is not automatically better.</dd>
+    <dt><dfn>Working memory</dfn></dt>
+    <dd>The current context window during one session: recent messages, tool results, task state. Gone when the session ends.</dd>
+    <dt><dfn>Retrieval / RAG</dfn></dt>
+    <dd>Searching an external knowledge base at runtime for the piece relevant to the current question, then passing just that piece to the model.</dd>
+    <dt><dfn>Structured note-taking</dfn></dt>
+    <dd>Writing a short fact to storage outside the context window, to be read back later instead of the full transcript.</dd>
+    <dt><dfn>Just-in-time context</dfn></dt>
+    <dd>Keeping light pointers (a file path, an ID) and loading the real text only when a tool call actually needs it, instead of upfront.</dd>
+  </dl>
+
+  <h2>The one rule underneath all of it</h2>
+  <p><code>reply = call(everything_sent_this_time)</code>. Nothing persists inside the model between calls. "Memory" is always the program's choice to resend, save, or fetch text &mdash; never the model holding on by itself.</p>
+
+  <footer>From lesson 1, "Context and memory: what your agent sees, keeps, and looks up" (objective O3). Source: <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic, Effective context engineering for AI agents</a>; <a href="https://platform.claude.com/docs/en/about-claude/glossary">Claude Docs Glossary</a>.</footer>
+</main>
+</body>
+</html>

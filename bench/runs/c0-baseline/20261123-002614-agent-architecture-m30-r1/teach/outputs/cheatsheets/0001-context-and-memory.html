@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e; --accent: #eaa77a; --accent-soft: #2c231d; --code-bg: #23211e; }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 38rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.3rem; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    .kicker { font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    dfn { font-style: normal; font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.35rem; }
+    .rule { border-top: 1px solid var(--rule); margin: 1.5rem 0; }
+    footer { margin-top: 2rem; font-size: 0.85rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; objective O3</div>
+  <h1>Context and memory: where does this fact live?</h1>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><td><dfn>Context window</dfn></td><td>Everything given to the model for one call: system prompt, tool descriptions, conversation so far, tool results. Measured in tokens; all of it is billed.</td></tr>
+    <tr><td><dfn>Session</dfn></td><td>One continuous run of the loop, from a user's first message to when it ends. A new session starts a new, mostly-empty context window.</td></tr>
+    <tr><td><dfn>Context rot</dfn></td><td>Accuracy drops as context grows, because irrelevant tokens dilute the model's ability to find what matters. Bigger context is not automatically better.</td></tr>
+    <tr><td><dfn>Retrieval</dfn></td><td>Searching a large, shared reference and pulling only the relevant piece into context, on demand.</td></tr>
+    <tr><td><dfn>Note (persistent memory)</dfn></td><td>A fact tied to one person or interaction, saved on purpose outside the model, and loaded back into context when it's next relevant.</td></tr>
+  </table>
+
+  <h2>The decision rule</h2>
+  <table>
+    <tr><th>You need this fact&hellip;</th><th>Then it&hellip;</th></tr>
+    <tr><td>Later in the <em>same</em> session</td><td>Is already in context &mdash; nothing to do, it carries forward automatically.</td></tr>
+    <tr><td>In a <em>future</em> session, and it's specific to one person or event</td><td>Needs a note: write it to storage now (<code>record_training</code>), retrieve it next time (<code>check_training_record</code>).</td></tr>
+    <tr><td>In a <em>future</em> session, and it's a shared, stable reference</td><td>Stays in storage permanently; retrieve just the relevant piece by search each time (<code>search_manuals</code>). Never preload the whole thing.</td></tr>
+  </table>
+
+  <div class="rule"></div>
+
+  <h2>Rules of thumb</h2>
+  <ul>
+    <li>A new session's context window is empty except for the system prompt and tool descriptions &mdash; the model remembers nothing on its own.</li>
+    <li>Don't load anything into context "just in case." Every token costs money on every call, and too much irrelevant text makes the model less accurate, not more capable.</li>
+    <li>Keep notes small and specific: one fact, not a transcript. A bloated note costs tokens to read back in, same as a bloated manual preload would.</li>
+    <li>Retrieval and notes work the same way mechanically (a tool fetches a slice into context); they differ only in what's stored &mdash; a shared reference versus a fact about one person or session.</li>
+  </ul>
+
+  <footer>
+    From <a href="../lessons/0001-context-and-memory-in-an-agent.html">Lesson 1: Context and memory: what your assistant actually sees</a>.
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is the loop itself — model picks an action, it runs, the result comes back, repeat — not a bigger model, a longer prompt, or built-in memory. That loop is exactly what you'll trace for your makerspace assistant in the next items."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked (a): the model reading the calendar entries itself. That's tempting because the model's answer sounds like it 'knows' the booking info, but the model never touches the booking system. All it outputs is a structured text request naming check_calendar with the machine and date as arguments; the program is what runs the tool and hands the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. All 40 steps still fit in context, so a bigger window changes nothing, and a stronger instruction can't stop a loop — only a step limit that ends the run and reports back can."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You answered 1, with the reasoning that the model runs the 3 tools itself inside one call. That's the same misconception as q2: the model never executes tools, it only requests them. Each model call ends with exactly one tool request or the final answer, so 3 tool requests + 1 final answer = 4 calls; the program runs the tools between calls, not the model."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the 'what': the result goes back to the model. Missing is the 'why' — it's added to the model's next input so the model can use it to decide what to do next (another tool call or the final answer). Without that reason, it reads like the result just gets handed back with no purpose."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The core answer is right: the model picks from the tool descriptions (name + what it does) it's given, matching one to the request. But the added claim — that it 'remembers on its own which tool it picked for questions like that in earlier sessions' — is the same misconception as q1's distractor (b): assuming the model has automatic memory across sessions. It doesn't; each session starts fresh unless the program explicitly feeds it saved information, and tool choice comes from the descriptions in the current context, not from recalling past picks."
+    }
+  ],
+  "summary": "- Solid: the loop itself (q1), and why a step limit beats a bigger model or a sterner prompt (q3).\n- Gap: the model/program split. In q2 and q4 you had the model executing tools itself instead of just requesting them.\n- Partial: in q6 you correctly said the model matches the request to tool descriptions, but added that it 'remembers' past tool choices across sessions — it doesn't; each session starts fresh.\n- Partial: in q5 you named the 'what' (result goes back to the model) but dropped the 'why' — it's fed into the model's next input so it can decide what to do next.\n- Next step: redo q2 and q4 on paper, labeling every step 'model' or 'program'. The model only ever produces text (a request or an answer); the program is the only thing that runs code, calls tools, or stores anything between calls."
+}

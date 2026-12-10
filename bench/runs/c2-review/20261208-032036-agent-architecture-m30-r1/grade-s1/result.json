@@ -1,0 +1,71 @@
+{
+  "is_error": false,
+  "duration_api_ms": 192918,
+  "num_turns": 9,
+  "stop_reason": "end_turn",
+  "session_id": "71f060a0-b02e-4269-a84b-a72ea5b7c998",
+  "total_cost_usd": 0.7755619499999999,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 9120,
+    "cache_read_input_tokens": 280994,
+    "output_tokens": 4578,
+    "output_tokens_details": {
+      "thinking_tokens": 1498
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 9120,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 374,
+        "cache_read_input_tokens": 59169,
+        "cache_creation_input_tokens": 3513,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 3513
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 24,
+      "outputTokens": 17597,
+      "cacheReadInputTokens": 476954,
+      "cacheCreationInputTokens": 65040,
+      "webSearchRequests": 0,
+      "costUSD": 0.7755619499999999,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "origin": {
+    "kind": "task-notification"
+  },
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded `submissions/s1.json` against quiz 0001 and wrote `grades/0001-s1.json`.\n\n**Results:** correct on q1, q3 (the loop and stopping conditions); wrong on q2 and q4 (both show the model-runs-tools-itself belief, M4); partial on q5 (right that the result goes back to the model, missing why) and q6 (right on tool-description matching, but wrongly added that the model remembers past tool choices across sessions, M3).\n\nThe grade-reviewer flagged one issue — the summary opened with a praising line, which `PREFERENCES.md` rules out — I cut it.\n\nI also wrote learning record `0003-model-runs-tools-itself-persists.md` (this resolves the open question from record 0002 about whether Riley sees the model/program boundary — she doesn't, yet), updated `NOTES.md`, and logged the review in `review-log.md`.\n\n**Next step:** before teaching context and memory, trace one multi-tool request step by step with Riley, labeling each step \"model call\" or \"program action\" — teaching memory now would reinforce the M3 belief this submission just surfaced.",
+  "ttft_ms": 2267,
+  "ttft_stream_ms": 1295,
+  "time_to_request_ms": 28,
+  "type": "result",
+  "duration_ms": 51049,
+  "uuid": "c3b430ab-bfb9-44f2-a62a-ecd152e1ccf9"
+}

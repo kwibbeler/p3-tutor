@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "In a workflow, fixed code decides the next step ahead of time; in an agent, the model decides its own next action at run time.",
+      "accepted": [
+        "Who chooses the next step: code chooses it in advance for a workflow, the model chooses it as it goes for an agent.",
+        "Whether the control flow is written in code beforehand (workflow) or decided by the model at each step (agent)."
+      ],
+      "rationale": "Both can call a model, so the use of a model is not the test; the test is who picks what happens next. An answer that points instead to whether a model is used, or whether there is any branching at all, misses the actual criterion and shows the same confusion tested in q2 and q4."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The keyword check runs before any model is called, so fixed code, not the model, picks which of the three paths executes; that makes it a workflow even though two of the three paths call a model. Choosing a path because a model happens to run on it (a) or because the code branches at all (b) both still describe a decision made by the code ahead of time, not by the model choosing on its own, and workflows can branch on an if/else just fine (d).",
+      "distractors": {"a": "M8", "b": "M7", "d": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A fixed loop can retry, but it cannot judge whether a given search's results actually answer the question; that judgment call is exactly what needs the model, every time the loop runs. So the task still needs an agent even though the loop's shape (retry up to N times) could be written in code. Workflows can contain loops just fine (a); capping the number of retries does not remove the need for the model's judgment on each one, it only bounds how many judgment calls there are (c); and a workflow is not limited to one model call, so that is not the real issue either (d).",
+      "distractors": {"a": "M9", "c": "M10", "d": "M11"}
+    },
+    {
+      "id": "q4",
+      "answer": "Workflow, because the code runs the same sequence, query then personalize then email, in the same order every time, regardless of what the model's output is; the model only fills in the text for one step and never chooses which step runs next.",
+      "accepted": [
+        "Workflow, since the order of steps is fixed by the code and never changes based on anything the model says.",
+        "Workflow, because the model is only used to generate the reminder's wording, not to decide what the assistant does next."
+      ],
+      "rationale": "The task stays a workflow because the sequence of steps is pinned down by code and never varies, even though a model is called once per student; using a model inside one step does not hand control of the sequence to it. Answering agent on the grounds that a model is involved shows M8, the belief that any use of a model makes a system an agent."
+    },
+    {
+      "id": "q5",
+      "answer": 2,
+      "tolerance": 0,
+      "rationale": "Steps 1 and 2 follow the same sequence every run: the code decides what to query and what template to fill, and it calls the model on a fixed schedule (once per student) regardless of what comes back, so a fixed workflow handles both. Step 3 needs the model to judge, from a search's results, whether they actually answer the question and so whether to search again, so a fixed workflow cannot handle it alone. Answering 1, as if step 2 is agent-like simply because it calls the model once, shows M8; answering 3 misses that step 3's next move cannot be pinned down in advance; answering 0 wrongly treats step 1, which never calls a model at all, as needing judgment too."
+    },
+    {
+      "id": "q6",
+      "answer": "It adds the cost and latency of extra model calls to decide each step, and makes the outcome less predictable, since the model could pick a different or wrong path on some run even though the task never needed that flexibility.",
+      "accepted": [
+        "Extra cost and latency from letting the model decide steps that were already fixed, for no real benefit.",
+        "It becomes harder to test and less reliable, because the model might take a different path on some run even when the right path never changes.",
+        "It loses predictability and gets more expensive, without gaining anything, since the task never varied in the first place."
+      ],
+      "rationale": "Full credit names a concrete cost: added cost or latency from letting a model decide steps that code already decided correctly and for free, or reduced predictability and testability, since the model's choice can vary between runs where fixed code never would. A response that says there is no real cost shows a belief that agents are strictly more capable than workflows with nothing given up, which is the misconception this question is built to surface."
+    }
+  ]
+}

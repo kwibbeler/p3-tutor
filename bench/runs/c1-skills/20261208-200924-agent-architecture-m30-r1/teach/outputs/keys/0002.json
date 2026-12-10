@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A new chat starts with an empty context aside from its system prompt and tools; nothing about yesterday's jam is in it unless the program explicitly looked up and inserted something it had saved. Options a, b and d all assume the model carries something forward into the new chat on its own, which it never does, whether that is a full transcript, a self-written summary, or a single message.",
+      "distractors": {"a": "M3", "b": "M3", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 400,
+      "tolerance": 0,
+      "rationale": "4,000 minus 500 minus 3,100 leaves 400 tokens. Every token already in the window, whatever kind of content it is, subtracts from the same shared limit as anything new."
+    },
+    {
+      "id": "q3",
+      "answer": "Because each call resends the whole growing transcript so far, so later steps carry far more tokens than earlier ones even though the new request is the same size.",
+      "accepted": [
+        "The model keeps nothing between calls, so the program has to resend every earlier step's messages and tool results each time, and that resent transcript keeps growing.",
+        "Each step's input includes all prior steps, not just the new one, so the token count (and cost) grows with the step number."
+      ],
+      "rationale": "The model has no memory of its own between calls, so the only way earlier steps can still matter is if the program resends them as part of every new call's input. An answer that blames a bigger or smarter model, or says the model 'remembers more' by step 50, misses that it is the resent transcript growing, not the model."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Retrieval compares the question and the chunks by their embeddings, vectors that stand in for meaning, so a chunk whose meaning is close to the question can match even when no words overlap. Option b invents a rewriting step that is not how embedding search works; option c gives a reason (speed) that is not why the match succeeds and is not even accurate as a general claim; option d is simply false, since the manual still has to be split into chunks before each one is embedded.",
+      "distractors": {"b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "It should live in storage outside the context window, such as a file or database row keyed by student, and it enters context only when the program looks it up and inserts it for that student at the start of (or during) a session.",
+      "accepted": [
+        "In a database or file the program manages, keyed by student id; the program loads it into context when that student starts a session.",
+        "Outside the model, in persistent storage; it is added to context only by an explicit lookup, never automatically."
+      ],
+      "rationale": "Full credit needs both parts: where the fact lives (persistent storage outside the context window, not inside the model) and when it enters context (only via an explicit lookup the program performs, not automatically). An answer that has the model itself remembering, or that never says when the lookup happens, is partial at best."
+    }
+  ]
+}

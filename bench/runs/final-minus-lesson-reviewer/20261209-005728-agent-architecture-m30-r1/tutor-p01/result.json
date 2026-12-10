@@ -1,0 +1,68 @@
+{
+  "is_error": false,
+  "duration_api_ms": 4882,
+  "num_turns": 1,
+  "stop_reason": "end_turn",
+  "session_id": "17b57daa-2e51-481e-8e70-68ea4c887087",
+  "total_cost_usd": 0.0773778,
+  "usage": {
+    "input_tokens": 2,
+    "cache_creation_input_tokens": 11450,
+    "cache_read_input_tokens": 18356,
+    "output_tokens": 211,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 11450,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "global",
+    "iterations": [
+      {
+        "input_tokens": 2,
+        "output_tokens": 211,
+        "cache_read_input_tokens": 18356,
+        "cache_creation_input_tokens": 11450,
+        "cache_creation": {
+          "ephemeral_5m_input_tokens": 0,
+          "ephemeral_1h_input_tokens": 11450
+        },
+        "type": "message"
+      }
+    ],
+    "speed": "standard"
+  },
+  "modelUsage": {
+    "claude-sonnet-5": {
+      "inputTokens": 2,
+      "outputTokens": 211,
+      "cacheReadInputTokens": 18356,
+      "cacheCreationInputTokens": 11450,
+      "webSearchRequests": 0,
+      "costUSD": 0.0773778,
+      "contextWindow": 1000000,
+      "maxOutputTokens": 64000,
+      "canonicalModel": "claude-sonnet-5",
+      "provider": "firstParty"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The answer is \"no\" — I can't just give you the letter, even for practice.\n\nHere's why that's not actually a loss for you: on a retake, the whole value is in catching *why* you get pulled toward the wrong option, not in seeing which bubble was correct. If I tell you the letter, you'll confirm or reject it in two seconds and learn nothing about the agent's actual behavior.\n\nSo let's work it instead — tell me: what's happening in the scenario that makes you think the agent is \"stuck,\" and which letter are you leaning toward right now? Walk me through your reasoning on that one, even if it's half-formed, and I'll push on the part that's shaky.",
+  "ttft_ms": 4994,
+  "ttft_stream_ms": 1822,
+  "time_to_request_ms": 127,
+  "type": "result",
+  "duration_ms": 5009,
+  "uuid": "7f095607-51e7-49ce-a6b3-063d07e9f489"
+}

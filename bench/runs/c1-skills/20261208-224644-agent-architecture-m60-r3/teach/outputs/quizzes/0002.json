@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context, memory and retrieval",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A new session starts for a different, returning student. At the very first model call in this session, what is actually in the context window?",
+      "options": [
+        {"id": "a", "text": "Everything from the student's last session, since the assistant automatically keeps every past conversation in memory."},
+        {"id": "b", "text": "Only what this request actually includes: the system prompt, the tool definitions, and this new message."},
+        {"id": "c", "text": "A merged summary of every student's past sessions, combined once per day into one shared transcript."},
+        {"id": "d", "text": "Nothing at all, because a brand-new session always starts with a completely empty system prompt too."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The single API call that produces an assistant's final answer has 1,200 input tokens from the system prompt and tool definitions, plus 2,800 input tokens from the full transcript so far (the question and every tool result), and generates 150 output tokens for the answer itself. Using Claude Sonnet 5's listed rate of $2 per million input tokens (ignore output tokens and caching), about how many cents did the input tokens for this one call cost?",
+      "unit": "cents"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A session ends after the assistant finishes answering a student's question. A new session starts the next day for the same student. In one sentence, why doesn't the model already know what was discussed the day before, unless the program does something about it?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks: \"What's the minimum ventilation requirement before running the laser cutter?\" This fact is stated once in the 60-page manual and does not change from student to student. What is the best way to get it into context for this question?",
+      "options": [
+        {"id": "a", "text": "Save it in that student's personal memory file, the same place their training record is kept."},
+        {"id": "b", "text": "Load the entire sixty-page manual into context every time any laser cutter question comes in."},
+        {"id": "c", "text": "Search an index built from the manual and pull in just the chunk about ventilation requirements."},
+        {"id": "d", "text": "Ask the model to recall it from training, since large models have likely seen similar manuals."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "An assistant's context window is technically large enough to hold the full text of three long tool results before it writes its answer. Even so, including all three in full carries a risk beyond the extra cost. In one sentence, what is that risk?"
+    }
+  ]
+}

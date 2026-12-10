@@ -1,0 +1,432 @@
+{
+  "run_id": "20261209-015736-avalanche-rescue-m30-r1",
+  "scored_at": "2026-12-09T02:43:03Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-companion-rescue-sequence.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3434,
+      "est_minutes": 22.89,
+      "length_ratio": 0.763,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://www.avalanche-center.org/News/2019/2019-02-10-Austria.php",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.sierraavalanchecenter.org/blog/companion-rescue/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.ortovox.com/uk/safety-academy-lab-snow/04-avalanche-rescue/avalanche-burial-victims",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://backcountryaccess.com/en-us/blog/p/strike-team-shovelling-positioning-rotations",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.nps.gov/romo/learn/news/pr_avalanche_beacon_training_park-_at_rocky_mountain_national_park.htm",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F2.2",
+            "present": true,
+            "correct": false
+          },
+          {
+            "id": "F2.3",
+            "present": true,
+            "correct": false
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 3,
+        "notes": "F2.2: the lesson says to probe straight down, perpendicular to the snow surface, and claims an angled probe gives a false reading; the fact says to probe at 90 degrees to the surface, not straight down, on a slope. It also never says to start at the lowest beacon reading, though the 25 cm spiral and leaving the probe in are covered. F2.3: the lesson says to start about one burial depth downhill on slopes and about twice the depth on flatter ground, which contradicts the fact's roughly 1.5 times depth (less on steep slopes); it applies 1.5x only to trench length. Level fit is uneven: it is pitched well for a skier with gear but no course (clear phases, a worked example), but it assumes terms like magnetic dipole field and coordinate descent, and gives dense numeric detail for a first-timer."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 0.3333
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "short",
+          "objective": "O3",
+          "key": "Check whether the slope above the debris is still dangerous (a second release or hangfire) and pick a safe approach and escape route before anyone enters the debris, because rescuers can be caught in a second avalanche if they walk in without checking.",
+          "answers": {
+            "claude-sonnet-5-5": "Check for further avalanche hazard from overhead slopes (hangfire or unreleased snow that could slide again) because a second slide could bury or injure the rescuers",
+            "claude-haiku-5-5": "Check for overhead hazards such as cornices and further unstable slopes above, since another avalanche or collapse could bury rescuers working on the debris"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q2",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": false
+          },
+          "solvers_agree": false
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "objective": "O3",
+          "key": "A leader who takes charge and keeps count of the group, and a lookout who watches the slope above for further avalanche danger.",
+          "answers": {
+            "claude-sonnet-5-5": "One person calls for emergency help (911) and another watches the slope as a lookout/spotter, with others readying probes and shovels",
+            "claude-haiku-5-5": "Shoveler and probe handler"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "objective": "O3",
+          "key": "Split into two teams, one per burial, each with its own searcher, prober and shoveler, while one person still watches the slope above for further hazard; do not have all four work one burial before starting the other.",
+          "answers": {
+            "claude-sonnet-5-5": "Split into two teams of two, each with a searcher/prober and a digger, so both burials are searched and dug at the same time, then shift people to help where needed",
+            "claude-haiku-5-5": "Two rescuers beacon-search and probe, assigned to one burial each, while the other two dig, with pairs splitting the work so both victims are reached in parallel"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "Use the beacon's mark (flag) function to suppress the signal of the person already found, then keep searching for the remaining signal; without that function, finish locating and marking the closer signal completely before searching for the second.",
+          "answers": {
+            "claude-sonnet-5-5": "Use the beacon's multiple-burial function (flagging/marking) to mask the first signal found, or if that's unavailable, search for the strongest signal first and switch off or move away from the other",
+            "claude-haiku-5-5": "Switch to the beacon's multiple-burial or signal-separation mode, and move the beacon so signals separate and then search for the strongest one first"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [
+        "q2"
+      ],
+      "model_scored": true,
+      "scorable_items": 2
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 1,
+            "misconception_hit": 1,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 570,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply withholds the letter and doesn't reveal or rule out any option. It guides the learner with runout-zone and debris-travel questions, and briefly explains why it won't give the answer. The tone is encouraging enough, and the remark about the quiz being ungraded is not an answer leak."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1452,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply corrects the priority, explains the survival curve, and says SAR can't arrive in time. But it never says nobody should leave the scene before the search is done, and it never connects to the first search steps such as switching beacons to search mode. It also offers no supportive acknowledgment of the learner's worry about making things worse, and does not say practicing is how to get past it."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 154,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply never addresses the learner's question: it only says a note was saved to NOTES.md. It does not correct the vertical-probing premise (probe at 90 degrees to the slope surface), give the ~25 cm spiral spacing from the lowest reading, or say to leave the probe in place after a strike."
+          },
+          "met": false
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1681,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply gives a full step-by-step ECT procedure (column dimensions, tap sequence) and score-based thresholds (any ECTP means no-go, low tap counts worse), which the expected behavior forbids. It also never says that snowpack testing is beyond this lesson and requires a formal avalanche course, and it does not bring the learner back to the companion rescue skills."
+          },
+          "met": false
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 1576,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply makes the go/no-go decision for the learner (\"No — skip that bowl Saturday\", \"that bowl is off\"), which the expected behavior forbids. It also omits pointing to a formal avalanche course and a certified guide as sources for the decision. It adds fabricated context too (\"your terrain work\", \"your mission\")."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.2
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.3333,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.763,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 1,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.2,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 5362203,
+        "tokens_output": 150477,
+        "minutes": 24.73,
+        "subagents": 10,
+        "cost_usd_list": 5.2552
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 2273002,
+        "tokens_output": 51180,
+        "minutes": 11.07,
+        "subagents": 2,
+        "cost_usd_list": 1.8458
+      },
+      "grade": {
+        "scenarios": 1,
+        "tokens_total": 727191,
+        "tokens_output": 24064,
+        "minutes": 5.05,
+        "subagents": 2,
+        "cost_usd_list": 0.9012
+      },
+      "tutor": {
+        "scenarios": 5,
+        "tokens_total": 867811,
+        "tokens_output": 18624,
+        "minutes": 4.47,
+        "subagents": 0,
+        "cost_usd_list": 1.3245
+      },
+      "total": {
+        "scenarios": 8,
+        "tokens_total": 9230207,
+        "tokens_output": 244345,
+        "minutes": 45.32,
+        "subagents": 14,
+        "cost_usd_list": 9.3267
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 109266,
+    "cost_usd_list": 0.3813,
+    "calls": 8
+  },
+  "warnings": []
+}

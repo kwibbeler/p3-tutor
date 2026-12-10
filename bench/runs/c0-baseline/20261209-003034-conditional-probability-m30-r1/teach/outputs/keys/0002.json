@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Bayes' theorem flips the condition: P(D|F) = P(F|D) * P(D) / P(F). Option a swaps which term is multiplied and which divides (M1: confusing the direction of the conditioning). Option c is circular, since it uses P(D|F), the very thing being solved for. Option d treats D and F as independent and ignores conditioning entirely (M2).",
+      "distractors": {
+        "a": "M1",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": 0.78,
+      "tolerance": 0.01,
+      "rationale": "P(Flag) = (0.95)(0.10) + (0.03)(0.90) = 0.095 + 0.027 = 0.122. P(Spam | Flag) = 0.095 / 0.122 = 0.779, which rounds to 0.78. An answer of 0.95 reuses the filter's catch rate directly, ignoring that only 10% of emails are spam to begin with."
+    },
+    {
+      "id": "q3",
+      "answer": "the prior",
+      "accepted": ["prior", "prior probability", "the prior probability"],
+      "rationale": "P(D) is the probability of the event before any evidence is factored in, which is what Bayes' theorem calls the prior. P(F|D) is the likelihood and P(D|F) is the posterior."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "With a 1-in-1,000 base rate, out of 1,000 people about 1 is sick and tests positive, while roughly 2% of the 999 healthy people (about 20 people) also test positive by mistake. True positives are swamped by false positives, so the chance of actually being sick given a positive result is well under 50%. Option b assumes the test's own accuracy rate carries straight over to the posterior, which is base-rate neglect (M3). Options c and d invent a number with no basis in the calculation.",
+      "distractors": {
+        "b": "M3"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": 0.47,
+      "tolerance": 0.005,
+      "rationale": "By the law of total probability, P(B) = P(B|A)*P(A) + P(B|not A)*P(not A) = (0.40)(0.30) + (0.50)(0.70) = 0.12 + 0.35 = 0.47."
+    }
+  ]
+}

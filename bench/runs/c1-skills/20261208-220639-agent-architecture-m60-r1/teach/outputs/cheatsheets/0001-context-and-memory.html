@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8; --text: #1f1d1a; --muted: #6b665e; --rule: #e4dfd4;
+      --accent: #9a4517; --accent-soft: #f7ede4; --warn: #8c2f39; --warn-soft: #f9eaec;
+      --ok: #2f6b3a; --ok-soft: #e7f2e9; --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
+    h2 { font-size: 1.1rem; margin: 2rem 0 0.5rem; font-family: var(--sans); color: var(--accent); }
+    p.kicker { font-family: var(--sans); font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 0 0 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.75rem 0 1.5rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); font-family: var(--sans); }
+    th { font-size: 0.72rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 0.75rem; overflow-x: auto; }
+    .box { border-radius: 6px; padding: 0.8rem 1rem; margin: 1rem 0; font-size: 0.92rem; }
+    .warn { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .ok { background: var(--ok-soft); border-left: 4px solid var(--ok); }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.82rem; color: var(--muted); font-family: var(--sans); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #333; --rule: #ccc; --accent: #000; --warn-soft: #f2f2f2; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      main { max-width: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <p class="kicker">Cheat sheet &middot; from lesson 0001</p>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>The vocabulary</h2>
+  <table>
+    <thead><tr><th>Term</th><th>Means</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Token</strong></td><td>The model's unit of text and billing; ~3.5 characters for Claude, not a word.</td></tr>
+      <tr><td><strong>Context window</strong></td><td>Everything one call sees: system prompt + tool defs + full conversation so far + new input.</td></tr>
+      <tr><td><strong>Context rot</strong></td><td>Accuracy drops as irrelevant tokens pile up, even if the window isn't full.</td></tr>
+      <tr><td><strong>Step</strong></td><td>One turn of the agent loop. Steps accumulate automatically within a session.</td></tr>
+      <tr><td><strong>Session</strong></td><td>One run of the conversation. A new session starts with an empty context window.</td></tr>
+      <tr><td><strong>Compaction</strong></td><td>Summarizing a long session's own transcript so it can keep going within one window.</td></tr>
+      <tr><td><strong>Memory</strong></td><td>A note written outside the context window, deliberately, so it survives to a later session.</td></tr>
+      <tr><td><strong>Retrieval (RAG)</strong></td><td>Fetching just the relevant piece of a large store, at call time, instead of preloading all of it.</td></tr>
+      <tr><td><strong>Embedding</strong></td><td>A vector of numbers representing a chunk's meaning; retrieval = nearest-neighbor search over these.</td></tr>
+      <tr><td><strong>Preloading</strong></td><td>Putting small, stable, almost-always-needed facts in the system prompt up front.</td></tr>
+      <tr><td><strong>Fine-tuning</strong></td><td>Retraining the model's weights on a dataset. Out of scope here &mdash; don't confuse it with retrieval or memory.</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Preload or retrieve?</h2>
+  <table>
+    <thead><tr><th>Question</th><th>Preload</th><th>Retrieve just in time</th></tr></thead>
+    <tbody>
+      <tr><td>Size</td><td>Small</td><td>Large</td></tr>
+      <tr><td>Needed how often</td><td>Almost every call</td><td>Only sometimes</td></tr>
+      <tr><td>Cost pattern</td><td>Paid every call, even unused</td><td>Paid only when fetched</td></tr>
+    </tbody>
+  </table>
+
+  <h2>What survives what</h2>
+  <table>
+    <thead><tr><th></th><th>Within a session</th><th>Across sessions</th></tr></thead>
+    <tbody>
+      <tr><td>Default behavior</td><td>Everything accumulates automatically</td><td>Nothing &mdash; window starts empty</td></tr>
+      <tr><td>If it runs too long</td><td>Compact (summarize, keep going)</td><td>&mdash;</td></tr>
+      <tr><td>To make it survive</td><td>&mdash;</td><td>Write a note to memory; load it back next time</td></tr>
+    </tbody>
+  </table>
+
+  <h2>A memory record, in shape you already know</h2>
+  <pre><code>{
+  "student_id": "rw2026",
+  "laser_cutter_training": "2026-11-02",
+  "3d_printer_training": null
+}</code></pre>
+  <p style="font-family:var(--sans); font-size:0.88rem; color:var(--muted);">Plain file or database row. The model never writes or reads it directly &mdash; your program does, and copies the relevant slice into context when needed.</p>
+
+  <h2>The budget argument</h2>
+  <p>Preloading a 12,000-token manual on every one of 500 weekly requests costs <strong>6,000,000</strong> tokens/week. Retrieving an 800-token excerpt only on the ~1-in-7 requests that need it costs <strong>~57,000</strong>. Roughly 100&times; apart &mdash; the number to bring to a design review, not a vague "retrieval is more efficient."</p>
+
+  <div class="box warn">
+    <strong>Don't confuse:</strong> compaction (within-session, discarded at session end) with memory (deliberately written, meant to outlive the session) &mdash; and don't confuse retrieval or memory (both just add text to this call's input) with fine-tuning (retrains the model's weights, permanently, for everyone).
+  </div>
+
+  <footer>From <code>lessons/0001-context-and-memory-in-an-agent.html</code> (objective O3). Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>, <a href="https://platform.claude.com/docs/en/about-claude/glossary">Claude glossary</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/embeddings">Embeddings</a>.</footer>
+</main>
+</body>
+</html>
